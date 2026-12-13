@@ -1,0 +1,9 @@
+overlap n 7 edges 10 squares 7 degree/load (4, 4) core-free/fan-free/no-four (False, True, True) p infinite
+K2,4 n 6 edges 8 squares 6 degree/load (4, 3) core-free/fan-free/no-four (True, True, False) p infinite
+triangle plus a two-edge path per side n 6 edges 9 squares 3 degree/load (4, 2) core-free/fan-free/no-four (True, False, True) p 4
+triangle of K3,3-e blocks n 15 edges 24 squares 15 degree/load (4, 3) core-free/fan-free/no-four (False, True, True) p 6
+ordinary four-colour test on the 15-vertex example: True
+all labelled, n = 4 {'core': 63, 'core_forcing': 0, 'forcing': 0, 'tested': 64, 'thin': 64}
+all labelled, n = 5 {'core': 913, 'core_forcing': 0, 'forcing': 26, 'forcing_without_K24': 26, 'tested': 1024, 'thin': 908}
+all labelled, n = 6 {'core': 18733, 'core_forcing': 15, 'forcing': 1581, 'forcing_without_K24': 996, 'tested': 27449, 'thin': 20008}
+mixed sample, seed 7613 {'core': 413, 'core_forcing': 0, 'forcing': 1909, 'forcing_without_K24': 1463, 'tested': 10000, 'thin': 1628}

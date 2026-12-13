@@ -1,0 +1,41 @@
+# Avoiding rainbow squares at maximum degree four
+
+[中文成果说明](README.zh-CN.md) · [Paper and proofs](PAPER.md) · [Lean index](CLAIMS.md) · [Literature review](PRIORITY.md) · [Verification](verification/check.txt)
+
+Write $p(G)$ for the smallest palette admitting a proper edge-colouring with no rainbow four-cycle. Colours may go unused. A graph with no avoiding colouring has $p(G)=\infty$. Squares may have chords.
+
+**The general degree-four problem remains open here.** The question asks for a uniform bound on the **finite** values at maximum degree at most four. [Prior work](https://github.com/QingCaiA/square-palette-threshold/tree/528bb918a1a362f15bdf359455253a77ea50c405) gives an unbounded family at degree five and a six-colour lower example at degree four.
+
+## Results
+
+* At maximum degree at most four, if every square passes through a vertex of degree two, [avoidance is equivalent to excluding $K_{2,4}$](Quartic/Classification.lean#L55). The finite values in this class are at most **13**. The proof uses one cyclic order to resolve competing assignments around triangles. Both endpoints of each copied edge count against a six-vertex budget.
+* If each edge lies in at most two squares and no vertex is joined to all vertices of a four-vertex path disjoint from it, [15 colours suffice](Quartic/Thin.lean#L70) at maximum degree at most four. The edge-load cut-off for universal existence is sharp even in triangle-free graphs. There is also a [local common-list theorem](Quartic/Thin.lean#L51) for general degree.
+* [Prescribed colourings extend](Quartic/Reduction.lean#L24) through any number of certified deletions with the same palette of at least 15 labels. A [structural deletion rule](Quartic/Layers.lean#L87) allows edge-disjoint layers to share vertices. At maximum degree at most four, when every square of the remainder meets a degree-two vertex in the remainder, the only [minimal forcing graph](Quartic/Reduction.lean#L72) on its support is $K_{2,4}$.
+* A [seven-vertex obstruction](Quartic/Obstruction.lean#L79) shows why a common-neighbour test alone fails. [Critical subgraphs](Quartic/Critical.lean#L37) for a finite minimum above 15 must have a square on large vertices and resist the deletions.
+
+The paper separates these statements from the prior selection theorem of Haxell, Szabó and Tardos, the older forcing examples and the earlier degree-five constructions. The constants 13 and 15 are upper bounds, without a claim of optimality.
+
+## Reproduction
+
+Use Python 3.10 or newer, Git and Lean 4.19.0 (commit prefix `6caaee842e94`). The [manifest](lake-manifest.json) pins mathlib to `c44e0c8ee63ca166450922a373c7409c5d26b00b` and locks eight further packages. To reuse matching, already built package checkouts, run
+
+```sh
+python verify.py --packages /path/to/pinned/.lake/packages
+python experiments.py
+```
+
+On a separate fresh checkout with Lean and Lake installed, obtain the corresponding packages and caches before checking.
+
+```sh
+lake exe cache get
+python verify.py
+python experiments.py
+```
+
+Keep the supplied manifest unchanged. The verifier checks the exact revisions and tracked changes of each dependency, serially compiles all local modules in a fresh temporary directory with warnings promoted to errors and checks the theorem inventory. [Audit.lean](Audit.lean) prints the types and transitive axioms of all named public theorems, prints selected declarations and audits every project declaration. [Replay.lean](Replay.lean) imports external dependencies into a new kernel environment and replays all project declarations. The toolchain and external cached dependencies are not recompiled. Use `--record` with the verification command to rewrite the log upon success.
+
+[Recorded result](verification/check.txt) — 26 modules, 136 named public theorems and lemmas, 436 declarations replayed including 285 theorem declarations. The count includes auxiliary declarations and the credited Hall proof. The only transitive axioms were `propext`, `Classical.choice` and `Quot.sound`.
+
+[Experiments](experiments.py) separately enumerate all labelled graphs of orders four through six with the degree cut-off, test a fixed-seed sample and compute the minimum palette on four examples. The solver branches over opposite pairs, discards merged classes that are not matchings and, for palette tests, colours the resulting intersection graph by backtracking. [Output](verification/examples.txt) is not used by Lean.
+
+QingCaiA · 13 December 2026 · Research with OpenAI Codex. [MIT code, CC BY 4.0 text and third-party terms](NOTICE.md). Priority and independent peer review have not been established.

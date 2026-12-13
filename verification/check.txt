@@ -1,0 +1,1838 @@
+Source checks passed for 26 modules and 136 named public theorems and lemmas.
+$ lean --version
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Checking git rev-parse HEAD and git status --porcelain --untracked-files=no
+mathlib
+c44e0c8ee63ca166450922a373c7409c5d26b00b
+plausible
+77e08eddc486491d7b9e470926b3dbe50319451a
+LeanSearchClient
+25078369972d295301f5a1e53c3e5850cf6d9d4c
+importGraph
+e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b
+proofwidgets
+c4919189477c3221e6a204008998b0d724f49904
+aesop
+5d50b08dedd7d69b3d9b3176e0d58a23af228884
+Qq
+fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02
+batteries
+f5d04a9c4973d401c8c92500711518f7c656f034
+Cli
+02dbd02bc00ec4916e99b04b2245b30200e200d0
+LEAN_PATH consists of a fresh build directory and the package build paths.
+$ lean -j1 -DwarningAsError=true -o $BUILD/Quartic/Hall.olean Quartic/Hall.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Quartic/Base.olean Quartic/Base.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Quartic/Owner.olean Quartic/Owner.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Quartic/Select.olean Quartic/Select.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Quartic/Transversal.olean Quartic/Transversal.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Quartic/Classes.olean Quartic/Classes.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Quartic/Squares.olean Quartic/Squares.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Quartic/Collision.olean Quartic/Collision.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Quartic/Boundary.olean Quartic/Boundary.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Quartic/Greedy.olean Quartic/Greedy.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Quartic/Thin.olean Quartic/Thin.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Quartic/Extension.olean Quartic/Extension.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Quartic/Layers.olean Quartic/Layers.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Quartic/Poles.olean Quartic/Poles.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Quartic/Switch.olean Quartic/Switch.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Quartic/Labels.olean Quartic/Labels.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Quartic/Avoid.olean Quartic/Avoid.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Quartic/Count.olean Quartic/Count.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Quartic/Compress.olean Quartic/Compress.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Quartic/Delete.olean Quartic/Delete.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Quartic/Classification.olean Quartic/Classification.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Quartic/Block.olean Quartic/Block.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Quartic/Reduction.olean Quartic/Reduction.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Quartic/Obstruction.olean Quartic/Obstruction.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Quartic/Critical.olean Quartic/Critical.lean
+$ lean -j1 -DwarningAsError=true -o $BUILD/Quartic.olean Quartic.lean
+PASS fresh compilation
+$ lean -j1 -DwarningAsError=true Audit.lean
+structure Quartic.Proper {V C : Type} (g : V → V → Prop) (c : V → V → C) : Prop
+number of parameters: 4
+fields:
+  Quartic.Proper.sym : ∀ {x y : V}, g x y → c x y = c y x
+  Quartic.Proper.inj : ∀ {x y z : V}, g x y → g x z → c x y = c x z → y = z
+constructor:
+  Quartic.Proper.mk {V C : Type} {g : V → V → Prop} {c : V → V → C} (sym : ∀ {x y : V}, g x y → c x y = c y x)
+    (inj : ∀ {x y z : V}, g x y → g x z → c x y = c x z → y = z) : Quartic.Proper g c
+def Quartic.Safe : {V C : Type} → (V → V → Prop) → (V → V → C) → Prop :=
+fun {V C : Type} (g : V → V → Prop) (c : V → V → C) =>
+  ∀ ⦃x y z w : V⦄, g x y → g y z → g z w → g w x → x ≠ z → y ≠ w → c x y = c z w ∨ c y z = c w x
+def Quartic.Simple : {V : Type} → (V → V → Prop) → Prop :=
+fun {V : Type} (g : V → V → Prop) => (∀ (x : V), ¬g x x) ∧ ∀ (x y : V), g x y → g y x
+def Quartic.Free : {V : Type} → (V → V → Prop) → ℕ → Prop :=
+fun {V : Type} (g : V → V → Prop) (q : ℕ) => ∃ (c : V → V → Fin q), Quartic.Proper g c ∧ Quartic.Safe g c
+def Quartic.AtMost : {V : Type} → (V → V → Prop) → ℕ → Prop :=
+fun {V : Type} (g : V → V → Prop) (d : ℕ) => ∀ (x : V) (S : Finset V), (∀ y ∈ S, g x y) → S.card ≤ d
+def Quartic.Degree : {V : Type} → (V → V → Prop) → ℕ → Prop :=
+fun {V : Type} (g : V → V → Prop) (d : ℕ) =>
+  Quartic.AtMost g d ∧ ∃ (x : V) (S : Finset V), (∀ y ∈ S, g x y) ∧ S.card = d
+def Quartic.Index : {V : Type} → (V → V → Prop) → ℕ → Prop :=
+fun {V : Type} (g : V → V → Prop) (d : ℕ) =>
+  (∃ (c : V → V → Fin d), Quartic.Proper g c) ∧ ∀ {q : ℕ} (c : V → V → Fin q), Quartic.Proper g c → d ≤ q
+def Quartic.Forces : {V : Type} → (V → V → Prop) → Prop :=
+fun {V : Type} (g : V → V → Prop) => ∀ (C : Type) (c : V → V → C), Quartic.Proper g c → ¬Quartic.Safe g c
+structure Quartic.Quad {V : Type} (g : V → V → Prop) (x y z w : V) : Prop
+number of parameters: 6
+fields:
+  Quartic.Quad.a : g x y
+  Quartic.Quad.b : g y z
+  Quartic.Quad.c : g z w
+  Quartic.Quad.d : g w x
+  Quartic.Quad.e : x ≠ z
+  Quartic.Quad.f : y ≠ w
+constructor:
+  Quartic.Quad.mk {V : Type} {g : V → V → Prop} {x y z w : V} (a : g x y) (b : g y z) (c : g z w) (d : g w x)
+    (e : x ≠ z) (f : y ≠ w) : Quartic.Quad g x y z w
+def Quartic.Common : {V : Type} → (V → V → Prop) → V → V → V → Prop :=
+fun {V : Type} (g : V → V → Prop) (a b z : V) => g a z ∧ g b z
+def Quartic.Small : {V : Type} → (V → V → Prop) → V → Prop :=
+fun {V : Type} (g : V → V → Prop) (v : V) => ∀ ⦃a b z : V⦄, g v a → g v b → g v z → a ≠ b → z = a ∨ z = b
+def Quartic.CoreFree : {V : Type} → (V → V → Prop) → Prop :=
+fun {V : Type} (g : V → V → Prop) =>
+  ∀ ⦃x y z w : V⦄,
+    Quartic.Quad g x y z w → Quartic.Small g x ∨ Quartic.Small g y ∨ Quartic.Small g z ∨ Quartic.Small g w
+def Quartic.NoFour : {V : Type} → (V → V → Prop) → Prop :=
+fun {V : Type} (g : V → V → Prop) =>
+  ∀ ⦃a b : V⦄, a ≠ b → ∀ (S : Finset V), (∀ z ∈ S, Quartic.Common g a b z) → S.card ≤ 3
+structure Quartic.Frame {V : Type} (g : V → V → Prop) : Prop
+number of parameters: 2
+fields:
+  Quartic.Frame.sg : Quartic.Simple g
+  Quartic.Frame.deg : Quartic.AtMost g 4
+  Quartic.Frame.cf : Quartic.CoreFree g
+  Quartic.Frame.nf : Quartic.NoFour g
+constructor:
+  Quartic.Frame.mk {V : Type} {g : V → V → Prop} (sg : Quartic.Simple g) (deg : Quartic.AtMost g 4)
+    (cf : Quartic.CoreFree g) (nf : Quartic.NoFour g) : Quartic.Frame g
+def Quartic.NoFan : {V : Type} → (V → V → Prop) → Prop :=
+fun {V : Type} (g : V → V → Prop) =>
+  ∀ ⦃x y z w u v : V⦄, Quartic.Quad g x y z w → Quartic.Quad g x y u v → z = v → w = u
+def Quartic.Load : {V : Type} → (V → V → Prop) → ℕ → Prop :=
+fun {V : Type} (g : V → V → Prop) (b : ℕ) =>
+  ∀ (x y : V) (S : Finset (V × V)), (∀ v ∈ S, Quartic.Quad g x y v.1 v.2) → S.card ≤ b
+structure Quartic.Poles {V : Type} (g : V → V → Prop) (x y : V) : Prop
+number of parameters: 4
+fields:
+  Quartic.Poles.ne : x ≠ y
+  Quartic.Poles.left : ¬Quartic.Small g x
+  Quartic.Poles.right : ¬Quartic.Small g y
+constructor:
+  Quartic.Poles.mk {V : Type} {g : V → V → Prop} {x y : V} (ne : x ≠ y) (left : ¬Quartic.Small g x)
+    (right : ¬Quartic.Small g y) : Quartic.Poles g x y
+structure Quartic.Anchor {V : Type} (g : V → V → Prop) (b : V → V → V) : Prop
+number of parameters: 3
+fields:
+  Quartic.Anchor.common : ∀ ⦃x y z : V⦄, Quartic.Poles g x y → Quartic.Common g x y z → Quartic.Common g x y (b x y)
+  Quartic.Anchor.first : ∀ ⦃x y z : V⦄, Quartic.Poles g x y → Quartic.Common g x y z → ¬Quartic.Small g z → z = b x y
+  Quartic.Anchor.swap : ∀ ⦃x y : V⦄, x ≠ y → b x y = b y x
+constructor:
+  Quartic.Anchor.mk {V : Type} {g : V → V → Prop} {b : V → V → V}
+    (common : ∀ ⦃x y z : V⦄, Quartic.Poles g x y → Quartic.Common g x y z → Quartic.Common g x y (b x y))
+    (first : ∀ ⦃x y z : V⦄, Quartic.Poles g x y → Quartic.Common g x y z → ¬Quartic.Small g z → z = b x y)
+    (swap : ∀ ⦃x y : V⦄, x ≠ y → b x y = b y x) : Quartic.Anchor g b
+structure Quartic.Extra {V : Type} (g : V → V → Prop) (b : V → V → V) (x y v : V) : Prop
+number of parameters: 6
+fields:
+  Quartic.Extra.poles : Quartic.Poles g x y
+  Quartic.Extra.col : Quartic.Common g x y v
+  Quartic.Extra.other : v ≠ b x y
+constructor:
+  Quartic.Extra.mk {V : Type} {g : V → V → Prop} {b : V → V → V} {x y v : V} (poles : Quartic.Poles g x y)
+    (col : Quartic.Common g x y v) (other : v ≠ b x y) : Quartic.Extra g b x y v
+structure Quartic.Switch {V : Type} (g : V → V → Prop) (B : V → V → V) (D : V → V → V → Prop) : Prop
+number of parameters: 4
+fields:
+  Quartic.Switch.poles : ∀ ⦃x y v : V⦄, Quartic.Extra g B x y v → (D x y v ↔ ¬D y x v)
+  Quartic.Switch.columns : ∀ ⦃x y v w : V⦄,
+      Quartic.Extra g B x y v → Quartic.Extra g B x y w → v ≠ w → (D x y v ↔ ¬D x y w)
+  Quartic.Switch.angle : ∀ ⦃x y z v w : V⦄,
+      Quartic.Extra g B x y v → Quartic.Extra g B x z w → B x y = z → B x z = y → D x y v → ¬D x z w
+constructor:
+  Quartic.Switch.mk {V : Type} {g : V → V → Prop} {B : V → V → V} {D : V → V → V → Prop}
+    (poles : ∀ ⦃x y v : V⦄, Quartic.Extra g B x y v → (D x y v ↔ ¬D y x v))
+    (columns : ∀ ⦃x y v w : V⦄, Quartic.Extra g B x y v → Quartic.Extra g B x y w → v ≠ w → (D x y v ↔ ¬D x y w))
+    (angle :
+      ∀ ⦃x y z v w : V⦄,
+        Quartic.Extra g B x y v → Quartic.Extra g B x z w → B x y = z → B x z = y → D x y v → ¬D x z w) :
+    Quartic.Switch g B D
+def Quartic.Mark : {V : Type} → (V → V → Prop) → (V → V → V) → V → V → Prop :=
+fun {V : Type} (g : V → V → Prop) (B : V → V → V) (x v : V) => ∃ (y : V), Quartic.Extra g B x y v
+def Quartic.outTag : {V : Type} →
+  [inst : DecidableEq V] → (V → V → V) → (V → V → V → Prop) → V → V → V → Quartic.Label V :=
+fun {V : Type} [DecidableEq V] (B : V → V → V) (D : V → V → V → Prop) (x y v : V) =>
+  if D x y v then Quartic.mainTag y (B x y) else Quartic.spare x y
+def Quartic.raw : {V : Type} →
+  [inst : DecidableEq V] → (V → V → Prop) → (V → V → V) → (V → V → V → Prop) → V → V → Quartic.Label V :=
+fun {V : Type} [DecidableEq V] (g : V → V → Prop) (B : V → V → V) (D : V → V → V → Prop) (x v : V) =>
+  if h : Quartic.Mark g B x v then Quartic.outTag B D x (Exists.choose h) v
+  else if k : Quartic.Mark g B v x then Quartic.outTag B D v (Exists.choose k) x else Quartic.mainTag x v
+def Quartic.Choice : {V : Type} → [inst : DecidableEq V] → (g : V → V → Prop) → (Quartic.Link g → Prop) → Prop :=
+fun {V : Type} [DecidableEq V] (g : V → V → Prop) (p : Quartic.Link g → Prop) =>
+  (∀ (l : Quartic.Link g), p l ↔ ¬p (Quartic.flip l)) ∧ Quartic.Sparse Quartic.side p
+def Quartic.Meet : {X E : Type} → (X → Finset E) → X → X → Prop :=
+fun {X E : Type} (r : X → Finset E) (x y : X) => x ≠ y ∧ ∃ e ∈ r x, e ∈ r y
+def Quartic.Sparse : {X E : Type} → (X → Finset E) → (X → Prop) → Prop :=
+fun {X E : Type} (r : X → Finset E) (p : X → Prop) =>
+  ∀ (x y z : X), p x → p y → p z → Quartic.Meet r x y → Quartic.Meet r x z → y = z
+def Quartic.Together : {E X : Type} → (X → Finset E) → (X → Prop) → E → E → Prop :=
+fun {E X : Type} (r : X → Finset E) (p : X → Prop) (e f : E) =>
+  e = f ∨ ∃ (x : X) (y : X), p x ∧ p y ∧ e ∈ r x ∧ f ∈ r y ∧ Quartic.Over r x y
+@[reducible] def Quartic.Link : {V : Type} → [inst : DecidableEq V] → (V → V → Prop) → Type :=
+fun {V : Type} [DecidableEq V] (g : V → V → Prop) =>
+  { l : Quartic.Board V // ∃ (x : V) (y : V) (z : V) (w : V), Quartic.Quad g x y z w ∧ l = Quartic.tile x y z w }
+def Quartic.side : {V : Type} →
+  [inst : DecidableEq V] → {g : V → V → Prop} → Quartic.Link g → Finset (Quartic.Edge V) :=
+fun {V : Type} [DecidableEq V] {g : V → V → Prop} (l : Quartic.Link g) => (↑l).1
+def Quartic.limit : ℕ → ℕ :=
+fun (d : ℕ) => 2 * (d - 1) + 4 * (d - 2) + 1
+def Quartic.LocalLists : {V C : Type} →
+  [inst : DecidableEq V] → (V → V → Prop) → ℕ → (Quartic.Edge V → Finset C) → Prop :=
+fun {V C : Type} [DecidableEq V] (g : V → V → Prop) (d : ℕ) (L : Quartic.Edge V → Finset C) =>
+  ∀ (a : Quartic.Edge V),
+    Quartic.Live g a →
+      ∀ (B : Finset (Quartic.Edge V)),
+        a ∈ B →
+          B.card ≤ 3 →
+            (∀ b ∈ B, b ≠ a → ∃ (l : Quartic.Link g), a ∈ Quartic.side l ∧ b ∈ Quartic.side l) →
+              (∀ b ∈ B, ∀ f ∈ B, b ≠ f → Disjoint b f) → ∃ (A : Finset C), Quartic.limit d ≤ A.card ∧ ∀ b ∈ B, A ⊆ L b
+structure Quartic.Layer {V : Type} (g r t : V → V → Prop) : Prop
+number of parameters: 4
+fields:
+  Quartic.Layer.old : Quartic.Simple r
+  Quartic.Layer.new : Quartic.Simple t
+  Quartic.Layer.split : ∀ (x y : V), g x y ↔ r x y ∨ t x y
+  Quartic.Layer.dis : ∀ ⦃x y : V⦄, t x y → ¬r x y
+  Quartic.Layer.closed : ∀ ⦃x y z w : V⦄, Quartic.Quad g x y z w → Quartic.Quad r x y z w ∨ Quartic.Quad t x y z w
+constructor:
+  Quartic.Layer.mk {V : Type} {g r t : V → V → Prop} (old : Quartic.Simple r) (new : Quartic.Simple t)
+    (split : ∀ (x y : V), g x y ↔ r x y ∨ t x y) (dis : ∀ ⦃x y : V⦄, t x y → ¬r x y)
+    (closed : ∀ ⦃x y z w : V⦄, Quartic.Quad g x y z w → Quartic.Quad r x y z w ∨ Quartic.Quad t x y z w) :
+    Quartic.Layer g r t
+structure Quartic.Peel {V : Type} [DecidableEq V] [Fintype V] (g r : V → V → Prop)
+  (T : Quartic.Edge V → Quartic.Edge V → Prop) (q : ℕ) : Prop
+number of parameters: 7
+fields:
+  Quartic.Peel.base : Quartic.Simple r
+  Quartic.Peel.sub : Quartic.Below r g
+  Quartic.Peel.rel : Equivalence T
+  Quartic.Peel.apart : ∀ ⦃a b : Quartic.Edge V⦄, T a b → a ≠ b → Quartic.Live g a ∧ ¬Quartic.Live r a ∧ Disjoint a b
+  Quartic.Peel.cost : ∀ (a : Quartic.Edge V),
+      Quartic.Live g a → ¬Quartic.Live r a → ((Quartic.cell T a).biUnion (Quartic.rim g)).card < q
+  Quartic.Peel.cover : ∀ ⦃x y z w : V⦄,
+      Quartic.Quad g x y z w → Quartic.Quad r x y z w ∨ T {x, y} {z, w} ∨ T {y, z} {w, x}
+constructor:
+  Quartic.Peel.mk {V : Type} [DecidableEq V] [Fintype V] {g r : V → V → Prop}
+    {T : Quartic.Edge V → Quartic.Edge V → Prop} {q : ℕ} (base : Quartic.Simple r) (sub : Quartic.Below r g)
+    (rel : Equivalence T)
+    (apart : ∀ ⦃a b : Quartic.Edge V⦄, T a b → a ≠ b → Quartic.Live g a ∧ ¬Quartic.Live r a ∧ Disjoint a b)
+    (cost :
+      ∀ (a : Quartic.Edge V),
+        Quartic.Live g a → ¬Quartic.Live r a → ((Quartic.cell T a).biUnion (Quartic.rim g)).card < q)
+    (cover : ∀ ⦃x y z w : V⦄, Quartic.Quad g x y z w → Quartic.Quad r x y z w ∨ T {x, y} {z, w} ∨ T {y, z} {w, x}) :
+    Quartic.Peel g r T q
+inductive Quartic.Reduces : {V : Type} →
+  [inst : DecidableEq V] → [inst : Fintype V] → (V → V → Prop) → (V → V → Prop) → Prop
+number of parameters: 3
+constructors:
+Quartic.Reduces.refl : ∀ {V : Type} [inst : DecidableEq V] [inst_1 : Fintype V] (g : V → V → Prop), Quartic.Reduces g g
+Quartic.Reduces.step : ∀ {V : Type} [inst : DecidableEq V] [inst_1 : Fintype V] {g r t : V → V → Prop}
+  {T : Quartic.Edge V → Quartic.Edge V → Prop}, Quartic.Peel g r T 15 → Quartic.Reduces r t → Quartic.Reduces g t
+def Quartic.Resolved : {V : Type} → [inst : DecidableEq V] → [inst : Fintype V] → (V → V → Prop) → Prop :=
+fun {V : Type} [DecidableEq V] [Fintype V] (g : V → V → Prop) =>
+  ∃ (r : V → V → Prop), Quartic.Reduces g r ∧ Quartic.CoreFree r
+def Quartic.Critical : {V : Type} → (V → V → Prop) → ℕ → Prop :=
+fun {V : Type} (g : V → V → Prop) (q : ℕ) =>
+  Quartic.Simple g ∧
+    Quartic.AtMost g 4 ∧
+      Quartic.Avoidable g ∧
+        ¬Quartic.Free g q ∧
+          ∀ (r : V → V → Prop),
+            Quartic.Simple r → Quartic.Below r g → (∃ (x : V) (y : V), g x y ∧ ¬r x y) → Quartic.Free r q
+def Quartic.Minimal : {V : Type} → (V → V → Prop) → Prop :=
+fun {V : Type} (g : V → V → Prop) =>
+  Quartic.Simple g ∧
+    Quartic.Forces g ∧
+      ∀ (r : V → V → Prop),
+        Quartic.Simple r → Quartic.Below r g → (∃ (x : V) (y : V), g x y ∧ ¬r x y) → Quartic.Avoidable r
+def Quartic.Block : {V : Type} → V → V → Finset V → V → V → Prop :=
+fun {V : Type} (a b : V) (U : Finset V) (x y : V) => (x = a ∨ x = b) ∧ y ∈ U ∨ (y = a ∨ y = b) ∧ x ∈ U
+structure Quartic.Four {V : Type} (a b : V) (U : Finset V) : Prop
+number of parameters: 4
+fields:
+  Quartic.Four.ne : a ≠ b
+  Quartic.Four.left : a ∉ U
+  Quartic.Four.right : b ∉ U
+  Quartic.Four.card : U.card = 4
+constructor:
+  Quartic.Four.mk {V : Type} {a b : V} {U : Finset V} (ne : a ≠ b) (left : a ∉ U) (right : b ∉ U) (card : U.card = 4) :
+    Quartic.Four a b U
+def Quartic.Avoidable : {V : Type} → (V → V → Prop) → Prop :=
+fun {V : Type} (g : V → V → Prop) => ∃ (C : Type) (c : V → V → C), Quartic.Proper g c ∧ Quartic.Safe g c
+Quartic.rect {V : Type} [DecidableEq V] {g : V → V → Prop} {B : V → V → V} {D : V → V → V → Prop} {x y v w : V}
+  (f : Quartic.Frame g) (s : Quartic.Anchor g B) (d : Quartic.Switch g B D) (p : Quartic.Poles g x y)
+  (u : Quartic.Common g x y v) (i : Quartic.Common g x y w) (ne : v ≠ w) :
+  Quartic.raw g B D x v = Quartic.raw g B D y w ∨ Quartic.raw g B D y v = Quartic.raw g B D x w
+'Quartic.rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Quartic.raw_safe : ∀ {V : Type} [inst : DecidableEq V] {g : V → V → Prop} {B : V → V → V}
+  {D : V → V → V → Prop},
+  Quartic.Frame g →
+    Quartic.Anchor g B → Quartic.Switch g B D → Quartic.Separated g → Quartic.Safe g (Quartic.raw g B D) :=
+fun {V : Type} [DecidableEq V] {g : V → V → Prop} {B : V → V → V} {D : V → V → V → Prop} (f : Quartic.Frame g)
+    (s : Quartic.Anchor g B) (d : Quartic.Switch g B D) (ind : Quartic.Separated g) ⦃x v y w : V⦄ (a : g x v)
+    (b : g v y) (c : g y w) (e : g w x) (xy : x ≠ y) (vw : v ≠ w) =>
+  let_fun sy := fun {a b : V} (i : g a b) => (Quartic.raw_proper f s d).sym i;
+  if k : ¬Quartic.Small g x ∧ ¬Quartic.Small g y then
+    Eq.mpr
+      (id
+        (congrArg
+          (fun (_a : Quartic.Label V) => Quartic.raw g B D x v = Quartic.raw g B D y w ∨ _a = Quartic.raw g B D w x)
+          (sy b)))
+      (Eq.mpr
+        (id
+          (congrArg
+            (fun (_a : Quartic.Label V) => Quartic.raw g B D x v = Quartic.raw g B D y w ∨ Quartic.raw g B D y v = _a)
+            (sy e)))
+        (Quartic.rect f s d { ne := xy, left := k.left, right := k.right } ⟨a, f.sg.right v y b⟩ ⟨f.sg.right w x e, c⟩
+          vw))
+  else
+    let_fun m :=
+      if l : Quartic.Small g x then ⟨ind a l, ind (f.sg.right w x e) l⟩
+      else
+        let_fun n := Classical.byContradiction fun (n : ¬Quartic.Small g y) => k ⟨l, n⟩;
+        ⟨ind (f.sg.right v y b) n, ind c n⟩;
+    Eq.mpr
+      (id
+        (congrArg
+          (fun (_a : Quartic.Label V) => _a = Quartic.raw g B D y w ∨ Quartic.raw g B D v y = Quartic.raw g B D w x)
+          (sy a)))
+      (Eq.mpr
+        (id
+          (congrArg
+            (fun (_a : Quartic.Label V) => Quartic.raw g B D v x = _a ∨ Quartic.raw g B D v y = Quartic.raw g B D w x)
+            (sy c)))
+        (Or.imp id Eq.symm
+          (Quartic.rect f s d { ne := vw, left := m.left, right := m.right } ⟨f.sg.right x v a, e⟩ ⟨b, f.sg.right y w c⟩
+            xy)))
+'Quartic.raw_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.origin {V : Type} [DecidableEq V] {g : V → V → Prop} {B : V → V → V} {D : V → V → V → Prop} {x y v w : V}
+  (f : Quartic.Frame g) (s : Quartic.Anchor g B) (e : g x v) (t : Quartic.raw g B D x v = Quartic.mainTag y w) :
+  g y w ∧
+    ({x, v} = {y, w} ∨
+      ∃ (a : V) (b : V) (i : V) (j : V), {x, v} = {a, b} ∧ {y, w} = {i, j} ∧ Quartic.Quad g i j a b ∧ Quartic.Small g b)
+'Quartic.origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.spare_support {V : Type} [DecidableEq V] {g : V → V → Prop} {B : V → V → V} {D : V → V → V → Prop} {x y v w : V}
+  (f : Quartic.Frame g) (s : Quartic.Anchor g B) (t : Quartic.raw g B D x v = Quartic.spare y w) :
+  y ∈ {x, v} ∨ w ∈ {x, v}
+'Quartic.spare_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.degree_floor {V : Type} {g : V → V → Prop} {d q : ℕ} (h : Quartic.Degree g d) {c : V → V → Fin q}
+  (p : Quartic.Proper g c) : d ≤ q
+'Quartic.degree_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.Four.sg {V : Type} {a b : V} {U : Finset V} (k : Quartic.Four a b U) : Quartic.Simple (Quartic.Block a b U)
+'Quartic.Four.sg' depends on axioms: [propext, Quot.sound]
+Quartic.Four.small {V : Type} {a b : V} {U : Finset V} (k : Quartic.Four a b U) {x : V} (i : x ∈ U) :
+  Quartic.Small (Quartic.Block a b U) x
+'Quartic.Four.small' depends on axioms: [propext, Quot.sound]
+Quartic.Four.core {V : Type} {a b : V} {U : Finset V} (k : Quartic.Four a b U) : Quartic.CoreFree (Quartic.Block a b U)
+'Quartic.Four.core' depends on axioms: [propext, Quot.sound]
+Quartic.Four.forces {V : Type} {a b : V} {U : Finset V} (k : Quartic.Four a b U) : Quartic.Forces (Quartic.Block a b U)
+'Quartic.Four.forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.Four.degree {V : Type} {a b : V} {U : Finset V} (k : Quartic.Four a b U) :
+  Quartic.Degree (Quartic.Block a b U) 4
+'Quartic.Four.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.Four.tf {V : Type} {a b : V} {U : Finset V} (k : Quartic.Four a b U) :
+  Quartic.TriangleFree (Quartic.Block a b U)
+'Quartic.Four.tf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.Four.load {V : Type} {a b : V} {U : Finset V} (k : Quartic.Four a b U) : Quartic.Load (Quartic.Block a b U) 3
+'Quartic.Four.load' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.four_iff {V : Type} {g : V → V → Prop} (s : Quartic.Simple g) :
+  ¬Quartic.NoFour g ↔ ∃ (a : V) (b : V) (U : Finset V), Quartic.Four a b U ∧ Quartic.Below (Quartic.Block a b U) g
+'Quartic.four_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.Four.minimal {V : Type} {a b : V} {U : Finset V} [Fintype V] (k : Quartic.Four a b U) :
+  Quartic.Minimal (Quartic.Block a b U)
+'Quartic.Four.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Quartic.sharp_load : ∃ (g : Fin 6 → Fin 6 → Prop),
+  Quartic.Simple g ∧
+    Quartic.Degree g 4 ∧
+      Quartic.TriangleFree g ∧ Quartic.Load g 3 ∧ ¬Quartic.Load g 2 ∧ Quartic.CoreFree g ∧ Quartic.Minimal g :=
+let_fun k :=
+  { ne := of_decide_eq_true (id (Eq.refl true)), left := of_decide_eq_true (id (Eq.refl true)),
+    right := of_decide_eq_true (id (Eq.refl true)), card := of_decide_eq_true (id (Eq.refl true)) };
+Exists.intro (Quartic.Block 0 1 {2, 3, 4, 5})
+  ⟨Quartic.Four.sg k,
+    ⟨Quartic.Four.degree k,
+      ⟨Quartic.Four.tf k,
+        ⟨Quartic.Four.load k,
+          ⟨fun (h : Quartic.Load (Quartic.Block 0 1 {2, 3, 4, 5}) 2) =>
+            Quartic.neg_forces.mpr
+              (Quartic.Free.possible
+                (Quartic.triangle_free (Quartic.Four.sg k) (Quartic.Four.degree k).left (Quartic.Four.tf k) h))
+              (Quartic.Four.forces k),
+            ⟨Quartic.Four.core k, Quartic.Four.minimal k⟩⟩⟩⟩⟩⟩
+'Quartic.sharp_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.adj {V : Type} [Fintype V] {g : V → V → Prop} {x y : V} : y ∈ Quartic.nbr g x ↔ g x y
+'Quartic.adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.rim_mem {V : Type} [DecidableEq V] [Fintype V] {g : V → V → Prop} {e f : Quartic.Edge V} :
+  f ∈ Quartic.rim g e ↔ Quartic.Live g f ∧ f ≠ e ∧ ¬Disjoint e f
+'Quartic.rim_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.rim_size {V : Type} [DecidableEq V] [Fintype V] {g : V → V → Prop} {d : ℕ} (h : Quartic.Simple g)
+  (deg : Quartic.AtMost g d) {e : Quartic.Edge V} (l : Quartic.Live g e) : (Quartic.rim g e).card ≤ 2 * (d - 1)
+'Quartic.rim_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.extra_size {V : Type} [DecidableEq V] [Fintype V] {g : V → V → Prop} {d : ℕ} {p : Quartic.Link g → Prop}
+  (h : Quartic.Simple g) (deg : Quartic.AtMost g d) {a b : Quartic.Edge V} (t : Quartic.Step Quartic.side p a b)
+  (ne : b ≠ a) : (Quartic.rim g b \ Quartic.rim g a).card ≤ 2 * (d - 2)
+'Quartic.extra_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.frontier {V : Type} [DecidableEq V] [Fintype V] {g : V → V → Prop} {d : ℕ} {p : Quartic.Link g → Prop}
+  (h : Quartic.Simple g) (deg : Quartic.AtMost g d) (c : Quartic.Choice g p) {e : Quartic.Edge V}
+  (l : Quartic.Live g e) : ((Quartic.bag Quartic.side p e).biUnion (Quartic.rim g)).card < Quartic.limit d
+'Quartic.frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.Over.sym {E X : Type} {r : X → Finset E} {x y : X} (h : Quartic.Over r x y) : Quartic.Over r y x
+'Quartic.Over.sym' depends on axioms: [propext, Quot.sound]
+Quartic.Sparse.fork {E X : Type} {r : X → Finset E} {p : X → Prop} (h : Quartic.Sparse r p) {x y z : X} (a : p x)
+  (b : p y) (c : p z) (u : Quartic.Over r x y) (v : Quartic.Over r x z) : x = y ∨ x = z ∨ y = z
+'Quartic.Sparse.fork' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.Sparse.join {E X : Type} {r : X → Finset E} {p : X → Prop} (h : Quartic.Sparse r p) {x y z : X} (a : p x)
+  (b : p y) (c : p z) (u : Quartic.Over r x y) (v : Quartic.Over r y z) : Quartic.Over r x z
+'Quartic.Sparse.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.Together.sym {E X : Type} {r : X → Finset E} {p : X → Prop} {e f : E} (h : Quartic.Together r p e f) :
+  Quartic.Together r p f e
+'Quartic.Together.sym' depends on axioms: [propext, Quot.sound]
+Quartic.Together.trans {E X : Type} {r : X → Finset E} {p : X → Prop} (s : Quartic.Sparse r p) {e f d : E}
+  (h : Quartic.Together r p e f) (k : Quartic.Together r p f d) : Quartic.Together r p e d
+'Quartic.Together.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.inside {E X : Type} {r : X → Finset E} {p : X → Prop} [Fintype E] {e f : E} :
+  f ∈ Quartic.bag r p e ↔ Quartic.Together r p e f
+'Quartic.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.self {E X : Type} {r : X → Finset E} {p : X → Prop} [Fintype E] (e : E) : e ∈ Quartic.bag r p e
+'Quartic.self' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.same {E X : Type} {r : X → Finset E} {p : X → Prop} [Fintype E] (s : Quartic.Sparse r p) {e f : E}
+  (h : Quartic.Together r p e f) : Quartic.bag r p e = Quartic.bag r p f
+'Quartic.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.Step.join {E X : Type} {r : X → Finset E} {p : X → Prop} {a b : E} (h : Quartic.Step r p a b) :
+  Quartic.Together r p a b
+'Quartic.Step.join' depends on axioms: [propext, Quot.sound]
+Quartic.centre {E X : Type} {r : X → Finset E} {p : X → Prop} [Fintype E] (s : Quartic.Sparse r p)
+  (size : ∀ (x : X), (r x).card = 2) (e : E) :
+  ∃ a ∈ Quartic.bag r p e, (Quartic.bag r p e).card ≤ 3 ∧ ∀ b ∈ Quartic.bag r p e, b ≠ a → Quartic.Step r p a b
+'Quartic.centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.neg_forces {V : Type} {g : V → V → Prop} : ¬Quartic.Forces g ↔ Quartic.Avoidable g
+'Quartic.neg_forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.Free.possible {V : Type} {g : V → V → Prop} {q : ℕ} (w : Quartic.Free g q) : Quartic.Avoidable g
+'Quartic.Free.possible' does not depend on any axioms
+Quartic.columns {V : Type} {g : V → V → Prop} (h : Quartic.Simple g) (ok : Quartic.Avoidable g) : Quartic.NoFour g
+'Quartic.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Quartic.classification : ∀ {V : Type} {g : V → V → Prop} [inst : Fintype V],
+  Quartic.Simple g →
+    Quartic.AtMost g 4 →
+      Quartic.CoreFree g →
+        (Quartic.Avoidable g ↔ Quartic.NoFour g) ∧
+          (Quartic.Free g 13 ↔ Quartic.NoFour g) ∧ (Quartic.Forces g ↔ ¬Quartic.NoFour g) :=
+fun {V : Type} {g : V → V → Prop} [Fintype V] (h : Quartic.Simple g) (deg : Quartic.AtMost g 4)
+    (cf : Quartic.CoreFree g) =>
+  let_fun ok := fun (n : Quartic.NoFour g) => Quartic.core_palette { sg := h, deg := deg, cf := cf, nf := n };
+  let_fun e := { mp := Quartic.columns h, mpr := fun (n : Quartic.NoFour g) => Quartic.Free.possible (ok n) };
+  ⟨e,
+    ⟨{ mp := fun (m : Quartic.Free g 13) => Quartic.columns h (Quartic.Free.possible m), mpr := ok },
+      Eq.mpr (id (congrArg (fun (_a : Prop) => Quartic.Forces g ↔ ¬_a) (Eq.symm (propext e))))
+        (Eq.mpr (id (congrArg (fun (_a : Prop) => Quartic.Forces g ↔ ¬_a) (Eq.symm (propext Quartic.neg_forces))))
+          (Eq.mpr (id (congrArg (fun (_a : Prop) => Quartic.Forces g ↔ _a) (propext not_not))) Iff.rfl))⟩⟩
+'Quartic.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.small_iff {V : Type} {g : V → V → Prop} {a : V} :
+  Quartic.Small g a ↔ ∀ (U : Finset V), (∀ x ∈ U, g a x) → U.card ≤ 2
+'Quartic.small_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.enlarge {V : Type} {g : V → V → Prop} {i j : ℕ} (le : i ≤ j) (w : Quartic.Free g i) : Quartic.Free g j
+'Quartic.enlarge' does not depend on any axioms
+theorem Quartic.necessary : ∀ {V : Type} {g : V → V → Prop} [inst : Fintype V],
+  Quartic.Simple g →
+    Quartic.AtMost g 4 →
+      Quartic.Avoidable g →
+        ¬Quartic.Free g 15 →
+          (∃ (x : V) (y : V) (z : V) (w : V),
+              Quartic.Quad g x y z w ∧
+                ¬Quartic.Small g x ∧ ¬Quartic.Small g y ∧ ¬Quartic.Small g z ∧ ¬Quartic.Small g w) ∧
+            (¬Quartic.NoFan g ∨ ¬Quartic.Load g 2) :=
+fun {V : Type} {g : V → V → Prop} [Fintype V] (h : Quartic.Simple g) (deg : Quartic.AtMost g 4)
+    (possible : Quartic.Avoidable g) (large : ¬Quartic.Free g 15) =>
+  ⟨let_fun no := fun (cf : Quartic.CoreFree g) =>
+      large
+        (Quartic.enlarge (of_decide_eq_true (id (Eq.refl true)))
+          ((Quartic.classification h deg cf).right.left.mpr (Quartic.columns h possible)));
+    Eq.mp
+      (Eq.trans
+        (Mathlib.Tactic.PushNeg.not_forall_eq fun ⦃x : V⦄ =>
+          ∀ ⦃y z w : V⦄,
+            Quartic.Quad g x y z w → Quartic.Small g x ∨ Quartic.Small g y ∨ Quartic.Small g z ∨ Quartic.Small g w)
+        (congrArg Exists
+          (funext fun ⦃x : V⦄ =>
+            Eq.trans
+              (Mathlib.Tactic.PushNeg.not_forall_eq fun ⦃y : V⦄ =>
+                ∀ ⦃z w : V⦄,
+                  Quartic.Quad g x y z w →
+                    Quartic.Small g x ∨ Quartic.Small g y ∨ Quartic.Small g z ∨ Quartic.Small g w)
+              (congrArg Exists
+                (funext fun ⦃y : V⦄ =>
+                  Eq.trans
+                    (Mathlib.Tactic.PushNeg.not_forall_eq fun ⦃z : V⦄ =>
+                      ∀ ⦃w : V⦄,
+                        Quartic.Quad g x y z w →
+                          Quartic.Small g x ∨ Quartic.Small g y ∨ Quartic.Small g z ∨ Quartic.Small g w)
+                    (congrArg Exists
+                      (funext fun ⦃z : V⦄ =>
+                        Eq.trans
+                          (Mathlib.Tactic.PushNeg.not_forall_eq fun ⦃w : V⦄ =>
+                            Quartic.Quad g x y z w →
+                              Quartic.Small g x ∨ Quartic.Small g y ∨ Quartic.Small g z ∨ Quartic.Small g w)
+                          (congrArg Exists
+                            (funext fun ⦃w : V⦄ =>
+                              Eq.trans
+                                (Mathlib.Tactic.PushNeg.not_implies_eq (Quartic.Quad g x y z w)
+                                  (Quartic.Small g x ∨ Quartic.Small g y ∨ Quartic.Small g z ∨ Quartic.Small g w))
+                                (congrArg (And (Quartic.Quad g x y z w))
+                                  (Eq.trans
+                                    (Mathlib.Tactic.PushNeg.not_or_eq (Quartic.Small g x)
+                                      (Quartic.Small g y ∨ Quartic.Small g z ∨ Quartic.Small g w))
+                                    (congrArg (And ¬Quartic.Small g x)
+                                      (Eq.trans
+                                        (Mathlib.Tactic.PushNeg.not_or_eq (Quartic.Small g y)
+                                          (Quartic.Small g z ∨ Quartic.Small g w))
+                                        (congrArg (And ¬Quartic.Small g y)
+                                          (Mathlib.Tactic.PushNeg.not_or_eq (Quartic.Small g z)
+                                            (Quartic.Small g w))))))))))))))))
+      no,
+    if f : Quartic.NoFan g then
+      Or.inr fun (l : Quartic.Load g 2) =>
+        large (Quartic.thin_palette h deg f l (of_decide_eq_true (id (Eq.refl true))))
+    else Or.inl f⟩
+'Quartic.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.one {V : Type} [DecidableEq V] {g : V → V → Prop} {x y z w : V} {p : Quartic.Link g → Prop}
+  (c : Quartic.Choice g p) (s : Quartic.Quad g x y z w) : p (Quartic.link s) ∨ p (Quartic.link ⋯)
+'Quartic.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.first {V : Type} [DecidableEq V] {g : V → V → Prop} {x y z w : V} (s : Quartic.Quad g x y z w) :
+  {x, y} ∈ Quartic.side (Quartic.link s)
+'Quartic.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.last {V : Type} [DecidableEq V] {g : V → V → Prop} {x y z w : V} (s : Quartic.Quad g x y z w) :
+  {z, w} ∈ Quartic.side (Quartic.link s)
+'Quartic.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.alt {V : Type} [DecidableEq V] {g : V → V → Prop} {x y z w : V} (h : Quartic.Simple g)
+  (s : Quartic.Quad g x y z w) : {x, y} ∉ Quartic.side (Quartic.link ⋯)
+'Quartic.alt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.rail {V : Type} [DecidableEq V] {g : V → V → Prop} {x y z w v : V} {p : Quartic.Link g → Prop}
+  (h : Quartic.Simple g) (c : Quartic.Choice g p) (s : Quartic.Quad g x y z w) (t : Quartic.Quad g x y z v)
+  (a : p (Quartic.link s)) (b : p (Quartic.link t)) : w = v
+'Quartic.rail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.independent {V : Type} [DecidableEq V] {g : V → V → Prop} {x y z w u v : V} {p : Quartic.Link g → Prop}
+  (h : Quartic.Simple g) (nf : Quartic.NoFan g) (c : Quartic.Choice g p) (s : Quartic.Quad g x y z w)
+  (t : Quartic.Quad g x y u v) (a : p (Quartic.link s)) (b : p (Quartic.link t)) (k : {z, w} ≠ {u, v}) :
+  Disjoint {z, w} {u, v}
+'Quartic.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.from_edge {V : Type} [DecidableEq V] {g : V → V → Prop} {x y : V} {p : Quartic.Link g → Prop}
+  (h : Quartic.Simple g) {f : Quartic.Edge V} (b : Quartic.Step Quartic.side p {x, y} f) (ne : f ≠ {x, y}) :
+  ∃ (z : V) (w : V) (s : Quartic.Quad g x y z w), p (Quartic.link s) ∧ f = {z, w}
+'Quartic.from_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Quartic.match_class : ∀ {V : Type} [inst : DecidableEq V] {g : V → V → Prop} {p : Quartic.Link g → Prop},
+  Quartic.Simple g →
+    Quartic.NoFan g →
+      Quartic.Choice g p → ∀ {e f : Quartic.Edge V}, Quartic.Together Quartic.side p e f → e ≠ f → Disjoint e f :=
+fun {V : Type} [DecidableEq V] {g : V → V → Prop} {p : Quartic.Link g → Prop} (h : Quartic.Simple g)
+    (nf : Quartic.NoFan g) (c : Quartic.Choice g p) {e f : Quartic.Edge V} (u : Quartic.Together Quartic.side p e f)
+    (ne : e ≠ f) =>
+  let_fun short := fun {a b : Quartic.Edge V} (v : Quartic.Step Quartic.side p a b) (d : b ≠ a) =>
+    Exists.casesOn (Quartic.live_side (Exists.choose_spec v).right.left)
+      fun (x : V) (h_1 : ∃ (y : V), g x y ∧ a = {x, y}) =>
+      Exists.casesOn h_1 fun (y : V) (h_2 : g x y ∧ a = {x, y}) =>
+        And.casesOn h_2 fun (left : g x y) (right : a = {x, y}) =>
+          Eq.ndrec (motive := fun {a : Quartic.Edge V} => Quartic.Step Quartic.side p a b → b ≠ a → Disjoint a b)
+            (fun (v : Quartic.Step Quartic.side p {x, y} b) (d : b ≠ {x, y}) =>
+              Exists.casesOn (Quartic.from_edge h v d)
+                fun (z : V) (h_3 : ∃ (w : V) (s : Quartic.Quad g x y z w), p (Quartic.link s) ∧ b = {z, w}) =>
+                Exists.casesOn h_3
+                  fun (w : V) (h_4 : ∃ (s : Quartic.Quad g x y z w), p (Quartic.link s) ∧ b = {z, w}) =>
+                  Exists.casesOn h_4 fun (s : Quartic.Quad g x y z w) (h_5 : p (Quartic.link s) ∧ b = {z, w}) =>
+                    And.casesOn h_5 fun (left_1 : p (Quartic.link s)) (right : b = {z, w}) =>
+                      Eq.ndrec (motive := fun {b : Quartic.Edge V} =>
+                        Quartic.Step Quartic.side p {x, y} b → b ≠ {x, y} → Disjoint {x, y} b)
+                        (fun (v : Quartic.Step Quartic.side p {x, y} {z, w}) (d : {z, w} ≠ {x, y}) =>
+                          Eq.mpr (id (congrArg (fun (_a : Prop) => _a) (propext Finset.disjoint_left)))
+                            fun ⦃r : V⦄ (i : r ∈ {x, y}) (j : r ∈ {z, w}) =>
+                            Or.casesOn
+                              (Eq.mp
+                                (Eq.trans Quartic.match_class._proof_1
+                                  (congrArg (Or (r = x)) Quartic.match_class._proof_2))
+                                i)
+                              (fun (h_6 : r = x) =>
+                                Eq.ndrec (motive := fun (x : V) =>
+                                  g x y →
+                                    ∀ (s : Quartic.Quad g x y z w),
+                                      p (Quartic.link s) →
+                                        Quartic.Step Quartic.side p {x, y} {z, w} → {z, w} ≠ {x, y} → False)
+                                  (fun (left : g r y) (s : Quartic.Quad g r y z w) (left : p (Quartic.link s)) => ⋯) h_6
+                                  left s left_1 v d)
+                              fun (h_6 : r = y) =>
+                              Eq.ndrec (motive := fun (y : V) =>
+                                g x y →
+                                  ∀ (s : Quartic.Quad g x y z w),
+                                    p (Quartic.link s) →
+                                      Quartic.Step Quartic.side p {x, y} {z, w} → {z, w} ≠ {x, y} → False)
+                                (fun (left : g x r) (s : Quartic.Quad g x r z w) (left : p (Quartic.link s)) => ⋯) h_6
+                                left s left_1 v d)
+                        (Eq.symm right) v d)
+            (Eq.symm right) v d;
+  Exists.casesOn (Or.resolve_left u ne)
+    fun (a : Quartic.Link g)
+      (h_1 :
+        ∃ (y : Quartic.Link g), p a ∧ p y ∧ e ∈ Quartic.side a ∧ f ∈ Quartic.side y ∧ Quartic.Over Quartic.side a y) =>
+    Exists.casesOn h_1
+      fun (b : Quartic.Link g)
+        (h_2 : p a ∧ p b ∧ e ∈ Quartic.side a ∧ f ∈ Quartic.side b ∧ Quartic.Over Quartic.side a b) =>
+      And.casesOn h_2
+        fun (pa : p a) (right : p b ∧ e ∈ Quartic.side a ∧ f ∈ Quartic.side b ∧ Quartic.Over Quartic.side a b) =>
+        And.casesOn right
+          fun (pb : p b) (right : e ∈ Quartic.side a ∧ f ∈ Quartic.side b ∧ Quartic.Over Quartic.side a b) =>
+          And.casesOn right
+            fun (ea : e ∈ Quartic.side a) (right : f ∈ Quartic.side b ∧ Quartic.Over Quartic.side a b) =>
+            And.casesOn right fun (fb : f ∈ Quartic.side b) (right : Quartic.Over Quartic.side a b) =>
+              Exists.casesOn right fun (d : Quartic.Edge V) (h_3 : d ∈ Quartic.side a ∧ d ∈ Quartic.side b) =>
+                And.casesOn h_3 fun (da : d ∈ Quartic.side a) (db : d ∈ Quartic.side b) =>
+                  if de : d = e then
+                    Eq.ndrec (motive := fun (d : Quartic.Edge V) =>
+                      d ∈ Quartic.side a → d ∈ Quartic.side b → Disjoint e f)
+                      (fun (da : e ∈ Quartic.side a) (db : e ∈ Quartic.side b) =>
+                        short (Exists.intro b ⟨pb, ⟨db, fb⟩⟩) (Ne.symm ne))
+                      (Eq.symm de) da db
+                  else
+                    if df : d = f then
+                      Eq.ndrec (motive := fun (d : Quartic.Edge V) =>
+                        d ∈ Quartic.side a → d ∈ Quartic.side b → ¬d = e → Disjoint e f)
+                        (fun (da : f ∈ Quartic.side a) (db : f ∈ Quartic.side b) (de : ¬f = e) =>
+                          Disjoint.symm (short (Exists.intro a ⟨pa, ⟨da, ea⟩⟩) ne))
+                        (Eq.symm df) da db de
+                    else
+                      Exists.casesOn (Quartic.live_side da) fun (x : V) (h_4 : ∃ (y : V), g x y ∧ d = {x, y}) =>
+                        Exists.casesOn h_4 fun (y : V) (h_5 : g x y ∧ d = {x, y}) =>
+                          And.casesOn h_5 fun (left : g x y) (right : d = {x, y}) =>
+                            Eq.ndrec (motive := fun (d : Quartic.Edge V) =>
+                              d ∈ Quartic.side a → d ∈ Quartic.side b → ¬d = e → ¬d = f → Disjoint e f)
+                              (fun (da : {x, y} ∈ Quartic.side a) (db : {x, y} ∈ Quartic.side b) (de : ¬{x, y} = e)
+                                  (df : ¬{x, y} = f) =>
+                                ⋯)
+                              (Eq.symm right) da db de df
+'Quartic.match_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Quartic.separated_palette : ∀ {V : Type} [inst : DecidableEq V] [inst : Fintype V] {g : V → V → Prop},
+  Quartic.Frame g → Quartic.Separated g → Quartic.Free g 13 :=
+fun {V : Type} [DecidableEq V] [Fintype V] {g : V → V → Prop} (f : Quartic.Frame g) (ind : Quartic.Separated g) =>
+  Exists.casesOn (Quartic.anchors f) fun (B : V → V → V) (s : Quartic.Anchor g B) =>
+    Exists.casesOn (Quartic.switches f s) fun (D : V → V → V → Prop) (d : Quartic.Switch g B D) =>
+      let_fun proper := Quartic.raw_proper f s d;
+      let_fun safe := Quartic.raw_safe f s d ind;
+      Exists.casesOn (Quartic.encode f.sg proper)
+        fun (u : Quartic.Edge V → Quartic.Label V)
+          (h :
+            (∀ (x y : V), g x y → u {x, y} = Quartic.raw g B D x y) ∧
+              ∀ (a b : Quartic.Edge V), Quartic.Live g a → Quartic.Live g b → a ≠ b → ¬Disjoint a b → u a ≠ u b) =>
+        And.casesOn h
+          fun (tag : ∀ (x y : V), g x y → u {x, y} = Quartic.raw g B D x y)
+            (apart :
+              ∀ (a b : Quartic.Edge V), Quartic.Live g a → Quartic.Live g b → a ≠ b → ¬Disjoint a b → u a ≠ u b) =>
+          let T := fun (a b : Quartic.Edge V) => a = b ∨ Quartic.Live g a ∧ Quartic.Live g b ∧ u a = u b;
+          let_fun eq :=
+            { refl := fun (x : Quartic.Edge V) => Or.inl rfl,
+              symm := fun {a b : Quartic.Edge V} (a_1 : T a b) =>
+                Or.casesOn a_1 (fun (e : a = b) => Or.inl (Eq.symm e))
+                  fun (h : Quartic.Live g a ∧ Quartic.Live g b ∧ u a = u b) =>
+                  And.casesOn h fun (i : Quartic.Live g a) (right : Quartic.Live g b ∧ u a = u b) =>
+                    And.casesOn right fun (j : Quartic.Live g b) (e : u a = u b) => Or.inr ⟨j, ⟨i, Eq.symm e⟩⟩,
+              trans := fun {a b c : Quartic.Edge V} (h : T a b) (k : T b c) =>
+                Or.casesOn h
+                  (fun (h : a = b) =>
+                    Eq.ndrec (motive := fun {b : Quartic.Edge V} => T b c → T a c) (fun (k : T a c) => k) h k)
+                  fun (h : Quartic.Live g a ∧ Quartic.Live g b ∧ u a = u b) =>
+                  And.casesOn h fun (i : Quartic.Live g a) (right : Quartic.Live g b ∧ u a = u b) =>
+                    And.casesOn right fun (left : Quartic.Live g b) (h : u a = u b) =>
+                      Or.casesOn k (fun (h_1 : b = c) => h_1 ▸ Or.inr ⟨i, ⟨left, h⟩⟩)
+                        fun (h_1 : Quartic.Live g b ∧ Quartic.Live g c ∧ u b = u c) =>
+                        And.casesOn h_1 fun (left : Quartic.Live g b) (right : Quartic.Live g c ∧ u b = u c) =>
+                          And.casesOn right fun (j : Quartic.Live g c) (k : u b = u c) =>
+                            Or.inr ⟨i, ⟨j, Eq.trans h k⟩⟩ };
+          let_fun sep' := fun {a b : Quartic.Edge V} (h : T a b) (n : a ≠ b) =>
+            And.casesOn (Or.resolve_left h n) fun (i : Quartic.Live g a) (right : Quartic.Live g b ∧ u a = u b) =>
+              And.casesOn right fun (j : Quartic.Live g b) (e : u a = u b) =>
+                Classical.byContradiction fun (k : ¬Disjoint a b) => apart a b i j n k e;
+          let_fun pe :=
+            { base := ⟨fun (x : V) => id, fun (x x_1 : V) => id⟩,
+              sub := fun {x x_1 : V} (e : Quartic.emptyG V x x_1) => False.elim e, rel := eq,
+              apart := fun ⦃a b : Quartic.Edge V⦄ (h : T a b) (n : a ≠ b) =>
+                ⟨(Or.resolve_left h n).left,
+                  ⟨fun (x : Quartic.Live (Quartic.emptyG V) a) =>
+                    match x with
+                    | Exists.intro w (Exists.intro w_1 ⟨e, right⟩) => e,
+                    sep' h n⟩⟩,
+              cost := fun (a : Quartic.Edge V) (l : Quartic.Live g a) (a_1 : ¬Quartic.Live (Quartic.emptyG V) a) =>
+                Exists.casesOn l fun (x : V) (h : ∃ (y : V), g x y ∧ a = {x, y}) =>
+                  Exists.casesOn h fun (y : V) (h : g x y ∧ a = {x, y}) =>
+                    And.casesOn h fun (xy : g x y) (right : a = {x, y}) =>
+                      Eq.ndrec (motive := fun (a : Quartic.Edge V) =>
+                        ¬Quartic.Live (Quartic.emptyG V) a → ((Quartic.cell T a).biUnion (Quartic.rim g)).card < 13)
+                        (fun (a : ¬Quartic.Live (Quartic.emptyG V) {x, y}) =>
+                          let_fun mat :=
+                            fun (x_1 : Quartic.Edge V) (i : x_1 ∈ Quartic.cell T {x, y}) (x_2 : Quartic.Edge V)
+                              (j : x_2 ∈ Quartic.cell T {x, y}) =>
+                            sep' (eq.trans (eq.symm (Quartic.cell_mem.mp i)) (Quartic.cell_mem.mp j));
+                          let_fun live := fun (a : Quartic.Edge V) (h : a ∈ Quartic.cell T {x, y}) =>
+                            Or.casesOn (Quartic.cell_mem.mp h)
+                              (fun (h_1 : {x, y} = a) =>
+                                Eq.ndrec (motive := fun (a : Quartic.Edge V) =>
+                                  a ∈ Quartic.cell T {x, y} → Quartic.Live g a)
+                                  (fun (h : {x, y} ∈ Quartic.cell T {x, y}) =>
+                                    Exists.intro x (Exists.intro y ⟨xy, rfl⟩))
+                                  h_1 h)
+                              fun (i : Quartic.Live g {x, y} ∧ Quartic.Live g a ∧ u {x, y} = u a) => i.right.left;
+                          Nat.lt_succ_of_le
+                            (Quartic.local_cost✝ f s mat live xy
+                              fun (v w : V) (h : g v w) (k : {v, w} ∈ Quartic.cell T {x, y}) =>
+                              Eq.mpr
+                                (id
+                                  (congrArg (fun (_a : Quartic.Label V) => _a = Quartic.raw g B D x y)
+                                    (Eq.symm (tag v w h))))
+                                (Eq.mpr
+                                  (id (congrArg (fun (_a : Quartic.Label V) => u {v, w} = _a) (Eq.symm (tag x y xy))))
+                                  (Or.casesOn (Quartic.cell_mem.mp k)
+                                    (fun (e : {x, y} = {v, w}) => Eq.mpr ⋯ (Eq.refl (u {v, w})))
+                                    fun (i : Quartic.Live g {x, y} ∧ Quartic.Live g {v, w} ∧ u {x, y} = u {v, w}) =>
+                                    Eq.symm ⋯))))
+                        (Eq.symm right) a_1,
+              cover := fun ⦃x y z w : V⦄ (q : Quartic.Quad g x y z w) =>
+                Or.inr
+                  (Or.casesOn (safe q.a q.b q.c q.d q.e q.f)
+                    (fun (k : Quartic.raw g B D x y = Quartic.raw g B D z w) =>
+                      Or.inl
+                        (Or.inr
+                          ⟨Exists.intro x (Exists.intro y ⟨q.a, rfl⟩),
+                            ⟨Exists.intro z (Exists.intro w ⟨q.c, rfl⟩),
+                              Eq.trans (tag x y q.a) (Eq.trans k (Eq.symm (tag z w q.c)))⟩⟩))
+                    fun (k : Quartic.raw g B D y z = Quartic.raw g B D w x) =>
+                    Or.inr
+                      (Or.inr
+                        ⟨Exists.intro y (Exists.intro z ⟨q.b, rfl⟩),
+                          ⟨Exists.intro w (Exists.intro x ⟨q.d, rfl⟩),
+                            Eq.trans (tag y z q.b) (Eq.trans k (Eq.symm (tag w x q.d)))⟩⟩)) };
+          (Quartic.peel_iff f.sg pe (of_decide_eq_true (id (Eq.refl true)))).mpr
+            (Exists.intro (fun (x x : V) => 0)
+              ⟨{ sym := fun {x y : V} (x : Quartic.emptyG V x y) => rfl,
+                  inj := fun {x y z : V} (e : Quartic.emptyG V x y) => False.elim e },
+                fun {x x_1 x_2 x_3 : V} (e : Quartic.emptyG V x x_1) => False.elim e⟩)
+'Quartic.separated_palette' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.hit_bound {V : Type} {F : Finset (Quartic.Edge V)} (m : Quartic.Matching F) (U : Finset V)
+  (touch : ∀ e ∈ F, ∃ v ∈ U, v ∈ e) : F.card ≤ U.card
+'Quartic.hit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Quartic.petals : ∀ {V : Type} [inst : DecidableEq V] [inst_1 : Fintype V] {g : V → V → Prop} {x y : V},
+  Quartic.Frame g →
+    ∀ {F : Finset (Quartic.Edge V)},
+      Quartic.Matching F →
+        g x y → (∀ e ∈ F, e = {x, y} ∨ Quartic.Petal g e {x, y}) → (F.biUnion (Quartic.rim g)).card ≤ 12 :=
+fun {V : Type} [DecidableEq V] [Fintype V] {g : V → V → Prop} {x y : V} (f : Quartic.Frame g)
+    {F : Finset (Quartic.Edge V)} (m : Quartic.Matching F) (xy : g x y)
+    (cover : ∀ e ∈ F, e = {x, y} ∨ Quartic.Petal g e {x, y}) =>
+  let t := {x, y};
+  let A := F.erase t;
+  let_fun spec := fun (e : Quartic.Edge V) (h : e ∈ A) =>
+    Or.resolve_left (cover e (Finset.mem_of_mem_erase h)) (Finset.mem_erase.mp h).left;
+  let U := (Quartic.nbr g x).erase y ∪ (Quartic.nbr g y).erase x;
+  let_fun k :=
+    let_fun sm :=
+      let_fun hx := f.deg x (Quartic.nbr g x) fun (x_1 : V) (i : x_1 ∈ Quartic.nbr g x) => Quartic.adj.mp i;
+      let_fun hy := f.deg y (Quartic.nbr g y) fun (x : V) (i : x ∈ Quartic.nbr g y) => Quartic.adj.mp i;
+      le_trans (Finset.card_union_le ((Quartic.nbr g x).erase y) ((Quartic.nbr g y).erase x))
+        (Eq.mpr
+          (id
+            (congrArg (fun (_a : ℕ) => _a + ((Quartic.nbr g y).erase x).card ≤ 6)
+              (Finset.card_erase_of_mem (Quartic.adj.mpr xy))))
+          (Eq.mpr
+            (id
+              (congrArg (fun (_a : ℕ) => (Quartic.nbr g x).card - 1 + _a ≤ 6)
+                (Finset.card_erase_of_mem (Quartic.adj.mpr (f.sg.right x y xy)))))
+            (Decidable.byContradiction fun (a : ¬(Quartic.nbr g x).card - 1 + ((Quartic.nbr g y).card - 1) ≤ 6) =>
+              Quartic.petals._proof_1 hx hy a)));
+    let_fun sub := fun ⦃u : V⦄ (hu : u ∈ A.biUnion id) =>
+      Exists.casesOn (Finset.mem_biUnion.mp hu) fun (e : Quartic.Edge V) (h : e ∈ A ∧ u ∈ id e) =>
+        And.casesOn h fun (he : e ∈ A) (d : u ∈ id e) =>
+          Exists.casesOn (spec e he)
+            fun (a : V)
+              (h : ∃ (b : V) (i : V) (j : V), e = {a, b} ∧ t = {i, j} ∧ Quartic.Quad g i j a b ∧ Quartic.Small g b) =>
+            Exists.casesOn h
+              fun (b : V)
+                (h : ∃ (i : V) (j : V), e = {a, b} ∧ t = {i, j} ∧ Quartic.Quad g i j a b ∧ Quartic.Small g b) =>
+              Exists.casesOn h
+                fun (i : V) (h : ∃ (j : V), e = {a, b} ∧ t = {i, j} ∧ Quartic.Quad g i j a b ∧ Quartic.Small g b) =>
+                Exists.casesOn h
+                  fun (j : V) (h : e = {a, b} ∧ t = {i, j} ∧ Quartic.Quad g i j a b ∧ Quartic.Small g b) =>
+                  And.casesOn h
+                    fun (left : e = {a, b}) (right : t = {i, j} ∧ Quartic.Quad g i j a b ∧ Quartic.Small g b) =>
+                    Eq.ndrec (motive := fun (e : Quartic.Edge V) => e ∈ A → u ∈ id e → u ∈ U)
+                      (fun (he : {a, b} ∈ A) (d : u ∈ id {a, b}) =>
+                        And.casesOn right fun (eq : t = {i, j}) (right : Quartic.Quad g i j a b ∧ Quartic.Small g b) =>
+                          And.casesOn right fun (s : Quartic.Quad g i j a b) (right : Quartic.Small g b) =>
+                            id (fun (d : u ∈ {a, b}) => ⋯) d)
+                      (Eq.symm left) he d;
+    let_fun sizes := fun (e : Quartic.Edge V) (h : e ∈ A) =>
+      Exists.casesOn (spec e h)
+        fun (a : V)
+          (h_1 : ∃ (b : V) (i : V) (j : V), e = {a, b} ∧ t = {i, j} ∧ Quartic.Quad g i j a b ∧ Quartic.Small g b) =>
+        Exists.casesOn h_1
+          fun (b : V) (h_2 : ∃ (i : V) (j : V), e = {a, b} ∧ t = {i, j} ∧ Quartic.Quad g i j a b ∧ Quartic.Small g b) =>
+          Exists.casesOn h_2
+            fun (w : V) (h_3 : ∃ (j : V), e = {a, b} ∧ t = {w, j} ∧ Quartic.Quad g w j a b ∧ Quartic.Small g b) =>
+            Exists.casesOn h_3
+              fun (w_1 : V) (h_4 : e = {a, b} ∧ t = {w, w_1} ∧ Quartic.Quad g w w_1 a b ∧ Quartic.Small g b) =>
+              And.casesOn h_4
+                fun (left : e = {a, b}) (right : t = {w, w_1} ∧ Quartic.Quad g w w_1 a b ∧ Quartic.Small g b) =>
+                Eq.ndrec (motive := fun (e : Quartic.Edge V) => e ∈ A → Finset.card (id e) = 2)
+                  (fun (h : {a, b} ∈ A) =>
+                    And.casesOn right
+                      fun (left : t = {w, w_1}) (right : Quartic.Quad g w w_1 a b ∧ Quartic.Small g b) =>
+                      And.casesOn right fun (s : Quartic.Quad g w w_1 a b) (right : Quartic.Small g b) =>
+                        Finset.card_pair (Quartic.sep f.sg s.c))
+                  (Eq.symm left) h;
+    let_fun ds := fun (x : Quartic.Edge V) (h : x ∈ ↑A) (x_1 : Quartic.Edge V) (i : x_1 ∈ ↑A) =>
+      m x (Finset.mem_of_mem_erase h) x_1 (Finset.mem_of_mem_erase i);
+    let_fun bound := LE.le.trans (Finset.card_le_card sub) sm;
+    Decidable.byContradiction fun (a : ¬A.card ≤ 3) =>
+      Quartic.petals._proof_2
+        (Eq.mp (congrArg (fun (_a : ℕ) => _a ≤ 6) (Finset.sum_const_nat sizes))
+          (Eq.mp (congrArg (fun (_a : ℕ) => _a ≤ 6) (Finset.card_biUnion ds)) bound))
+        a;
+  let more := fun (e : Quartic.Edge V) => Quartic.rim g e \ Quartic.rim g t;
+  let_fun bound :=
+    Finset.card_biUnion_le_card_mul A more 2 fun (e : Quartic.Edge V) (he : e ∈ A) =>
+      Exists.casesOn (spec e he)
+        fun (a : V)
+          (h : ∃ (b : V) (i : V) (j : V), e = {a, b} ∧ t = {i, j} ∧ Quartic.Quad g i j a b ∧ Quartic.Small g b) =>
+        Exists.casesOn h
+          fun (b : V) (h : ∃ (i : V) (j : V), e = {a, b} ∧ t = {i, j} ∧ Quartic.Quad g i j a b ∧ Quartic.Small g b) =>
+          Exists.casesOn h
+            fun (i : V) (h : ∃ (j : V), e = {a, b} ∧ t = {i, j} ∧ Quartic.Quad g i j a b ∧ Quartic.Small g b) =>
+            Exists.casesOn h fun (j : V) (h : e = {a, b} ∧ t = {i, j} ∧ Quartic.Quad g i j a b ∧ Quartic.Small g b) =>
+              And.casesOn h fun (left : e = {a, b}) (right : t = {i, j} ∧ Quartic.Quad g i j a b ∧ Quartic.Small g b) =>
+                Eq.ndrec (motive := fun (e : Quartic.Edge V) => e ∈ A → (more e).card ≤ 2)
+                  (fun (he : {a, b} ∈ A) =>
+                    And.casesOn right fun (eq : t = {i, j}) (right : Quartic.Quad g i j a b ∧ Quartic.Small g b) =>
+                      And.casesOn right fun (s : Quartic.Quad g i j a b) (l : Quartic.Small g b) =>
+                        id
+                          (Eq.mpr
+                            (id
+                              (congrArg
+                                (fun (_a : Quartic.Edge V) => (Quartic.rim g {a, b} \ Quartic.rim g _a).card ≤ 2) eq))
+                            (Quartic.outside✝ f s l)))
+                  (Eq.symm left) he;
+  let_fun sub := fun ⦃l : Quartic.Edge V⦄ (hl : l ∈ F.biUnion (Quartic.rim g)) =>
+    Exists.casesOn (Finset.mem_biUnion.mp hl) fun (e : Quartic.Edge V) (h : e ∈ F ∧ l ∈ Quartic.rim g e) =>
+      And.casesOn h fun (he : e ∈ F) (k : l ∈ Quartic.rim g e) =>
+        if w : l ∈ Quartic.rim g t then Finset.mem_union_left (A.biUnion more) w
+        else
+          let_fun n := fun (a : e = t) => w (a ▸ k);
+          Finset.mem_union_right (Quartic.rim g t)
+            (Finset.mem_biUnion.mpr (Exists.intro e ⟨Finset.mem_erase.mpr ⟨n, he⟩, Finset.mem_sdiff.mpr ⟨k, w⟩⟩));
+  let_fun sz := Quartic.rim_size f.sg f.deg (Exists.intro x (Exists.intro y ⟨xy, rfl⟩));
+  LE.le.trans (Finset.card_le_card sub)
+    (LE.le.trans (Finset.card_union_le (Quartic.rim g t) (A.biUnion more))
+      (Decidable.byContradiction fun (a : ¬(Quartic.rim g t).card + (A.biUnion more).card ≤ 12) =>
+        Quartic.petals._proof_3 k bound sz a))
+'Quartic.petals' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Quartic.extract : ∀ {V : Type} [inst : Fintype V] {g : V → V → Prop} {q : ℕ},
+  Quartic.Simple g →
+    Quartic.AtMost g 4 →
+      Quartic.Avoidable g → ¬Quartic.Free g q → ∃ (r : V → V → Prop), Quartic.Below r g ∧ Quartic.Critical r q :=
+fun {V : Type} [Fintype V] {g : V → V → Prop} {q : ℕ} (sg : Quartic.Simple g) (deg : Quartic.AtMost g 4)
+    (av : Quartic.Avoidable g) (big : ¬Quartic.Free g q) =>
+  let P := fun (n : ℕ) =>
+    ∃ (r : V → V → Prop), Quartic.Simple r ∧ Quartic.Below r g ∧ ¬Quartic.Free r q ∧ (Quartic.edges r).card = n;
+  let_fun ex :=
+    Exists.intro (Quartic.edges g).card (Exists.intro g ⟨sg, ⟨fun {x x_1 : V} (e : g x x_1) => e, ⟨big, rfl⟩⟩⟩);
+  Exists.casesOn (Nat.find_spec ex)
+    fun (r : V → V → Prop)
+      (h : Quartic.Simple r ∧ Quartic.Below r g ∧ ¬Quartic.Free r q ∧ (Quartic.edges r).card = Nat.find ex) =>
+    And.casesOn h
+      fun (s : Quartic.Simple r)
+        (right : Quartic.Below r g ∧ ¬Quartic.Free r q ∧ (Quartic.edges r).card = Nat.find ex) =>
+      And.casesOn right
+        fun (b : Quartic.Below r g) (right : ¬Quartic.Free r q ∧ (Quartic.edges r).card = Nat.find ex) =>
+        And.casesOn right fun (n : ¬Quartic.Free r q) (m : (Quartic.edges r).card = Nat.find ex) =>
+          Exists.casesOn av fun (C : Type) (h : ∃ (c : V → V → C), Quartic.Proper g c ∧ Quartic.Safe g c) =>
+            Exists.casesOn h fun (c : V → V → C) (h : Quartic.Proper g c ∧ Quartic.Safe g c) =>
+              And.casesOn h fun (p : Quartic.Proper g c) (h : Quartic.Safe g c) =>
+                Exists.intro r
+                  ⟨b,
+                    ⟨s,
+                      ⟨fun (x : V) (T : Finset V) (t : ∀ y ∈ T, r x y) =>
+                        deg x T fun (x_1 : V) (i : x_1 ∈ T) => b (t x_1 i),
+                        ⟨Exists.intro C (Exists.intro c (Quartic.restrict b p h)),
+                          ⟨n,
+                            fun (t : V → V → Prop) (st : Quartic.Simple t) (k : Quartic.Below t r)
+                              (a : ∃ (x : V) (y : V), r x y ∧ ¬t x y) =>
+                            Exists.casesOn a fun (x : V) (h : ∃ (y : V), r x y ∧ ¬t x y) =>
+                              Exists.casesOn h fun (y : V) (h : r x y ∧ ¬t x y) =>
+                                And.casesOn h fun (e : r x y) (w : ¬t x y) => Classical.byContradiction ⋯⟩⟩⟩⟩⟩
+'Quartic.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Quartic.residual : ∀ {V : Type} [inst : DecidableEq V] [inst_1 : Fintype V] {g : V → V → Prop} {q : ℕ},
+  Quartic.Critical g q →
+    15 ≤ q →
+      Quartic.NoFour g ∧
+        ¬Quartic.Resolved g ∧
+          ¬Quartic.CoreFree g ∧
+            (∀ (r t : V → V → Prop),
+                Quartic.Layer g r t → (∃ (x : V) (y : V), t x y) → ¬Quartic.NoFan t ∨ ¬Quartic.Load t 2) ∧
+              ∀ (r : V → V → Prop), Quartic.Reduces g r → g = r :=
+fun {V : Type} [DecidableEq V] [Fintype V] {g : V → V → Prop} {q : ℕ} (u : Quartic.Critical g q) (l : 15 ≤ q) =>
+  And.casesOn u
+    fun (sg : Quartic.Simple g)
+      (right :
+        Quartic.AtMost g 4 ∧
+          Quartic.Avoidable g ∧
+            ¬Quartic.Free g q ∧
+              ∀ (r : V → V → Prop),
+                Quartic.Simple r → Quartic.Below r g → (∃ (x : V) (y : V), g x y ∧ ¬r x y) → Quartic.Free r q) =>
+    And.casesOn right
+      fun (deg : Quartic.AtMost g 4)
+        (right :
+          Quartic.Avoidable g ∧
+            ¬Quartic.Free g q ∧
+              ∀ (r : V → V → Prop),
+                Quartic.Simple r → Quartic.Below r g → (∃ (x : V) (y : V), g x y ∧ ¬r x y) → Quartic.Free r q) =>
+      And.casesOn right
+        fun (av : Quartic.Avoidable g)
+          (right :
+            ¬Quartic.Free g q ∧
+              ∀ (r : V → V → Prop),
+                Quartic.Simple r → Quartic.Below r g → (∃ (x : V) (y : V), g x y ∧ ¬r x y) → Quartic.Free r q) =>
+        And.casesOn right
+          fun (no : ¬Quartic.Free g q)
+            (small :
+              ∀ (r : V → V → Prop),
+                Quartic.Simple r → Quartic.Below r g → (∃ (x : V) (y : V), g x y ∧ ¬r x y) → Quartic.Free r q) =>
+          let_fun nf := Quartic.columns sg av;
+          let_fun unresolved := fun (k : Quartic.Resolved g) =>
+            no (Quartic.enlarge l ((Quartic.resolved_iff sg deg k).right.left.mpr nf));
+          ⟨nf,
+            ⟨unresolved,
+              ⟨fun (h : Quartic.CoreFree g) => unresolved (Quartic.base_case h),
+                ⟨fun (r t : V → V → Prop) (layer : Quartic.Layer g r t) (a : ∃ (x : V) (y : V), t x y) =>
+                  Exists.casesOn a fun (x : V) (h : ∃ (y : V), t x y) =>
+                    Exists.casesOn h fun (y : V) (e : t x y) =>
+                      let_fun rr :=
+                        small r layer.old (fun {x x_1 : V} (a : r x x_1) => (layer.split x x_1).mpr (Or.inl a))
+                          (Exists.intro x (Exists.intro y ⟨(layer.split x y).mpr (Or.inr e), layer.dis e⟩));
+                      if h : Quartic.NoFan t then
+                        Or.inr fun (ld : Quartic.Load t 2) =>
+                          Exists.casesOn rr fun (c : V → V → Fin q) (h_1 : Quartic.Proper r c ∧ Quartic.Safe r c) =>
+                            And.casesOn h_1 fun (p : Quartic.Proper r c) (s : Quartic.Safe r c) =>
+                              Exists.casesOn (Quartic.layer_extension sg deg layer h ld l p s)
+                                fun (d : V → V → Fin q)
+                                  (h : Quartic.Proper g d ∧ Quartic.Safe g d ∧ ∀ (x y : V), r x y → d x y = c x y) =>
+                                And.casesOn h
+                                  fun (a : Quartic.Proper g d)
+                                    (right : Quartic.Safe g d ∧ ∀ (x y : V), r x y → d x y = c x y) =>
+                                  And.casesOn right ⋯
+                      else Or.inl h,
+                  fun (r : V → V → Prop) (k : Quartic.Reduces g r) =>
+                  And.casesOn (Quartic.traces sg k) fun (b : Quartic.Below r g) (s : Quartic.Simple r) =>
+                    funext fun (x : V) =>
+                      funext fun (y : V) =>
+                        propext
+                          {
+                            mp := fun (e : g x y) =>
+                              Classical.byContradiction fun (h : ¬r x y) =>
+                                no
+                                  ((Quartic.reduction_iff sg k l).mpr
+                                    (small r s b (Exists.intro x (Exists.intro y ⟨e, h⟩)))),
+                            mpr := fun (e : r x y) => b e }⟩⟩⟩⟩
+'Quartic.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.Frame.down {V : Type} {g r : V → V → Prop} (f : Quartic.Frame g) (s : Quartic.Simple r)
+  (sub : Quartic.Below r g) : Quartic.Frame r
+'Quartic.Frame.down' depends on axioms: [propext, Quot.sound]
+Quartic.cut_simple {V : Type} {g : V → V → Prop} (h : Quartic.Simple g) (x y : V) : Quartic.Simple (Quartic.Cut g x y)
+'Quartic.cut_simple' does not depend on any axioms
+Quartic.away_edges {V : Type} {g : V → V → Prop} {x y z w : V} (h : Quartic.Simple g) (s : Quartic.Quad g x y z w) :
+  Quartic.Cut g x y y z ∧ Quartic.Cut g x y w x ∧ Quartic.Cut g x y z w
+'Quartic.away_edges' does not depend on any axioms
+Quartic.put_back {V : Type} {g : V → V → Prop} {x y : V} (h : Quartic.Simple g) (xy : g x y) (a : Quartic.Small g x)
+  (b : Quartic.Small g y) (ok : Quartic.Free (Quartic.Cut g x y) 13) : Quartic.Free g 13
+'Quartic.put_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Quartic.core_palette : ∀ {V : Type} {g : V → V → Prop} [inst : Fintype V],
+  Quartic.Frame g → Quartic.Free g 13 :=
+fun {V : Type} {g : V → V → Prop} [Fintype V] (f : Quartic.Frame g) =>
+  let_fun this := fun (n : ℕ) =>
+    Nat.strongRecOn (motive := fun (n : ℕ) =>
+      ∀ (r : V → V → Prop), (Quartic.edges r).card = n → Quartic.Frame r → Quartic.Free r 13) n
+      fun (n : ℕ) (ih : ∀ m < n, ∀ (r : V → V → Prop), (Quartic.edges r).card = m → Quartic.Frame r → Quartic.Free r 13)
+        (r : V → V → Prop) (size : (Quartic.edges r).card = n) (fr : Quartic.Frame r) =>
+      if sep' : Quartic.Separated r then Quartic.separated_palette fr sep'
+      else
+        Exists.casesOn
+          (Eq.mp
+            (Eq.trans
+              (Mathlib.Tactic.PushNeg.not_forall_eq fun ⦃x : V⦄ =>
+                ∀ ⦃y : V⦄, r x y → Quartic.Small r x → ¬Quartic.Small r y)
+              (congrArg Exists
+                (funext fun ⦃x : V⦄ =>
+                  Eq.trans
+                    (Mathlib.Tactic.PushNeg.not_forall_eq fun ⦃y : V⦄ => r x y → Quartic.Small r x → ¬Quartic.Small r y)
+                    (congrArg Exists
+                      (funext fun ⦃y : V⦄ =>
+                        Eq.trans
+                          (Mathlib.Tactic.PushNeg.not_implies_eq (r x y) (Quartic.Small r x → ¬Quartic.Small r y))
+                          (congrArg (And (r x y))
+                            (Eq.trans (Mathlib.Tactic.PushNeg.not_implies_eq (Quartic.Small r x) ¬Quartic.Small r y)
+                              (congrArg (And (Quartic.Small r x))
+                                (Mathlib.Tactic.PushNeg.not_not_eq (Quartic.Small r y))))))))))
+            sep')
+          fun (a : V) (h : ∃ (y : V), r a y ∧ Quartic.Small r a ∧ Quartic.Small r y) =>
+          Exists.casesOn h fun (b : V) (h : r a b ∧ Quartic.Small r a ∧ Quartic.Small r b) =>
+            And.casesOn h fun (e : r a b) (right : Quartic.Small r a ∧ Quartic.Small r b) =>
+              And.casesOn right fun (sa : Quartic.Small r a) (sb : Quartic.Small r b) =>
+                let_fun sm :=
+                  (Finset.ssubset_iff_of_subset fun ⦃t : Quartic.Edge V⦄ (ht : t ∈ Quartic.edges (Quartic.Cut r a b)) =>
+                        Exists.casesOn (Quartic.ed.mp ht)
+                          fun (x : V) (h : ∃ (y : V), Quartic.Cut r a b x y ∧ t = {x, y}) =>
+                          Exists.casesOn h fun (y : V) (h : Quartic.Cut r a b x y ∧ t = {x, y}) =>
+                            And.casesOn h fun (u : Quartic.Cut r a b x y) (right : t = {x, y}) =>
+                              Eq.ndrec (motive := fun ⦃t : Quartic.Edge V⦄ =>
+                                t ∈ Quartic.edges (Quartic.Cut r a b) → t ∈ Quartic.edges r)
+                                (fun (ht : {x, y} ∈ Quartic.edges (Quartic.Cut r a b)) =>
+                                  Quartic.ed.mpr (Exists.intro x (Exists.intro y ⟨u.left, rfl⟩)))
+                                (Eq.symm right) ht).mpr
+                    (Exists.intro {a, b}
+                      ⟨Quartic.ed.mpr (Exists.intro a (Exists.intro b ⟨e, rfl⟩)),
+                        fun (h : {a, b} ∈ Quartic.edges (Quartic.Cut r a b)) =>
+                        ((Quartic.live_pair (Quartic.cut_simple fr.sg a b)).mp (Quartic.ed.mp h)).right
+                          (Or.inl ⟨rfl, rfl⟩)⟩);
+                Quartic.put_back fr.sg e sa sb
+                  (ih (Quartic.edges (Quartic.Cut r a b)).card (size ▸ Finset.card_lt_card sm) (Quartic.Cut r a b) rfl
+                    (Quartic.Frame.down fr (Quartic.cut_simple fr.sg a b)
+                      fun {x x_1 : V} (i : Quartic.Cut r a b x x_1) => i.left));
+  this (Quartic.edges g).card g rfl f
+'Quartic.core_palette' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.cell_mem {V : Type} [Fintype V] {T : Quartic.Edge V → Quartic.Edge V → Prop} {a b : Quartic.Edge V} :
+  b ∈ Quartic.cell T a ↔ T a b
+'Quartic.cell_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.live_pair {V : Type} [DecidableEq V] {g : V → V → Prop} (h : Quartic.Simple g) {x y : V} :
+  Quartic.Live g {x, y} ↔ g x y
+'Quartic.live_pair' depends on axioms: [propext, Quot.sound]
+Quartic.proper_sets {V C : Type} {g : V → V → Prop} [DecidableEq V] (h : Quartic.Simple g) {c : V → V → C}
+  (p : Quartic.Proper g c) {x y z w : V} (u : g x y) (v : g z w) (e : {x, y} = {z, w}) : c x y = c z w
+'Quartic.proper_sets' depends on axioms: [propext, Quot.sound]
+Quartic.encode {V C : Type} [DecidableEq V] {g : V → V → Prop} [Nonempty C] (h : Quartic.Simple g) {c : V → V → C}
+  (p : Quartic.Proper g c) :
+  ∃ (f : Quartic.Edge V → C),
+    (∀ (x y : V), g x y → f {x, y} = c x y) ∧
+      ∀ (a b : Quartic.Edge V), Quartic.Live g a → Quartic.Live g b → a ≠ b → ¬Disjoint a b → f a ≠ f b
+'Quartic.encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.ed {V : Type} [DecidableEq V] [Fintype V] {g : V → V → Prop} {a : Quartic.Edge V} :
+  a ∈ Quartic.edges g ↔ Quartic.Live g a
+'Quartic.ed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.extend {V : Type} [DecidableEq V] [Fintype V] {g r : V → V → Prop} {q : ℕ}
+  {T : Quartic.Edge V → Quartic.Edge V → Prop} (sg : Quartic.Simple g) (u : Quartic.Peel g r T q) (hq : 0 < q)
+  {c : V → V → Fin q} (p : Quartic.Proper r c) (s : Quartic.Safe r c) :
+  ∃ (f : V → V → Fin q), Quartic.Proper g f ∧ Quartic.Safe g f ∧ ∀ (x y : V), r x y → f x y = c x y
+'Quartic.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.restrict {V C : Type} {g r : V → V → Prop} (h : Quartic.Below r g) {c : V → V → C} (p : Quartic.Proper g c)
+  (s : Quartic.Safe g c) : Quartic.Proper r c ∧ Quartic.Safe r c
+'Quartic.restrict' does not depend on any axioms
+theorem Quartic.peel_iff : ∀ {V : Type} [inst : DecidableEq V] [inst_1 : Fintype V] {g r : V → V → Prop} {q : ℕ}
+  {T : Quartic.Edge V → Quartic.Edge V → Prop},
+  Quartic.Simple g → Quartic.Peel g r T q → 0 < q → (Quartic.Free g q ↔ Quartic.Free r q) :=
+fun {V : Type} [DecidableEq V] [Fintype V] {g r : V → V → Prop} {q : ℕ} {T : Quartic.Edge V → Quartic.Edge V → Prop}
+    (sg : Quartic.Simple g) (u : Quartic.Peel g r T q) (hq : 0 < q) =>
+  {
+    mp := fun (a : Quartic.Free g q) =>
+      Exists.casesOn a fun (c : V → V → Fin q) (h : Quartic.Proper g c ∧ Quartic.Safe g c) =>
+        And.casesOn h fun (p : Quartic.Proper g c) (s : Quartic.Safe g c) =>
+          Exists.intro c (Quartic.restrict u.sub p s),
+    mpr := fun (a : Quartic.Free r q) =>
+      Exists.casesOn a fun (c : V → V → Fin q) (h : Quartic.Proper r c ∧ Quartic.Safe r c) =>
+        And.casesOn h fun (p : Quartic.Proper r c) (s : Quartic.Safe r c) =>
+          Exists.casesOn (Quartic.extend sg u hq p s)
+            fun (a : V → V → Fin q) (h : Quartic.Proper g a ∧ Quartic.Safe g a ∧ ∀ (x y : V), r x y → a x y = c x y) =>
+            And.casesOn h
+              fun (b : Quartic.Proper g a) (right : Quartic.Safe g a ∧ ∀ (x y : V), r x y → a x y = c x y) =>
+              And.casesOn right fun (d : Quartic.Safe g a) (right : ∀ (x y : V), r x y → a x y = c x y) =>
+                Exists.intro a ⟨b, d⟩ }
+'Quartic.peel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.assign {V C : Type} [DecidableEq V] [Fintype V] {g : V → V → Prop} {d : ℕ} {p : Quartic.Link g → Prop}
+  [Nonempty C] (h : Quartic.Simple g) (deg : Quartic.AtMost g d) (nf : Quartic.NoFan g) (c : Quartic.Choice g p)
+  {L : Quartic.Edge V → Finset C} (ll : Quartic.LocalLists g d L) (S : Finset (Quartic.Edge V))
+  (live : ∀ b ∈ S, Quartic.Live g b) :
+  ∃ (f : Quartic.Edge V → C),
+    (∀ (a b : Quartic.Edge V), Quartic.Together Quartic.side p a b → f a = f b) ∧
+      (∀ a ∈ S, f a ∈ L a) ∧ ∀ a ∈ S, ∀ b ∈ S, a ≠ b → ¬Disjoint a b → f a ≠ f b
+'Quartic.assign' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.paint {V C : Type} [DecidableEq V] [Fintype V] {g : V → V → Prop} {d : ℕ} {p : Quartic.Link g → Prop}
+  [Nonempty C] (h : Quartic.Simple g) (deg : Quartic.AtMost g d) (nf : Quartic.NoFan g) (c : Quartic.Choice g p)
+  {L : Quartic.Edge V → Finset C} (ll : Quartic.LocalLists g d L) :
+  ∃ (f : V → V → C), Quartic.Proper g f ∧ Quartic.Safe g f ∧ ∀ (x y : V), g x y → f x y ∈ L {x, y}
+'Quartic.paint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.HallMarriageTheorem.hall_cond_of_erase.{u, v} {ι : Type u} {α : Type v} [DecidableEq α] {t : ι → Finset α}
+  [Fintype ι] {x : ι} (a : α) (ha : ∀ (s : Finset ι), s.Nonempty → s ≠ Finset.univ → s.card < (s.biUnion t).card)
+  (s' : Finset ↑{x' : ι | x' ≠ x}) : s'.card ≤ (s'.biUnion fun (x' : ↑{x' : ι | x' ≠ x}) => (t ↑x').erase a).card
+'Quartic.HallMarriageTheorem.hall_cond_of_erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.HallMarriageTheorem.hall_hard_inductive_step_A.{u, v} {ι : Type u} {α : Type v} [DecidableEq α]
+  {t : ι → Finset α} [Fintype ι] {n : ℕ} (hn : Fintype.card ι = n + 1)
+  (ht : ∀ (s : Finset ι), s.card ≤ (s.biUnion t).card)
+  (ih :
+    ∀ {ι' : Type u} [inst : Fintype ι'] (t' : ι' → Finset α),
+      Fintype.card ι' ≤ n →
+        (∀ (s' : Finset ι'), s'.card ≤ (s'.biUnion t').card) →
+          ∃ (f : ι' → α), Function.Injective f ∧ ∀ (x : ι'), f x ∈ t' x)
+  (ha : ∀ (s : Finset ι), s.Nonempty → s ≠ Finset.univ → s.card < (s.biUnion t).card) :
+  ∃ (f : ι → α), Function.Injective f ∧ ∀ (x : ι), f x ∈ t x
+'Quartic.HallMarriageTheorem.hall_hard_inductive_step_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.HallMarriageTheorem.hall_cond_of_restrict.{u, v} {α : Type v} [DecidableEq α] {ι : Type u} {t : ι → Finset α}
+  {s : Finset ι} (ht : ∀ (s : Finset ι), s.card ≤ (s.biUnion t).card) (s' : Finset ↑↑s) :
+  s'.card ≤ (s'.biUnion fun (a' : ↑↑s) => t ↑a').card
+'Quartic.HallMarriageTheorem.hall_cond_of_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.HallMarriageTheorem.hall_cond_of_compl.{u, v} {α : Type v} [DecidableEq α] {ι : Type u} {t : ι → Finset α}
+  {s : Finset ι} (hus : s.card = (s.biUnion t).card) (ht : ∀ (s : Finset ι), s.card ≤ (s.biUnion t).card)
+  (s' : Finset ↑(↑s)ᶜ) : s'.card ≤ (s'.biUnion fun (x' : ↑(↑s)ᶜ) => t ↑x' \ s.biUnion t).card
+'Quartic.HallMarriageTheorem.hall_cond_of_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.HallMarriageTheorem.hall_hard_inductive_step_B.{u, v} {ι : Type u} {α : Type v} [DecidableEq α]
+  {t : ι → Finset α} [Fintype ι] {n : ℕ} (hn : Fintype.card ι = n + 1)
+  (ht : ∀ (s : Finset ι), s.card ≤ (s.biUnion t).card)
+  (ih :
+    ∀ {ι' : Type u} [inst : Fintype ι'] (t' : ι' → Finset α),
+      Fintype.card ι' ≤ n →
+        (∀ (s' : Finset ι'), s'.card ≤ (s'.biUnion t').card) →
+          ∃ (f : ι' → α), Function.Injective f ∧ ∀ (x : ι'), f x ∈ t' x)
+  (s : Finset ι) (hs : s.Nonempty) (hns : s ≠ Finset.univ) (hus : s.card = (s.biUnion t).card) :
+  ∃ (f : ι → α), Function.Injective f ∧ ∀ (x : ι), f x ∈ t x
+'Quartic.HallMarriageTheorem.hall_hard_inductive_step_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.HallMarriageTheorem.hall_hard_inductive.{u, v} {ι : Type u} {α : Type v} [DecidableEq α] {t : ι → Finset α}
+  [Finite ι] (ht : ∀ (s : Finset ι), s.card ≤ (s.biUnion t).card) :
+  ∃ (f : ι → α), Function.Injective f ∧ ∀ (x : ι), f x ∈ t x
+'Quartic.HallMarriageTheorem.hall_hard_inductive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.finite_hall.{u_1, u_2} {ι : Type u_1} {α : Type u_2} [Finite ι] [DecidableEq α] (t : ι → Finset α) :
+  (∀ (s : Finset ι), s.card ≤ (s.biUnion t).card) ↔ ∃ (f : ι → α), Function.Injective f ∧ ∀ (x : ι), f x ∈ t x
+'Quartic.finite_hall' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.tag_swap {V : Type} [DecidableEq V] (x y : V) : Quartic.mainTag x y = Quartic.mainTag y x
+'Quartic.tag_swap' depends on axioms: [propext, Quot.sound]
+Quartic.spare_swap {V : Type} [DecidableEq V] (x y : V) : Quartic.spare x y = Quartic.spare y x
+'Quartic.spare_swap' depends on axioms: [propext, Quot.sound]
+Quartic.pairs {V : Type} [DecidableEq V] {a b c d : V} (h : {a, b} = {c, d}) (ab : a ≠ b) :
+  a = c ∧ b = d ∨ a = d ∧ b = c
+'Quartic.pairs' depends on axioms: [propext, Quot.sound]
+Quartic.cancel_pair {V : Type} [DecidableEq V] {x y z : V} (h : {x, y} = {x, z}) : y = z
+'Quartic.cancel_pair' depends on axioms: [propext, Quot.sound]
+Quartic.extra_tag {V : Type} [DecidableEq V] {g : V → V → Prop} {B : V → V → V} {D : V → V → V → Prop} {x y v : V}
+  (f : Quartic.Frame g) (s : Quartic.Anchor g B) (u : Quartic.Extra g B x y v) :
+  Quartic.raw g B D x v = Quartic.outTag B D x y v
+'Quartic.extra_tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.raw_sym {V : Type} [DecidableEq V] {g : V → V → Prop} {B : V → V → V} {D : V → V → V → Prop}
+  (_f : Quartic.Frame g) (s : Quartic.Anchor g B) (x v : V) : Quartic.raw g B D x v = Quartic.raw g B D v x
+'Quartic.raw_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.ordinary {V : Type} [DecidableEq V] {g : V → V → Prop} {B : V → V → V} {D : V → V → V → Prop} {x v : V}
+  (n : ¬Quartic.Mark g B x v) (m : ¬Quartic.Mark g B v x) : Quartic.raw g B D x v = Quartic.mainTag x v
+'Quartic.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.base_tag {V : Type} [DecidableEq V] {g : V → V → Prop} {B : V → V → V} {D : V → V → V → Prop} {x y v : V}
+  (f : Quartic.Frame g) (s : Quartic.Anchor g B) (p : Quartic.Poles g x y) (u : Quartic.Common g x y v) :
+  Quartic.raw g B D x (B x y) = Quartic.mainTag x (B x y)
+'Quartic.base_tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.tag_current {V : Type} [DecidableEq V] {g : V → V → Prop} {B : V → V → V} {D : V → V → V → Prop} {x y v : V}
+  (f : Quartic.Frame g) (s : Quartic.Anchor g B) (u : Quartic.Extra g B x y v) (h : D x y v) :
+  Quartic.raw g B D x v = Quartic.mainTag y (B x y)
+'Quartic.tag_current' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.tag_private {V : Type} [DecidableEq V] {g : V → V → Prop} {B : V → V → V} {D : V → V → V → Prop} {x y v : V}
+  (f : Quartic.Frame g) (s : Quartic.Anchor g B) (u : Quartic.Extra g B x y v) (h : ¬D x y v) :
+  Quartic.raw g B D x v = Quartic.spare x y
+'Quartic.tag_private' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Quartic.raw_proper : ∀ {V : Type} [inst : DecidableEq V] {g : V → V → Prop} {B : V → V → V}
+  {D : V → V → V → Prop},
+  Quartic.Frame g → Quartic.Anchor g B → Quartic.Switch g B D → Quartic.Proper g (Quartic.raw g B D) :=
+fun {V : Type} [DecidableEq V] {g : V → V → Prop} {B : V → V → V} {D : V → V → V → Prop} (f : Quartic.Frame g)
+    (s : Quartic.Anchor g B) (d : Quartic.Switch g B D) =>
+  { sym := fun {x y : V} (x_1 : g x y) => Quartic.raw_sym f s x y,
+    inj := fun {x v w : V} (ev : g x v) (ew : g x w) (eq : Quartic.raw g B D x v = Quartic.raw g B D x w) =>
+      if low : Quartic.Small g x then
+        let_fun free := fun {a : V} (k : Quartic.Mark g B x a) => (Exists.choose_spec k).poles.left low;
+        let_fun test :=
+          fun {a b : V} (k : Quartic.Mark g B a x) (i : g x b) (co : Quartic.raw g B D a x = Quartic.raw g B D b x) =>
+          if e : a = b then e
+          else
+            Exists.casesOn k fun (y : V) (u : Quartic.Extra g B a y x) =>
+              let_fun z := Quartic.Extra.partner u s f.sg (f.sg.right x b i) (Ne.symm e);
+              Eq.ndrec (motive := fun (y : V) => Quartic.Extra g B a y x → a = b)
+                (fun (u : Quartic.Extra g B a b x) =>
+                  if dir : D a b x then
+                    Sum.noConfusion
+                      (Eq.mp
+                        (congrArg (fun (_a : Quartic.Label V) => Quartic.mainTag b (B a b) = _a)
+                          (Quartic.tag_private f s (Quartic.Extra.rev u s) ((d.poles u).mp dir)))
+                        (Eq.mp
+                          (congrArg (fun (_a : Quartic.Label V) => _a = Quartic.raw g B D b x)
+                            (Quartic.tag_current f s u dir))
+                          co))
+                  else
+                    let_fun db := (d.poles (Quartic.Extra.rev u s)).mpr dir;
+                    Sum.noConfusion
+                      (Eq.mp
+                        (congrArg (fun (_a : Quartic.Label V) => Quartic.spare a b = _a)
+                          (Quartic.tag_current f s (Quartic.Extra.rev u s) db))
+                        (Eq.mp
+                          (congrArg (fun (_a : Quartic.Label V) => _a = Quartic.raw g B D b x)
+                            (Quartic.tag_private f s u dir))
+                          co)))
+                z u;
+        if a : Quartic.Mark g B v x then
+          test a ew
+            (Eq.mp (congrArg (fun (_a : Quartic.Label V) => Quartic.raw g B D v x = _a) (Quartic.raw_sym f s x w))
+              (Eq.mp (congrArg (fun (_a : Quartic.Label V) => _a = Quartic.raw g B D x w) (Quartic.raw_sym f s x v))
+                eq))
+        else
+          if b : Quartic.Mark g B w x then
+            Eq.symm
+              (test b ev
+                (Eq.symm
+                  (Eq.mp (congrArg (fun (_a : Quartic.Label V) => Quartic.raw g B D v x = _a) (Quartic.raw_sym f s x w))
+                    (Eq.mp
+                      (congrArg (fun (_a : Quartic.Label V) => _a = Quartic.raw g B D x w) (Quartic.raw_sym f s x v))
+                      eq))))
+          else
+            Quartic.cancel_pair
+              (Sum.inl.inj
+                (Eq.mp (congrArg (fun (_a : Quartic.Label V) => Quartic.mainTag x v = _a) (Quartic.tag_swap w x))
+                  (Eq.mp (congrArg (fun (_a : Quartic.Label V) => _a = Quartic.mainTag w x) (Quartic.tag_swap v x))
+                    (Eq.mp (congrArg (fun (_a : Quartic.Label V) => Quartic.mainTag v x = _a) (Quartic.ordinary b free))
+                      (Eq.mp
+                        (congrArg (fun (_a : Quartic.Label V) => _a = Quartic.raw g B D w x) (Quartic.ordinary a free))
+                        (Eq.mp
+                          (congrArg (fun (_a : Quartic.Label V) => Quartic.raw g B D v x = _a)
+                            (Quartic.raw_sym f s x w))
+                          (Eq.mp
+                            (congrArg (fun (_a : Quartic.Label V) => _a = Quartic.raw g B D x w)
+                              (Quartic.raw_sym f s x v))
+                            eq)))))))
+      else
+        let_fun free := fun {a : V} (k : Quartic.Mark g B a x) => low (Quartic.Extra.low (Exists.choose_spec k) s);
+        if a : Quartic.Mark g B x v then
+          if b : Quartic.Mark g B x w then Quartic.high_pair✝ f s d (Exists.choose_spec a) (Exists.choose_spec b) eq
+          else
+            False.elim
+              (Quartic.unlike✝ f s (Exists.choose_spec a) w
+                (Eq.mp (congrArg (fun (_a : Quartic.Label V) => Quartic.raw g B D x v = _a) (Quartic.ordinary b free))
+                  eq))
+        else
+          if b : Quartic.Mark g B x w then
+            False.elim
+              (Quartic.unlike✝ f s (Exists.choose_spec b) v
+                (Eq.symm
+                  (Eq.mp (congrArg (fun (_a : Quartic.Label V) => _a = Quartic.raw g B D x w) (Quartic.ordinary a free))
+                    eq)))
+          else
+            Quartic.cancel_pair
+              (Sum.inl.inj
+                (Eq.mp (congrArg (fun (_a : Quartic.Label V) => Quartic.mainTag x v = _a) (Quartic.ordinary b free))
+                  (Eq.mp (congrArg (fun (_a : Quartic.Label V) => _a = Quartic.raw g B D x w) (Quartic.ordinary a free))
+                    eq))) }
+'Quartic.raw_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.Layer.live {V : Type} [DecidableEq V] {g r t : V → V → Prop} (l : Quartic.Layer g r t) {a : Quartic.Edge V}
+  (h : Quartic.Live t a) : Quartic.Live g a ∧ ¬Quartic.Live r a
+'Quartic.Layer.live' depends on axioms: [propext, Quot.sound]
+Quartic.Layer.fresh {V : Type} [DecidableEq V] {g r t : V → V → Prop} (l : Quartic.Layer g r t) {a : Quartic.Edge V}
+  (h : Quartic.Live g a) (n : ¬Quartic.Live r a) : Quartic.Live t a
+'Quartic.Layer.fresh' depends on axioms: [propext, Quot.sound]
+Quartic.Layer.step {V : Type} [DecidableEq V] {g r t : V → V → Prop} {p : Quartic.Link t → Prop}
+  (l : Quartic.Layer g r t) {a b : Quartic.Edge V} (s : Quartic.Step Quartic.side p a b) (ne : b ≠ a) :
+  Quartic.Step Quartic.side (fun (x : Quartic.Link g) => True) a b
+'Quartic.Layer.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.layer_cost {V : Type} [DecidableEq V] [Fintype V] {g r t : V → V → Prop} {d : ℕ} {p : Quartic.Link t → Prop}
+  (h : Quartic.Simple g) (deg : Quartic.AtMost g d) (l : Quartic.Layer g r t) (c : Quartic.Choice t p)
+  {e : Quartic.Edge V} (le : Quartic.Live t e) :
+  ((Quartic.cell (Quartic.Together Quartic.side p) e).biUnion (Quartic.rim g)).card < Quartic.limit d
+'Quartic.layer_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.thin_layer {V : Type} [DecidableEq V] [Fintype V] {g r t : V → V → Prop} {q d : ℕ} (h : Quartic.Simple g)
+  (deg : Quartic.AtMost g d) (l : Quartic.Layer g r t) (nf : Quartic.NoFan t) (ld : Quartic.Load t 2)
+  (enough : Quartic.limit d ≤ q) : ∃ (T : Quartic.Edge V → Quartic.Edge V → Prop), Quartic.Peel g r T q
+'Quartic.thin_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Quartic.layer_extension : ∀ {V : Type} [inst : DecidableEq V] [inst : Fintype V] {g r t : V → V → Prop} {q : ℕ},
+  Quartic.Simple g →
+    Quartic.AtMost g 4 →
+      Quartic.Layer g r t →
+        Quartic.NoFan t →
+          Quartic.Load t 2 →
+            15 ≤ q →
+              ∀ {c : V → V → Fin q},
+                Quartic.Proper r c →
+                  Quartic.Safe r c →
+                    ∃ (f : V → V → Fin q), Quartic.Proper g f ∧ Quartic.Safe g f ∧ ∀ (x y : V), r x y → f x y = c x y :=
+fun {V : Type} [DecidableEq V] [Fintype V] {g r t : V → V → Prop} {q : ℕ} (h : Quartic.Simple g)
+    (deg : Quartic.AtMost g 4) (l : Quartic.Layer g r t) (nf : Quartic.NoFan t) (ld : Quartic.Load t 2)
+    (enough : 15 ≤ q) {c : V → V → Fin q} (pc : Quartic.Proper r c) (sc : Quartic.Safe r c) =>
+  Exists.casesOn (Quartic.thin_layer h deg l nf ld enough)
+    fun (w : Quartic.Edge V → Quartic.Edge V → Prop) (u : Quartic.Peel g r w q) =>
+    Quartic.extend h u (Decidable.byContradiction fun (a : ¬0 < q) => Quartic.layer_extension._proof_1 enough a) pc sc
+'Quartic.layer_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Quartic.overlap : ∀ {V : Type} {g : V → V → Prop} {x y z a b u v : V},
+  Quartic.Simple g →
+    x ≠ y →
+      x ≠ z →
+        y ≠ z →
+          Quartic.Common g x y a →
+            Quartic.Common g x y b →
+              Quartic.Common g x y u →
+                Quartic.Common g x z a →
+                  Quartic.Common g x z b →
+                    Quartic.Common g x z v → a ≠ b → a ≠ u → a ≠ v → b ≠ u → b ≠ v → u ≠ v → Quartic.Forces g :=
+fun {V : Type} {g : V → V → Prop} {x y z a b u v : V} (h : Quartic.Simple g) (xy : x ≠ y) (xz : x ≠ z) (yz : y ≠ z)
+    (i : Quartic.Common g x y a) (j : Quartic.Common g x y b) (k : Quartic.Common g x y u) (l : Quartic.Common g x z a)
+    (m : Quartic.Common g x z b) (n : Quartic.Common g x z v) (ab : a ≠ b) (au : a ≠ u) (av : a ≠ v) (bu : b ≠ u)
+    (bv : b ≠ v) (uv : u ≠ v) (C : Type) (c : V → V → C) (p : Quartic.Proper g c) (s : Quartic.Safe g c) =>
+  let_fun ya := Quartic.row3✝ h p s xy i j k ab au bu;
+  let_fun yb := Quartic.row3✝ h p s xy j i k (Ne.symm ab) bu au;
+  let_fun za := Quartic.row3✝ h p s xz l m n ab av bv;
+  let_fun zb := Quartic.row3✝ h p s xz m l n (Ne.symm ab) bv av;
+  let_fun no :=
+    fun {r t : V} (dx : g x r) (ex : g x t) (rt : r ≠ t) (rv : r ≠ v) (tu : t ≠ u) {A B : C}
+      (ha : A = c x r ∨ A = c x u) (hb : B = c x t ∨ B = c x v) (e : A = B) =>
+    Or.casesOn ha
+      (fun (q : A = c x r) =>
+        Or.casesOn hb (fun (w : B = c x t) => rt (p.inj dx ex (Eq.trans (Eq.symm q) (Eq.trans e w))))
+          fun (w : B = c x v) => rv (p.inj dx n.left (Eq.trans (Eq.symm q) (Eq.trans e w))))
+      fun (q : A = c x u) =>
+      Or.casesOn hb (fun (w : B = c x t) => tu (p.inj ex k.left (Eq.trans (Eq.symm w) (Eq.trans (Eq.symm e) q))))
+        fun (w : B = c x v) => uv (p.inj k.left n.left (Eq.trans (Eq.symm q) (Eq.trans e w)));
+  let_fun q := { a := i.right, b := h.right z a l.right, c := m.right, d := h.right y b j.right, e := yz, f := ab };
+  Or.casesOn (s q.a q.b q.c q.d q.e q.f) (fun (e : c y a = c z b) => no j.left i.left (Ne.symm ab) bv au ya zb e)
+    fun (e : c a z = c b y) =>
+    no i.left j.left ab av bu yb za (Eq.trans (Eq.symm (p.sym q.d)) (Eq.trans (Eq.symm e) (p.sym q.b)))
+'Quartic.overlap' does not depend on any axioms
+Quartic.Seven.simple : Quartic.Simple Quartic.Seven.graph
+'Quartic.Seven.simple' does not depend on any axioms
+Quartic.Seven.degree : Quartic.Degree Quartic.Seven.graph 4
+'Quartic.Seven.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.Seven.no_four : Quartic.NoFour Quartic.Seven.graph
+'Quartic.Seven.no_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.Seven.forces : Quartic.Forces Quartic.Seven.graph
+'Quartic.Seven.forces' depends on axioms: [propext]
+theorem Quartic.Seven.boundary : Fintype.card (Fin 7) = 7 ∧
+  Quartic.Simple Quartic.Seven.graph ∧
+    Quartic.Degree Quartic.Seven.graph 4 ∧
+      Quartic.TriangleFree Quartic.Seven.graph ∧
+        Quartic.NoFour Quartic.Seven.graph ∧
+          Quartic.Forces Quartic.Seven.graph ∧
+            ¬Quartic.Resolved Quartic.Seven.graph ∧ ¬Quartic.CoreFree Quartic.Seven.graph :=
+let_fun n := fun (u : Quartic.Resolved Quartic.Seven.graph) =>
+  (Quartic.resolved_iff Quartic.Seven.simple Quartic.Seven.degree.left u).right.right.mp Quartic.Seven.forces
+    Quartic.Seven.no_four;
+let_fun tf := Quartic.Seven.boundary._proof_1;
+⟨Fintype.card_fin 7,
+  ⟨Quartic.Seven.simple,
+    ⟨Quartic.Seven.degree,
+      ⟨fun {x y z : Fin 7} => tf x y z,
+        ⟨Quartic.Seven.no_four,
+          ⟨Quartic.Seven.forces, ⟨n, fun (h : Quartic.CoreFree Quartic.Seven.graph) => n (Quartic.base_case h)⟩⟩⟩⟩⟩⟩⟩
+'Quartic.Seven.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.card_two_of_triples {E : Type} (t : Finset E) (h : ∀ x ∈ t, ∀ y ∈ t, ∀ z ∈ t, x = y ∨ x = z ∨ y = z) :
+  t.card ≤ 2
+'Quartic.card_two_of_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.owners {E X : Type} [Fintype X] [Fintype E] (r : X → Finset E) (size : ∀ (l : X), (r l).card = 2)
+  (thin : Quartic.Thin r) :
+  ∃ (own : E → X → Prop),
+    (∀ (e : E) (x y : X), x ≠ y → e ∈ r x → e ∈ r y → own e x ∨ own e y) ∧
+      ∀ (e f : E) (x : X), own e x → own f x → e = f
+'Quartic.owners' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.Poles.rev {V : Type} {g : V → V → Prop} {x y : V} (p : Quartic.Poles g x y) : Quartic.Poles g y x
+'Quartic.Poles.rev' does not depend on any axioms
+Quartic.Common.rev {V : Type} {g : V → V → Prop} {x y z : V} (u : Quartic.Common g x y z) : Quartic.Common g y x z
+'Quartic.Common.rev' does not depend on any axioms
+Quartic.Common.square {V : Type} {g : V → V → Prop} {x y z w : V} (u : Quartic.Common g x y z)
+  (i : Quartic.Common g x y w) (h : Quartic.Simple g) (k : x ≠ y) (j : z ≠ w) : Quartic.Quad g x z y w
+'Quartic.Common.square' does not depend on any axioms
+Quartic.fourth {V : Type} {a b c d : V} {P : V → Prop} (cap : ∀ (S : Finset V), (∀ z ∈ S, P z) → S.card ≤ 3) (ha : P a)
+  (hb : P b) (hc : P c) (hd : P d) (ab : a ≠ b) (ac : a ≠ c) (bc : b ≠ c) : d = a ∨ d = b ∨ d = c
+'Quartic.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.anchors {V : Type} {g : V → V → Prop} [Fintype V] (f : Quartic.Frame g) : ∃ (b : V → V → V), Quartic.Anchor g b
+'Quartic.anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.Extra.low {V : Type} {g : V → V → Prop} {x y v : V} {B : V → V → V} (u : Quartic.Extra g B x y v)
+  (s : Quartic.Anchor g B) : Quartic.Small g v
+'Quartic.Extra.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.Extra.rev {V : Type} {g : V → V → Prop} {x y v : V} {B : V → V → V} (u : Quartic.Extra g B x y v)
+  (s : Quartic.Anchor g B) : Quartic.Extra g B y x v
+'Quartic.Extra.rev' does not depend on any axioms
+Quartic.Extra.hub {V : Type} {g : V → V → Prop} {x y v : V} {B : V → V → V} (u : Quartic.Extra g B x y v)
+  (s : Quartic.Anchor g B) : Quartic.Common g x y (B x y)
+'Quartic.Extra.hub' does not depend on any axioms
+Quartic.Extra.partner {V : Type} {g : V → V → Prop} {x y z v : V} {B : V → V → V} (u : Quartic.Extra g B x y v)
+  (s : Quartic.Anchor g B) (h : Quartic.Simple g) (k : g z v) (d : z ≠ x) : z = y
+'Quartic.Extra.partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.Extra.unique {V : Type} {g : V → V → Prop} {x y z v w : V} {B : V → V → V} (u : Quartic.Extra g B x y v)
+  (s : Quartic.Anchor g B) (f : Quartic.Frame g) (m : Quartic.Extra g B x y w) (k : Quartic.Extra g B x y z)
+  (vw : v ≠ w) (vz : v ≠ z) : w = z
+'Quartic.Extra.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.base_case {V : Type} [DecidableEq V] [Fintype V] {g : V → V → Prop} (u : Quartic.CoreFree g) :
+  Quartic.Resolved g
+'Quartic.base_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.absorb {V : Type} [DecidableEq V] [Fintype V] {g r t : V → V → Prop} (sg : Quartic.Simple g)
+  (deg : Quartic.AtMost g 4) (l : Quartic.Layer g r t) (nf : Quartic.NoFan t) (ld : Quartic.Load t 2)
+  (old : Quartic.Resolved r) : Quartic.Resolved g
+'Quartic.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Quartic.reduction_extension : ∀ {V : Type} [inst : DecidableEq V] [inst_1 : Fintype V] {g r : V → V → Prop}
+  {q : ℕ},
+  Quartic.Simple g →
+    Quartic.Reduces g r →
+      15 ≤ q →
+        ∀ {c : V → V → Fin q},
+          Quartic.Proper r c →
+            Quartic.Safe r c →
+              ∃ (f : V → V → Fin q), Quartic.Proper g f ∧ Quartic.Safe g f ∧ ∀ (x y : V), r x y → f x y = c x y :=
+fun {V : Type} [DecidableEq V] [Fintype V] {g r : V → V → Prop} {q : ℕ} (sg : Quartic.Simple g)
+    (u : Quartic.Reduces g r) (hq : 15 ≤ q) {c : V → V → Fin q} (p : Quartic.Proper r c) (s : Quartic.Safe r c) =>
+  Quartic.Reduces.rec (motive := fun {g r : V → V → Prop} (u : Quartic.Reduces g r) =>
+    Quartic.Simple g →
+      Quartic.Proper r c →
+        Quartic.Safe r c →
+          ∃ (f : V → V → Fin q), Quartic.Proper g f ∧ Quartic.Safe g f ∧ ∀ (x y : V), r x y → f x y = c x y)
+    (fun (g : V → V → Prop) (sg : Quartic.Simple g) (p : Quartic.Proper g c) (s : Quartic.Safe g c) =>
+      Exists.intro c ⟨p, ⟨s, fun (x x_1 : V) (x_2 : g x x_1) => rfl⟩⟩)
+    (fun {G R H : V → V → Prop} {T : Quartic.Edge V → Quartic.Edge V → Prop} (l : Quartic.Peel G R T 15)
+        (next : Quartic.Reduces R H)
+        (ih :
+          Quartic.Simple R →
+            Quartic.Proper H c →
+              Quartic.Safe H c →
+                ∃ (f : V → V → Fin q), Quartic.Proper R f ∧ Quartic.Safe R f ∧ ∀ (x y : V), H x y → f x y = c x y)
+        (sg : Quartic.Simple G) (p : Quartic.Proper H c) (s : Quartic.Safe H c) =>
+      Exists.casesOn (ih l.base p s)
+        fun (w : V → V → Fin q) (h : Quartic.Proper R w ∧ Quartic.Safe R w ∧ ∀ (x y : V), H x y → w x y = c x y) =>
+        And.casesOn h fun (h : Quartic.Proper R w) (right : Quartic.Safe R w ∧ ∀ (x y : V), H x y → w x y = c x y) =>
+          And.casesOn right fun (k : Quartic.Safe R w) (e : ∀ (x y : V), H x y → w x y = c x y) =>
+            let_fun tq :=
+              { base := l.base, sub := l.sub, rel := l.rel, apart := l.apart,
+                cost := fun (a : Quartic.Edge V) (b : Quartic.Live G a) (d : ¬Quartic.Live R a) =>
+                  lt_of_lt_of_le (l.cost a b d) hq,
+                cover := l.cover };
+            Exists.casesOn
+              (Quartic.extend sg tq
+                (Decidable.byContradiction fun (a : ¬0 < q) => Quartic.reduction_extension._proof_1 hq a) h k)
+              fun (z : V → V → Fin q)
+                (h : Quartic.Proper G z ∧ Quartic.Safe G z ∧ ∀ (x y : V), R x y → z x y = w x y) =>
+              And.casesOn h
+                fun (a : Quartic.Proper G z) (right : Quartic.Safe G z ∧ ∀ (x y : V), R x y → z x y = w x y) =>
+                And.casesOn right fun (b : Quartic.Safe G z) (i : ∀ (x y : V), R x y → z x y = w x y) =>
+                  let_fun sub := fun {M N : V → V → Prop} (chain : Quartic.Reduces M N) =>
+                    Quartic.Reduces.rec (fun (g : V → V → Prop) {x x_1 : V} (m : g x x_1) => m)
+                      (fun {g r t : V → V → Prop} {T : Quartic.Edge V → Quartic.Edge V → Prop}
+                          (t_1 : Quartic.Peel g r T 15) (next : Quartic.Reduces r t) (ind : Quartic.Below t r)
+                          {x x_1 : V} (m : t x x_1) =>
+                        t_1.sub (ind m))
+                      chain;
+                  Exists.intro z ⟨a, ⟨b, fun (x y : V) (d : H x y) => Eq.trans (i x y (sub next d)) (e x y d)⟩⟩)
+    u sg p s
+'Quartic.reduction_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.traces {V : Type} [DecidableEq V] [Fintype V] {g r : V → V → Prop} (sg : Quartic.Simple g)
+  (u : Quartic.Reduces g r) : Quartic.Below r g ∧ Quartic.Simple r
+'Quartic.traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.reduction_iff {V : Type} [DecidableEq V] [Fintype V] {g r : V → V → Prop} {q : ℕ} (sg : Quartic.Simple g)
+  (u : Quartic.Reduces g r) (hq : 15 ≤ q) : Quartic.Free g q ↔ Quartic.Free r q
+'Quartic.reduction_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Quartic.resolved_iff : ∀ {V : Type} [inst : DecidableEq V] [inst_1 : Fintype V] {g : V → V → Prop},
+  Quartic.Simple g →
+    Quartic.AtMost g 4 →
+      Quartic.Resolved g →
+        (Quartic.Avoidable g ↔ Quartic.NoFour g) ∧
+          (Quartic.Free g 15 ↔ Quartic.NoFour g) ∧ (Quartic.Forces g ↔ ¬Quartic.NoFour g) :=
+fun {V : Type} [DecidableEq V] [Fintype V] {g : V → V → Prop} (sg : Quartic.Simple g) (deg : Quartic.AtMost g 4)
+    (u : Quartic.Resolved g) =>
+  Exists.casesOn u fun (z : V → V → Prop) (h : Quartic.Reduces g z ∧ Quartic.CoreFree z) =>
+    And.casesOn h fun (k : Quartic.Reduces g z) (l : Quartic.CoreFree z) =>
+      And.casesOn (Quartic.traces sg k) fun (lo : Quartic.Below z g) (sz : Quartic.Simple z) =>
+        let_fun d := fun (x : V) (A : Finset V) (h : ∀ y ∈ A, z x y) =>
+          deg x A fun (x_1 : V) (a : x_1 ∈ A) => lo (h x_1 a);
+        let_fun pos := fun (m : Quartic.NoFour g) =>
+          (Quartic.reduction_iff sg k le_rfl).mpr
+            (Quartic.enlarge
+              (let_fun this := of_decide_eq_true (id (Eq.refl true));
+              this)
+              ((Quartic.classification sz d l).right.left.mpr
+                fun {x x_1 : V} (ne : x ≠ x_1) (S : Finset V) (h : ∀ z_1 ∈ S, Quartic.Common z x x_1 z_1) =>
+                m ne S fun (x_2 : V) (hx : x_2 ∈ S) => ⟨lo (h x_2 hx).left, lo (h x_2 hx).right⟩));
+        let_fun e := { mp := Quartic.columns sg, mpr := fun (m : Quartic.NoFour g) => Quartic.Free.possible (pos m) };
+        ⟨e,
+          ⟨{ mp := fun (h : Quartic.Free g 15) => Quartic.columns sg (Quartic.Free.possible h), mpr := pos },
+            Eq.mpr (id (congrArg (fun (_a : Prop) => Quartic.Forces g ↔ ¬_a) (Eq.symm (propext e))))
+              (Eq.mpr (id (congrArg (fun (_a : Prop) => Quartic.Forces g ↔ ¬_a) (Eq.symm (propext Quartic.neg_forces))))
+                (Eq.mpr (id (congrArg (fun (_a : Prop) => Quartic.Forces g ↔ _a) (propext not_not))) Iff.rfl))⟩⟩
+'Quartic.resolved_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Quartic.minimal_iff : ∀ {V : Type} [inst : DecidableEq V] [inst_1 : Fintype V] {g : V → V → Prop},
+  Quartic.Simple g →
+    Quartic.AtMost g 4 →
+      Quartic.Resolved g →
+        (Quartic.Minimal g ↔ ∃ (a : V) (b : V) (U : Finset V), Quartic.Four a b U ∧ g = Quartic.Block a b U) :=
+fun {V : Type} [DecidableEq V] [Fintype V] {g : V → V → Prop} (sg : Quartic.Simple g) (deg : Quartic.AtMost g 4)
+    (u : Quartic.Resolved g) =>
+  {
+    mp := fun (a : Quartic.Minimal g) =>
+      And.casesOn a
+        fun (left : Quartic.Simple g)
+          (right :
+            Quartic.Forces g ∧
+              ∀ (r : V → V → Prop),
+                Quartic.Simple r → Quartic.Below r g → (∃ (x : V) (y : V), g x y ∧ ¬r x y) → Quartic.Avoidable r) =>
+        And.casesOn right
+          fun (f : Quartic.Forces g)
+            (m :
+              ∀ (r : V → V → Prop),
+                Quartic.Simple r → Quartic.Below r g → (∃ (x : V) (y : V), g x y ∧ ¬r x y) → Quartic.Avoidable r) =>
+          Exists.casesOn ((Quartic.four_iff sg).mp ((Quartic.resolved_iff sg deg u).right.right.mp f))
+            fun (a : V) (h : ∃ (b : V) (U : Finset V), Quartic.Four a b U ∧ Quartic.Below (Quartic.Block a b U) g) =>
+            Exists.casesOn h
+              fun (b : V) (h : ∃ (U : Finset V), Quartic.Four a b U ∧ Quartic.Below (Quartic.Block a b U) g) =>
+              Exists.casesOn h fun (U : Finset V) (h : Quartic.Four a b U ∧ Quartic.Below (Quartic.Block a b U) g) =>
+                And.casesOn h fun (k : Quartic.Four a b U) (h : Quartic.Below (Quartic.Block a b U) g) =>
+                  Exists.intro a
+                    (Exists.intro b
+                      (Exists.intro U
+                        ⟨k,
+                          funext fun (x : V) =>
+                            funext fun (y : V) =>
+                              propext
+                                {
+                                  mp := fun (e : g x y) =>
+                                    Classical.byContradiction fun (n : ¬Quartic.Block a b U x y) =>
+                                      Quartic.neg_forces.mpr
+                                        (m (Quartic.Block a b U) (Quartic.Four.sg k) h
+                                          (Exists.intro x (Exists.intro y ⟨e, n⟩)))
+                                        (Quartic.Four.forces k),
+                                  mpr := fun (e : Quartic.Block a b U x y) => h e }⟩)),
+    mpr := fun (a : ∃ (a : V) (b : V) (U : Finset V), Quartic.Four a b U ∧ g = Quartic.Block a b U) =>
+      Exists.casesOn a fun (a : V) (h : ∃ (b : V) (U : Finset V), Quartic.Four a b U ∧ g = Quartic.Block a b U) =>
+        Exists.casesOn h fun (b : V) (h : ∃ (U : Finset V), Quartic.Four a b U ∧ g = Quartic.Block a b U) =>
+          Exists.casesOn h fun (U : Finset V) (h : Quartic.Four a b U ∧ g = Quartic.Block a b U) =>
+            And.casesOn h fun (k : Quartic.Four a b U) (right : g = Quartic.Block a b U) =>
+              Eq.ndrec (motive := fun {g : V → V → Prop} =>
+                Quartic.Simple g → Quartic.AtMost g 4 → Quartic.Resolved g → Quartic.Minimal g)
+                (fun (sg : Quartic.Simple (Quartic.Block a b U)) (deg : Quartic.AtMost (Quartic.Block a b U) 4)
+                    (u : Quartic.Resolved (Quartic.Block a b U)) =>
+                  Quartic.Four.minimal k)
+                (Eq.symm right) sg deg u }
+'Quartic.minimal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.plan {X E : Type} (r : X → Finset E) (m : X → X) (inv : Function.Involutive m) (neq : ∀ (x : X), x ≠ m x)
+  (o : E → X → Prop) (cov : ∀ (e : E) (x y : X), x ≠ y → e ∈ r x → e ∈ r y → o e x ∨ o e y)
+  (uniq : ∀ (e f : E) (x : X), o e x → o f x → e = f) (thin : Quartic.Thin r) (s : Finset X) (cl : ∀ x ∈ s, m x ∈ s)
+  (a : X) : a ∈ s → ∃ (k : X → ℕ), Quartic.Schedule r m o s k ∧ k a = s.card
+'Quartic.plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.Quad.rot {V : Type} {g : V → V → Prop} {x y z w : V} (s : Quartic.Quad g x y z w) : Quartic.Quad g y z w x
+'Quartic.Quad.rot' does not depend on any axioms
+Quartic.Quad.rev {V : Type} {g : V → V → Prop} {x y z w : V} (s : Quartic.Quad g x y z w) (h : Quartic.Simple g) :
+  Quartic.Quad g y x w z
+'Quartic.Quad.rev' does not depend on any axioms
+Quartic.sep {V : Type} {g : V → V → Prop} {x y : V} (h : Quartic.Simple g) (e : g x y) : x ≠ y
+'Quartic.sep' does not depend on any axioms
+Quartic.flip_link {V : Type} [DecidableEq V] {g : V → V → Prop} {x y z w : V} (s : Quartic.Quad g x y z w) :
+  Quartic.flip (Quartic.link s) = Quartic.link ⋯
+'Quartic.flip_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.invol {V : Type} [DecidableEq V] (g : V → V → Prop) : Function.Involutive Quartic.flip
+'Quartic.invol' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.turn {V : Type} [DecidableEq V] {g : V → V → Prop} {x y z w : V} (s : Quartic.Quad g x y z w) :
+  Quartic.link ⋯ = Quartic.link s
+'Quartic.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.reverse_link {V : Type} [DecidableEq V] {g : V → V → Prop} {x y z w : V} (s : Quartic.Quad g x y z w)
+  (h : Quartic.Simple g) : Quartic.link ⋯ = Quartic.link s
+'Quartic.reverse_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.corner {V : Type} [DecidableEq V] {g : V → V → Prop} {x y z w : V} (s : Quartic.Quad g x y z w)
+  (h : Quartic.Simple g) : {x, y} ≠ {z, w}
+'Quartic.corner' depends on axioms: [propext, Quot.sound]
+Quartic.width {V : Type} [DecidableEq V] {g : V → V → Prop} (h : Quartic.Simple g) (l : Quartic.Link g) :
+  (Quartic.side l).card = 2
+'Quartic.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.different {V : Type} [DecidableEq V] {g : V → V → Prop} (h : Quartic.Simple g) (l : Quartic.Link g) :
+  l ≠ Quartic.flip l
+'Quartic.different' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.start {V : Type} [DecidableEq V] {g : V → V → Prop} {x y : V} (h : Quartic.Simple g) {l : Quartic.Link g}
+  (ex : {x, y} ∈ Quartic.side l) : ∃ (z : V) (w : V) (s : Quartic.Quad g x y z w), l = Quartic.link s
+'Quartic.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.live_side {V : Type} [DecidableEq V] {g : V → V → Prop} {l : Quartic.Link g} {e : Quartic.Edge V}
+  (he : e ∈ Quartic.side l) : Quartic.Live g e
+'Quartic.live_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Quartic.switches : ∀ {V : Type} {g : V → V → Prop} {B : V → V → V} [inst : Fintype V],
+  Quartic.Frame g → Quartic.Anchor g B → ∃ (D : V → V → V → Prop), Quartic.Switch g B D :=
+fun {V : Type} {g : V → V → Prop} {B : V → V → V} [Fintype V] (f : Quartic.Frame g) (s : Quartic.Anchor g B) =>
+  let n := fun (x : V) => ↑((Fintype.equivFin V) x);
+  let_fun ne := fun {a b : V} (h : a ≠ b) (e : n a = n b) => h (Equiv.injective (Fintype.equivFin V) (Fin.ext e));
+  let has := fun (x y v : V) => ∃ (w : V), Quartic.Extra g B x y w ∧ v ≠ w;
+  let D := fun (x y v : V) =>
+    if h : has x y v then n x < n y ↔ n v < n (Exists.choose h) else Quartic.around✝ (n x) (n y) (n (B x y));
+  let_fun two := fun {a b c d : V} (u : Quartic.Extra g B a b c) (i : Quartic.Extra g B a b d) (k : c ≠ d) =>
+    let_fun h := Exists.intro d ⟨i, k⟩;
+    let_fun eq := Quartic.Extra.unique u s f (Exists.choose_spec h).left i (Exists.choose_spec h).right k;
+    of_eq_true
+      (Eq.trans
+        (congrArg (fun (x : Prop) => x ↔ (n a < n b ↔ n c < n d))
+          (Eq.trans
+            ((fun (x_0 : Decidable (has a b c)) (x_1 : Type) (x_2 : has a b c → x_1) (x_3 : ¬has a b c → x_1) =>
+                (fun (x_0 : Decidable (has a b c)) (x_1 : Type) (x_2 : has a b c → x_1) (x_3 : ¬has a b c → x_1) =>
+                    dif_pos h)
+                  x_0 x_1 x_2 x_3)
+              Fintype.decidableExistsFintype Prop (fun (h : has a b c) => n a < n b ↔ n c < n (Exists.choose h))
+              fun (h : ¬has a b c) => Quartic.around✝ (n a) (n b) (n (B a b)))
+            (congrArg (fun (x : V) => n a < n b ↔ n c < n x) eq)))
+        (iff_self (n a < n b ↔ n c < n d)));
+  let_fun lone := fun {a b c : V} (h : ¬has a b c) =>
+    of_eq_true
+      (Eq.trans
+        (congrArg (fun (x : Prop) => x ↔ Quartic.around✝ (n a) (n b) (n (B a b)))
+          ((fun (x_0 : Decidable (has a b c)) (x_1 : Type) (x_2 : has a b c → x_1) (x_3 : ¬has a b c → x_1) =>
+              (fun (x_0 : Decidable (has a b c)) (x_1 : Type) (x_2 : has a b c → x_1) (x_3 : ¬has a b c → x_1) =>
+                  dif_neg h)
+                x_0 x_1 x_2 x_3)
+            Fintype.decidableExistsFintype Prop (fun (h : has a b c) => n a < n b ↔ n c < n (Exists.choose h))
+            fun (h : ¬has a b c) => Quartic.around✝ (n a) (n b) (n (B a b))))
+        (iff_self (Quartic.around✝ (n a) (n b) (n (B a b)))));
+  Exists.intro D
+    {
+      poles := fun ⦃a b c : V⦄ (u : Quartic.Extra g B a b c) =>
+        let_fun ab := ne u.poles.ne;
+        if h : has a b c then
+          Exists.casesOn h fun (d : V) (h : Quartic.Extra g B a b d ∧ c ≠ d) =>
+            And.casesOn h fun (i : Quartic.Extra g B a b d) (k : c ≠ d) =>
+              Eq.mpr (id (congrArg (fun (_a : Prop) => _a ↔ ¬D b a c) (propext (two u i k))))
+                (Eq.mpr
+                  (id
+                    (congrArg (fun (_a : Prop) => (n a < n b ↔ n c < n d) ↔ ¬_a)
+                      (propext (two (Quartic.Extra.rev u s) (Quartic.Extra.rev i s) k))))
+                  (Decidable.byContradiction fun (a_1 : ¬((n a < n b ↔ n c < n d) ↔ ¬(n b < n a ↔ n c < n d))) =>
+                    Quartic.switches._proof_1 ab d a_1))
+        else
+          let_fun h' := fun (a_1 : has b a c) =>
+            Exists.casesOn a_1 fun (d : V) (h_1 : Quartic.Extra g B b a d ∧ c ≠ d) =>
+              And.casesOn h_1 fun (i : Quartic.Extra g B b a d) (k : c ≠ d) =>
+                h (Exists.intro d ⟨Quartic.Extra.rev i s, k⟩);
+          Eq.mpr (id (congrArg (fun (_a : Prop) => _a ↔ ¬D b a c) (propext (lone h))))
+            (Eq.mpr
+              (id (congrArg (fun (_a : Prop) => Quartic.around✝ (n a) (n b) (n (B a b)) ↔ ¬_a) (propext (lone h'))))
+              (Eq.mpr
+                (id
+                  (congrArg
+                    (fun (_a : V) => Quartic.around✝ (n a) (n b) (n (B a b)) ↔ ¬Quartic.around✝ (n b) (n a) (n _a))
+                    (Eq.symm (s.swap u.poles.ne))))
+                (let_fun l := ne (Quartic.sep f.sg (Quartic.Extra.hub u s).left);
+                let_fun r := ne (Quartic.sep f.sg (Quartic.Extra.hub u s).right);
+                id
+                  (Decidable.byContradiction
+                    fun
+                      (a_1 :
+                        ¬(n a < n b ∧ n b < n (B a b) ∨
+                              n b < n (B a b) ∧ n (B a b) < n a ∨ n (B a b) < n a ∧ n a < n b ↔
+                            ¬(n b < n a ∧ n a < n (B a b) ∨
+                                n a < n (B a b) ∧ n (B a b) < n b ∨ n (B a b) < n b ∧ n b < n a))) =>
+                    Quartic.switches._proof_2 ab l r a_1)))),
+      columns := fun ⦃a b c d : V⦄ (u : Quartic.Extra g B a b c) (i : Quartic.Extra g B a b d) (k : c ≠ d) =>
+        Eq.mpr (id (congrArg (fun (_a : Prop) => _a ↔ ¬D a b d) (propext (two u i k))))
+          (Eq.mpr (id (congrArg (fun (_a : Prop) => (n a < n b ↔ n c < n d) ↔ ¬_a) (propext (two i u (Ne.symm k)))))
+            (let_fun this := ne k;
+            Decidable.byContradiction fun (a_1 : ¬((n a < n b ↔ n c < n d) ↔ ¬(n a < n b ↔ n d < n c))) =>
+              Quartic.switches._proof_3 this a_1)),
+      angle :=
+        fun ⦃a b d c e : V⦄ (u : Quartic.Extra g B a b c) (i : Quartic.Extra g B a d e) (bd : B a b = d)
+          (db : B a d = b) =>
+        Eq.mpr (id (congrArg (fun (_a : Prop) => _a → ¬D a d e) (propext (lone (Quartic.solo✝ f s u i bd db)))))
+          (Eq.mpr
+            (id
+              (congrArg (fun (_a : Prop) => Quartic.around✝ (n a) (n b) (n (B a b)) → ¬_a)
+                (propext (lone (Quartic.solo✝ f s i u db bd)))))
+            (Eq.mpr
+              (id
+                (congrArg
+                  (fun (_a : V) => Quartic.around✝ (n a) (n b) (n _a) → ¬Quartic.around✝ (n a) (n d) (n (B a d))) bd))
+              (Eq.mpr
+                (id
+                  (congrArg (fun (_a : V) => Quartic.around✝ (n a) (n b) (n d) → ¬Quartic.around✝ (n a) (n d) (n _a))
+                    db))
+                (id
+                  fun (a_1 : n a < n b ∧ n b < n d ∨ n b < n d ∧ n d < n a ∨ n d < n a ∧ n a < n b)
+                    (a_2 : n a < n d ∧ n d < n b ∨ n d < n b ∧ n b < n a ∨ n b < n a ∧ n a < n d) =>
+                  Quartic.switches._proof_4 a_1 a_2)))) }
+'Quartic.switches' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.no_fan {V : Type} {g : V → V → Prop} (h : Quartic.TriangleFree g) : Quartic.NoFan g
+'Quartic.no_fan' does not depend on any axioms
+Quartic.load_thin {V : Type} {g : V → V → Prop} [DecidableEq V] (sg : Quartic.Simple g) (ld : Quartic.Load g 2) :
+  Quartic.Thin Quartic.side
+'Quartic.load_thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.select {V : Type} {g : V → V → Prop} [DecidableEq V] [Fintype V] (sg : Quartic.Simple g)
+  (ld : Quartic.Load g 2) : ∃ (p : Quartic.Link g → Prop), Quartic.Choice g p
+'Quartic.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Quartic.lists : ∀ {V C : Type} {g : V → V → Prop} {d : ℕ} [inst : DecidableEq V] [inst_1 : Fintype V]
+  [inst_2 : Nonempty C],
+  Quartic.Simple g →
+    Quartic.AtMost g d →
+      Quartic.NoFan g →
+        Quartic.Load g 2 →
+          ∀ {L : Quartic.Edge V → Finset C},
+            Quartic.LocalLists g d L →
+              ∃ (f : V → V → C), Quartic.Proper g f ∧ Quartic.Safe g f ∧ ∀ (x y : V), g x y → f x y ∈ L {x, y} :=
+fun {V C : Type} {g : V → V → Prop} {d : ℕ} [DecidableEq V] [Fintype V] [Nonempty C] (sg : Quartic.Simple g)
+    (deg : Quartic.AtMost g d) (nf : Quartic.NoFan g) (ld : Quartic.Load g 2) {L : Quartic.Edge V → Finset C}
+    (ll : Quartic.LocalLists g d L) =>
+  Exists.casesOn (Quartic.select sg ld) fun (w : Quartic.Link g → Prop) (c : Quartic.Choice g w) =>
+    Quartic.paint sg deg nf c ll
+'Quartic.lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Quartic.thin_palette : ∀ {V : Type} {g : V → V → Prop} {d : ℕ} [inst : Fintype V],
+  Quartic.Simple g →
+    Quartic.AtMost g d → Quartic.NoFan g → Quartic.Load g 2 → ∀ {q : ℕ}, Quartic.limit d ≤ q → Quartic.Free g q :=
+fun {V : Type} {g : V → V → Prop} {d : ℕ} [Fintype V] (sg : Quartic.Simple g) (deg : Quartic.AtMost g d)
+    (nf : Quartic.NoFan g) (ld : Quartic.Load g 2) {q : ℕ} (enough : Quartic.limit d ≤ q) =>
+  let_fun pos := Nat.succ_pos (2 * (d - 1) + 4 * (d - 2));
+  let L := fun (x : Quartic.Edge V) => Finset.univ;
+  let_fun ll :=
+    fun (a : Quartic.Edge V) (a_1 : Quartic.Live g a) (B : Finset (Quartic.Edge V)) (a_2 : a ∈ B) (a_3 : B.card ≤ 3)
+      (a : ∀ b ∈ B, b ≠ a → ∃ (l : Quartic.Link g), a ∈ Quartic.side l ∧ b ∈ Quartic.side l)
+      (a : ∀ b ∈ B, ∀ f ∈ B, b ≠ f → Disjoint b f) =>
+    Exists.intro Finset.univ
+      ⟨Eq.mpr (id (congrArg (LE.le (Quartic.limit d)) (Fintype.card_fin q))) enough,
+        fun (x : Quartic.Edge V) (x : x ∈ B) => Finset.Subset.refl Finset.univ⟩;
+  Exists.casesOn (Quartic.lists sg deg nf ld ll)
+    fun (f : V → V → Fin q) (h : Quartic.Proper g f ∧ Quartic.Safe g f ∧ ∀ (x y : V), g x y → f x y ∈ L {x, y}) =>
+    And.casesOn h fun (p : Quartic.Proper g f) (right : Quartic.Safe g f ∧ ∀ (x y : V), g x y → f x y ∈ L {x, y}) =>
+      And.casesOn right fun (s : Quartic.Safe g f) (right : ∀ (x y : V), g x y → f x y ∈ L {x, y}) =>
+        Exists.intro f ⟨p, s⟩
+'Quartic.thin_palette' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic.fifteen {V : Type} {g : V → V → Prop} [Fintype V] (sg : Quartic.Simple g) (deg : Quartic.AtMost g 4)
+  (nf : Quartic.NoFan g) (ld : Quartic.Load g 2) : Quartic.Free g 15
+'Quartic.fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Quartic.triangle_free : ∀ {V : Type} {g : V → V → Prop} [inst : Fintype V],
+  Quartic.Simple g → Quartic.AtMost g 4 → Quartic.TriangleFree g → Quartic.Load g 2 → Quartic.Free g 15 :=
+fun {V : Type} {g : V → V → Prop} [Fintype V] (sg : Quartic.Simple g) (deg : Quartic.AtMost g 4)
+    (tf : Quartic.TriangleFree g) (ld : Quartic.Load g 2) =>
+  Quartic.fifteen sg deg (Quartic.no_fan tf) ld
+'Quartic.triangle_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Quartic.pick : ∀ {X E : Type} [inst : Fintype X] [inst : Fintype E] (r : X → Finset E),
+  (∀ (x : X), (r x).card = 2) →
+    Quartic.Thin r →
+      ∀ (m : X → X),
+        Function.Involutive m →
+          (∀ (x : X), x ≠ m x) → ∃ (p : X → Prop), (∀ (x : X), p x ↔ ¬p (m x)) ∧ Quartic.Sparse r p :=
+fun {X E : Type} [Fintype X] [Fintype E] (r : X → Finset E) (size : ∀ (x : X), (r x).card = 2) (thin : Quartic.Thin r)
+    (m : X → X) (inv : Function.Involutive m) (neq : ∀ (x : X), x ≠ m x) =>
+  Or.casesOn (isEmpty_or_nonempty X)
+    (fun (he : IsEmpty X) =>
+      Exists.intro (fun (x : X) => False) ⟨fun (x : X) => isEmptyElim x, fun (x : X) => isEmptyElim x⟩)
+    fun (ha : Nonempty X) =>
+    Nonempty.casesOn ha fun (a : X) =>
+      Exists.casesOn (Quartic.owners r size thin)
+        fun (o : E → X → Prop)
+          (h :
+            (∀ (e : E) (x y : X), x ≠ y → e ∈ r x → e ∈ r y → o e x ∨ o e y) ∧
+              ∀ (e f : E) (x : X), o e x → o f x → e = f) =>
+        And.casesOn h
+          fun (cov : ∀ (e : E) (x y : X), x ≠ y → e ∈ r x → e ∈ r y → o e x ∨ o e y)
+            (uniq : ∀ (e f : E) (x : X), o e x → o f x → e = f) =>
+          Exists.casesOn
+            (Quartic.plan r m inv neq o cov uniq thin Finset.univ
+              (fun (x : X) (x_1 : x ∈ Finset.univ) => Finset.mem_univ (m x)) a (Finset.mem_univ a))
+            fun (k : X → ℕ) (h : Quartic.Schedule r m o Finset.univ k ∧ k a = Finset.univ.card) =>
+            And.casesOn h fun (left : Quartic.Schedule r m o Finset.univ k) (right : k a = Finset.univ.card) =>
+              And.casesOn left
+                fun (left : ∀ (x : X), k x ≤ Finset.univ.card)
+                  (right :
+                    (∀ x ∉ Finset.univ, k x = 0) ∧
+                      (∀ x ∈ Finset.univ, 0 < k x ↔ k (m x) = 0) ∧
+                        (∀ (x y : X), 0 < k x → 0 < k y → k x = k y → x = y) ∧
+                          ∀ (x y : X) (e : E),
+                            0 < k y →
+                              k y < k x →
+                                e ∈ r x → e ∈ r y → o e y ∧ ∃ z ∈ Finset.univ, Quartic.Meet r x z ∧ z ≠ y ∧ k z = 0) =>
+                And.casesOn right
+                  fun (left : ∀ x ∉ Finset.univ, k x = 0)
+                    (right :
+                      (∀ x ∈ Finset.univ, 0 < k x ↔ k (m x) = 0) ∧
+                        (∀ (x y : X), 0 < k x → 0 < k y → k x = k y → x = y) ∧
+                          ∀ (x y : X) (e : E),
+                            0 < k y →
+                              k y < k x →
+                                e ∈ r x → e ∈ r y → o e y ∧ ∃ z ∈ Finset.univ, Quartic.Meet r x z ∧ z ≠ y ∧ k z = 0) =>
+                  And.casesOn right
+                    fun (sel : ∀ x ∈ Finset.univ, 0 < k x ↔ k (m x) = 0)
+                      (right :
+                        (∀ (x y : X), 0 < k x → 0 < k y → k x = k y → x = y) ∧
+                          ∀ (x y : X) (e : E),
+                            0 < k y →
+                              k y < k x →
+                                e ∈ r x → e ∈ r y → o e y ∧ ∃ z ∈ Finset.univ, Quartic.Meet r x z ∧ z ≠ y ∧ k z = 0) =>
+                    And.casesOn right
+                      fun (inj : ∀ (x y : X), 0 < k x → 0 < k y → k x = k y → x = y)
+                        (early :
+                          ∀ (x y : X) (e : E),
+                            0 < k y →
+                              k y < k x →
+                                e ∈ r x → e ∈ r y → o e y ∧ ∃ z ∈ Finset.univ, Quartic.Meet r x z ∧ z ≠ y ∧ k z = 0) =>
+                      Exists.intro (fun (x : X) => 0 < k x)
+                        ⟨fun (x : X) =>
+                          Eq.mpr (id (congrArg (Iff (0 < k x)) (Eq.trans _proof_1✝ _proof_10✝)))
+                            (sel x (Finset.mem_univ x)),
+                          fun (x y z : X) (px : 0 < k x) (py : 0 < k y) (pz : 0 < k z) (xy : Quartic.Meet r x y)
+                            (xz : Quartic.Meet r x z) =>
+                          Classical.byContradiction fun (yz : ¬y = z) =>
+                            let_fun late := fun {u v : X} (hu : 0 < k u) (hv : 0 < k v) => ⋯;
+                            Exists.casesOn xy.right fun (e : E) (h : e ∈ r x ∧ e ∈ r y) => ⋯⟩
+'Quartic.pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS transitive axiom audit for 436 declarations, union [propext, Quot.sound, Classical.choice]
+$ lean -j1 -DwarningAsError=true --run Replay.lean
+Quartic.Hall  28 declarations
+Quartic.Base  18 declarations
+Quartic.Owner  8 declarations
+Quartic.Select  4 declarations
+Quartic.Transversal  5 declarations
+Quartic.Classes  16 declarations
+Quartic.Squares  43 declarations
+Quartic.Collision  14 declarations
+Quartic.Boundary  17 declarations
+Quartic.Greedy  4 declarations
+Quartic.Thin  12 declarations
+Quartic.Extension  29 declarations
+Quartic.Layers  21 declarations
+Quartic.Poles  65 declarations
+Quartic.Switch  19 declarations
+Quartic.Labels  22 declarations
+Quartic.Avoid  5 declarations
+Quartic.Count  11 declarations
+Quartic.Compress  5 declarations
+Quartic.Delete  7 declarations
+Quartic.Classification  14 declarations
+Quartic.Block  29 declarations
+Quartic.Reduction  20 declarations
+Quartic.Obstruction  17 declarations
+Quartic.Critical  3 declarations
+Quartic  0 declarations
+436 entries, 0 identical repeats
+PASS kernel replay, 26 modules, 436 declarations, 285 theorem declarations
+SHA-256 of verification inputs
+55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea  lean-toolchain
+b0ad00f61357e938285030dcb8b8e907472b425a6bb6598090a9bf0a1143c8ff  lakefile.toml
+f04aeccf0fa88c47a27f3632f23b59bd3ec5e5ece28d39f10181d5a82f1b162a  lake-manifest.json
+cb99e6691d82faae216b7cb676875ea979ebf78a83d382b1bee53a418571ae8f  Replay.lean
+b6b758285fea620f255638842fff411de08854c64ddc74b73de9c969de1168ee  Audit.lean
+013e957aa73cc36e45014a3c2038fcb4a9a25a45a561745626164862d441559f  Quartic.lean
+f5d104b8e582f48d1361f781b61d0d9ba081ff3aad31e818491ac2291c474de1  verify.py
+50134606cbd170baad46e5a27922a84fea594233b410a677657905069395ddb4  Quartic/Avoid.lean
+deafb02928c78202b490eb908ecf1bd93b4524c05090978895876afca93b3ba6  Quartic/Base.lean
+27013f13480e0a848ca4b6f2c151c8e7443a21bff88ee5a4b9885a7c820fe4da  Quartic/Block.lean
+daa092fb81aef678b30f780b62ef0f4bb15d80f0edef9837a0d2dc568d63e4d2  Quartic/Boundary.lean
+7cd0126fabf1a6784bc737dac32a517bcd802b760d936889e5d1bbe0b67b4244  Quartic/Classes.lean
+f67408a22d360ab9c3297b41e871fc01c8eee307fc7f5ce79734cce3263dc707  Quartic/Classification.lean
+7872dde97f7d99068743863342ce2336c1652a405176ad9ed2fbe060aade0f62  Quartic/Collision.lean
+b3b999de30e3dd1a925c5b47235bbeae760df19c4ee3808387dc90b8c872ec07  Quartic/Compress.lean
+1d837c91486b193898924e15d133649f16ccf3043d992349d25a9f239779d44d  Quartic/Count.lean
+0d68e31036dea5c2e1a5cee03440ab4ef38511685791c32c7049da70e525e32d  Quartic/Critical.lean
+3982460b8c2a3fae3ed95ad89d72dd8d176202412614f01ea3f31ca96097c719  Quartic/Delete.lean
+97a4d4674bc04582c9d9f2660663555899700ef4b13579e99dbb617eb9617edc  Quartic/Extension.lean
+1a6e9c6b7d4e30929bce11cc87ec36aeb713dde61dda92b1b3050efe4b6bfdc6  Quartic/Greedy.lean
+06d09d4d433508dd23402dd80ece8bf27bac2226a9161486b8fb7b0003e41fb0  Quartic/Hall.lean
+6f55a5d56a6948833d5e07f6e695ace15894ba9f5dcedc9818e5e85325f9643c  Quartic/Labels.lean
+44acc3b3ebd2dafd2a9df77bbfe680737aa808acb6152054e73d8ccd75a3c53f  Quartic/Layers.lean
+56c87ccbc210d7c8f94c20b751796d5aee4bb93f55a2cdd142d39fd91d35b9d7  Quartic/Obstruction.lean
+da40bc0f9e8955b4d6f8bfda389d570a5731a1d67de27e43a8d9bc4cc8f3c664  Quartic/Owner.lean
+1b470b6fa3eda5ad35b2845d02fa2766ba80a1e00d75fcdbd40581dedb29a076  Quartic/Poles.lean
+0f156c8404a2631d3e0f4d321f199cb5c70db6bd085bd126d0b6b983416b9ddc  Quartic/Reduction.lean
+a795635814c07a5e79c2a4d503fd224396143d9514290204b9dc6360ce1ba7d1  Quartic/Select.lean
+470af3533b3d18f5044aec58ba7c1f18916cc319c3d994221efdbd0b5a9ab3e7  Quartic/Squares.lean
+f58c9af427d235ea59cfd5e896dc6e01abc2675d0c51a2bc904357b3f00e6329  Quartic/Switch.lean
+396d593be1ce040841e5f183cac0f2b3a116491309ec8abb0e53a3d5975eb48e  Quartic/Thin.lean
+9331186617d6d82b8ec934f9e11751ea6473209039b9531c7db87c73024352fa  Quartic/Transversal.lean
+PASS all checks
