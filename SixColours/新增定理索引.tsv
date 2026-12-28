@@ -1,0 +1,311 @@
+﻿模块	行	完整名	声明首行
+Quartic.SixFlow	26	Quartic.Six.extendList	theorem extendList [Fintype I] (s : Simple R) (d : AtMost R 2)
+Quartic.SixFlow	80	Quartic.Six.Flow.diff	theorem diff (i : T x y) : u x ≠ u y :=
+Quartic.SixFlow	83	Quartic.Six.Flow.four	theorem four (xy : x ≠ y) (xa : x ≠ a) (xb : x ≠ b) (ya : y ≠ a) (yb : y ≠ b) (ab : a ≠ b)
+Quartic.SixFlow	91	Quartic.Six.Flow.second	theorem second [Fintype I] (i : T x a) (j : T y b) (eq : u x = u y) (xy : x ≠ y) :
+Quartic.SixPlan	9	Quartic.Six.Flow.fresh	theorem fresh (f : A → Fin 4) (inj : Function.Injective f) (l : I)
+Quartic.SixPlan	37	Quartic.Six.Flow.plan	theorem plan [Fintype A] [Fintype I] (live : ∃ a b, T a b) :
+Quartic.SixContact	16	Quartic.Six.sameFar	theorem sameFar (p : r.Outer x a) (q : r.Outer y b) (e : r.C a = r.C b) :
+Quartic.SixContact	22	Quartic.Six.Contacts.noCenter	theorem Contacts.noCenter (c : Contacts r w) (i : A) : ¬r.Center (w i) := by
+Quartic.SixContact	27	Quartic.Six.Contacts.shape	theorem Contacts.shape (c : Contacts r w) (d : i ≠ j)
+Quartic.SixContact	47	Quartic.Six.port	theorem port (p : r.Outer x a) (q : r.Outer y b)
+Quartic.SixContact	68	Quartic.Six.contactFlow	theorem contactFlow (c : Contacts r w) : Flow r.Adj (fun i => r.U (w i)) (Arrow r w) := by
+Quartic.SixTable	11	Quartic.Six.hiInj	theorem hiInj : Function.Injective hi :=
+Quartic.SixTable	17	Quartic.Six.paintCover	theorem paintCover (p : Fin 4) (w : Fin 6) {i j u v : Fin 3} (a : i ≠ j) (b : u ≠ v) :
+Quartic.SixTable	26	Quartic.Six.paintInj	theorem paintInj : ∀ (p : Fin 4) (w : Fin 6), w ≠ 0 → w ≠ hi p →
+Quartic.SixTable	29	Quartic.Six.paintAway	theorem paintAway (p l : Fin 4) (w : Fin 6) (n : p ≠ l) (s : w ≠ hi l) (i j : Fin 3) :
+Quartic.SixTable	38	Quartic.Six.neutral	theorem neutral (h : UnitId V → Fin 4) :
+Quartic.SixTable	59	Quartic.Six.Via.rev	theorem Via.rev {U : UnitId V} (e : Via r x y U) : Via r y x U := by
+Quartic.SixTable	62	Quartic.Six.Via.uniq	theorem Via.uniq {U L : UnitId V} (i : Via r x y U) (j : Via r x y L) : U = L := by
+Quartic.SixTable	86	Quartic.Six.Table.midVia	theorem midVia (h : UnitId V → Fin 4) (q : UnitId V → UnitId V → Fin 4) (e : Via r x y U) :
+Quartic.SixTable	106	Quartic.Six.Table.onCol	theorem onCol (k t h m q) (i : y ∈ r.C x) :
+Quartic.SixTable	111	Quartic.Six.Table.gap	theorem gap (k t h m q) (i : r.Blank x y) : col r k t h m q x y = hi (mid r h q x y) := by
+Quartic.SixTable	116	Quartic.Six.Table.altDiff	theorem altDiff {l : Fin 4} (e : m U → l ≠ 3) : alt m U ≠ hi l := by
+Quartic.SixTable	125	Quartic.Six.Table.midSym	theorem midSym (x y : V) : mid r h q x y = mid r h q y x := by
+Quartic.SixTable	132	Quartic.Six.Table.sym	theorem sym (x y : V) : col r k t h m q x y = col r k t h m q y x := by
+Quartic.SixTable	150	Quartic.Six.Table.spare	theorem spare (e : y ∉ r.C x) : ∃ l, h (r.U x) ≠ l ∧ alt m (r.U x) ≠ hi l ∧
+Quartic.SixTable	169	Quartic.Six.Table.proper	theorem proper : Proper g (col r k t h m q) := by
+Quartic.SixSafe	11	Quartic.Six.Table.tip	theorem tip (o : r.Outer x z) (n : ¬r.Center x) : k x = 0 :=
+Quartic.SixSafe	14	Quartic.Six.Table.pairZero	theorem pairZero (e : r.C a = r.D x) (nx : ¬r.Center x) (na : ¬r.Center a)
+Quartic.SixSafe	25	Quartic.Six.Table.double	theorem double (l : r.Bare x a b y) (n : r.Blank y x) (d : r.Blank a b)
+Quartic.SixSafe	39	Quartic.Six.Table.via	theorem via (l : r.Bare x a b y) (n : r.Blank y x) :
+Quartic.SixSafe	72	Quartic.Six.Table.diag	theorem diag (l : Quad g x a b y) (e : r.C x = r.C b) :
+Quartic.SixSafe	84	Quartic.Six.Table.safe	theorem safe : Safe g (col r k t h m q) := by
+Quartic.SixSafe	98	Quartic.Six.Table.around	theorem around {i j : A} (o : r.Outer (w i) z) (e : r.C (w j) = r.D z) :
+Quartic.SixSafe	115	Quartic.Six.Table.contact	theorem contact {i j : A} (d : i ≠ j) (l : g (w i) z) (n : g (w j) z) :
+Quartic.SixSafe	121	Quartic.Six.Table.clear	theorem clear {i : A} (e : g (w i) z) : col r k t h m q (w i) z ≠ hi (f i) := by
+Quartic.SixStar	7	Quartic.Six.star	theorem star (s : Simple g) (c : V → V → Fin 6) (h : Proper (cut g p) c)
+Quartic.SixStar	66	Quartic.Six.zeroLocal	theorem zeroLocal [Fintype V] (s : Simple g) (d : AtMost g 4) (test : Aligned g)
+Quartic.SixStar	204	Quartic.Six.zero	theorem zero [Fintype V] (s : Simple g) (d : AtMost g 4) (av : Avoidable g)
+Quartic.SixRows	18	Quartic.Six.rows	theorem rows (v : Geometry g) (one : ∀ x, Poor g x ↔ x = p) : Nonempty (Rows g p) := by
+Quartic.SixRows	55	Quartic.Six.Rows.np	theorem np (i : y ∈ r.C x) : x ≠ p := by
+Quartic.SixRows	59	Quartic.Six.Rows.transfer	theorem transfer (n : x ≠ p) (e : r.C x = r.C y) : y ≠ p := by
+Quartic.SixRows	63	Quartic.Six.Rows.other	theorem other (i : a ∈ r.C x) : r.C a ≠ r.C x := by
+Quartic.SixRows	67	Quartic.Six.Rows.richEq	theorem richEq (e : Rich g x y) : r.C x = r.C y := by
+Quartic.SixRows	75	Quartic.Six.Rows.eqRich	theorem eqRich (n : x ≠ p) (d : x ≠ y) (e : r.C x = r.C y) : Rich g x y := by
+Quartic.SixRows	80	Quartic.Six.Rows.exactCol	theorem exactCol (n : x ≠ p) (d : x ≠ y) (e : r.C x = r.C y) (a1 : g x a) (a2 : g y a) :
+Quartic.SixRows	83	Quartic.Six.Rows.spare	theorem spare (n : x ≠ p) (h : g x y) (i : y ∉ r.C x)
+Quartic.SixRows	97	Quartic.Six.Rows.reverseCol	theorem reverseCol (i : y ∈ r.C x) (n : y ≠ p) :
+Quartic.SixRows	118	Quartic.Six.Rows.sameD	theorem sameD (e : r.C x = r.C y) : r.D x = r.D y := by unfold D; rw [e]
+Quartic.SixRows	120	Quartic.Six.Rows.pair	theorem pair (n : r.Reg x) : r.Rep (r.C x) (r.D x) := by
+Quartic.SixRows	127	Quartic.Six.Rows.repeated	theorem repeated (i : a ∈ r.C x) (j : b ∈ r.C x) (n : a ≠ b)
+Quartic.SixRows	144	Quartic.Six.Rows.regOf	theorem regOf (i : a ∈ r.C x) (e : r.C a = r.D x) : r.Reg x :=
+Quartic.SixRows	147	Quartic.Six.Rows.regSame	theorem regSame (n : r.Reg x) (e : r.C x = r.C y) : r.Reg y :=
+Quartic.SixRows	150	Quartic.Six.Rows.regLive	theorem regLive (n : r.Reg x) : x ≠ p := by
+Quartic.SixRows	153	Quartic.Six.Rows.notPairP	theorem notPairP (d : x ≠ y) (e : r.C x = r.C y) : x ≠ p := by
+Quartic.SixRows	157	Quartic.Six.Rows.opp	theorem opp (n : r.Reg x) (e : r.C y = r.D x) :
+Quartic.SixRows	170	Quartic.Six.Rows.opposite	theorem opposite (i : y ∈ r.C x) (e : r.C y = r.D x) :
+Quartic.SixRows	173	Quartic.Six.Rows.pOuter	theorem pOuter (i : p ∈ r.C x) : r.Outer x p := by
+Quartic.SixRows	177	Quartic.Six.Rows.outer_change	theorem outer_change (i : r.Outer x y) (e : r.C x = r.C z) : r.Outer z y :=
+Quartic.SixRows	180	Quartic.Six.Rows.turn	theorem turn (i : r.Outer x y) (n : y ≠ p) : ∃ t, r.Outer y t ∧ r.C t = r.C x := by
+Quartic.SixRows	184	Quartic.Six.Rows.receives	theorem receives (i : r.Outer x y) (n : y ≠ p) : r.Center y := by
+Quartic.SixRows	188	Quartic.Six.Rows.outer_unique	theorem outer_unique (h : r.Reg x) (i : r.Outer x y) (j : r.Outer x z) : y = z := by
+Quartic.SixPins	8	Quartic.Six.Rows.Pin.flip	theorem Pin.flip {r : Six.Rows g p} (i : r.Pin x y) : r.Pin y x :=
+Quartic.SixPins	11	Quartic.Six.Rows.Pin.live	theorem Pin.live {r : Six.Rows g p} (i : r.Pin x y) : x ≠ p := r.np i.1.1
+Quartic.SixPins	13	Quartic.Six.Rows.Pin.center	theorem Pin.center {r : Six.Rows g p} (i : r.Pin x y) : r.Center x := ⟨y,i⟩
+Quartic.SixPins	15	Quartic.Six.Rows.pinMate	theorem pinMate (i : r.Pin x y) (d : y ≠ z) (e : r.C y = r.C z) :
+Quartic.SixPins	20	Quartic.Six.Rows.used	theorem used (c : r.Center x) : ∃ y, g x y ∧ y ∉ r.C x ∧ x ∈ r.C y := by
+Quartic.SixPins	25	Quartic.Six.Rows.emptyEnd	theorem emptyEnd (h : g x z) (i : r.Blank x z) : ¬r.Center x := by
+Quartic.SixPins	30	Quartic.Six.Rows.pinUnique	theorem pinUnique (i : r.Pin x y) (j : r.Pin x z) : y = z := by
+Quartic.SixPins	39	Quartic.Six.Rows.outEither	theorem outEither (i : r.Outer x a) (n : a ≠ p) (d : x ≠ y) (e : r.C x = r.C y) :
+Quartic.SixPins	47	Quartic.Six.Rows.forkOuter	theorem forkOuter (f : r.Fork x) (i : y ∈ r.C x) : r.Outer x y :=
+Quartic.SixPins	50	Quartic.Six.Rows.forkPair	theorem forkPair (f : r.Fork x) (d : x ≠ y) (e : r.C x = r.C y) [DecidableEq V] :
+Quartic.SixPins	77	Quartic.Six.Rows.forkCenter	theorem forkCenter (f : r.Fork x) : r.Center x := by
+Quartic.SixPins	83	Quartic.Six.Rows.forkDrop	theorem forkDrop (f : r.Fork x) : p ∈ r.C x := by
+Quartic.SixPins	89	Quartic.Six.Rows.emptyReg	theorem emptyReg (h : g x y) (n : x ≠ p) (e : r.Blank x y) : r.Reg x :=
+Quartic.SixPins	92	Quartic.Six.Rows.regSend	theorem regSend (l : r.Reg x) (o : r.Outer x y) (c : r.Center x) : r.Pin x y := by
+Quartic.SixPins	96	Quartic.Six.Rows.regUnique	theorem regUnique (l : r.Reg x) (e : r.C x = r.C y) (a : r.Center x) (b : r.Center y) :
+Quartic.SixPins	102	Quartic.Six.Rows.terminal	theorem terminal (l : r.Reg x) (d : p ∈ r.C x) : ¬r.Center x :=
+Quartic.SixPins	105	Quartic.Six.Rows.loss	theorem loss (n : x ≠ p) : Drops g p x ↔ p ∈ r.C x := by
+Quartic.SixPins	111	Quartic.Six.Rows.thin	theorem thin (d : p ∈ r.C x) (n : x ≠ y) (e : r.C x = r.C y)
+Quartic.SixPins	116	Quartic.Six.Rows.notAcross	theorem notAcross (i : p ∈ r.C x) (j : a ∈ r.C x) (n : a ≠ p)
+Quartic.SixParity	5	Quartic.Six.doubleCount	theorem doubleCount {A : Type} (S : Finset A) (J : A → A → Prop)
+Quartic.SixParity	35	Quartic.Six.Rows.outer_two	theorem outer_two (h : r.Reg x) (l : r.Outer x y) :
+Quartic.SixParity	40	Quartic.Six.Rows.extOpp	theorem extOpp (h : r.Reg x) (l : r.Outer x y) (e : r.C a = r.D x) :
+Quartic.SixParity	54	Quartic.Six.Rows.side	theorem side (n : r.Reg x) : ∃ a, r.C a = r.D x := by
+Quartic.SixParity	57	Quartic.Six.Rows.outerPin	theorem outerPin (i : r.Outer x a) (n : a ≠ p) : ∃ y, r.C y = r.C x ∧ r.Pin y a := by
+Quartic.SixParity	61	Quartic.Six.Rows.forkSame	theorem forkSame (j : r.Fork x) (e : r.C x = r.C y) : r.Fork y :=
+Quartic.SixParity	66	Quartic.Six.Rows.anotherEnd	theorem anotherEnd [Fintype V] (ex : r.End x) :
+Quartic.SixLabels	12	Quartic.Six.Rows.signs	theorem signs (x : V) (rX : r.Reg x) : ∃ k, r.Good (r.C x) k := by
+Quartic.SixLabels	61	Quartic.Six.Rows.consistent	theorem consistent : ∃ K : Finset V → V → Fin 3, ∀ x, r.Reg x → r.Good (r.C x) (K (r.C x)) := by
+Quartic.SixLabels	81	Quartic.Six.Rows.labels	theorem labels : ∃ k t, r.Labels k t := by
+Quartic.SixLabels	100	Quartic.Six.Rows.Labels.small	theorem Labels.small {r : Six.Rows g p} {k t} (l : r.Labels k t)
+Quartic.SixLabels	112	Quartic.Six.Rows.Labels.tip	theorem Labels.tip {r : Six.Rows g p} {k t} (l : r.Labels k t)
+Quartic.SixLabels	123	Quartic.Six.Rows.sameU	theorem sameU (h : r.C x = r.C y) : r.U x = r.U y := by
+Quartic.SixLabels	126	Quartic.Six.Rows.oppU	theorem oppU (n : r.Reg x) (e : r.C y = r.D x) : r.U x = r.U y := by
+Quartic.SixLabels	129	Quartic.Six.Rows.inU	theorem inU (h : r.U x = r.U y) : r.C x = r.C y ∨ r.C x = r.D y := by
+Quartic.SixLabels	133	Quartic.Six.Rows.different	theorem different (i : r.Outer x y) : r.U x ≠ r.U y :=
+Quartic.SixLabels	136	Quartic.Six.Rows.regU	theorem regU (n : r.Reg x) (e : r.U x = r.U y) : r.Reg y := by
+Quartic.SixLabels	143	Quartic.Six.Rows.link	theorem link (n : r.Reg x) (m : r.Reg y) (i : r.Outer x y) : r.Adj (r.U x) (r.U y) :=
+Quartic.SixLabels	146	Quartic.Six.Rows.simple	theorem simple : Simple r.Adj := by
+Quartic.SixLabels	154	Quartic.Six.Rows.degree	theorem degree : AtMost r.Adj 2 := by
+Quartic.SixBare	10	Quartic.Six.Rows.Dart.outer	theorem Dart.outer (d : r.Dart x a) : r.Outer x a := ⟨d.1,fun e => d.2.1 (r.opposite d.1 e).1⟩
+Quartic.SixBare	11	Quartic.Six.Rows.Dart.center	theorem Dart.center (d : r.Dart x a) : r.Center a := r.receives d.outer d.2.2
+Quartic.SixBare	13	Quartic.Six.Rows.Dart.split	theorem Dart.split (d : r.Dart x a) (n : r.Reg x) : ¬r.Center x :=
+Quartic.SixBare	16	Quartic.Six.Rows.Dart.fork	theorem Dart.fork (d : r.Dart x a) (c : r.Center x) : r.Fork x := ⟨r.np d.1,fun n => d.split n c⟩
+Quartic.SixBare	18	Quartic.Six.Rows.Weak.live	theorem Weak.live (d : r.Weak x) : x ≠ p := (sep r.v.s d.1).symm
+Quartic.SixBare	20	Quartic.Six.Rows.Weak.blank	theorem Weak.blank (d : r.Weak x) : r.Blank x p :=
+Quartic.SixBare	23	Quartic.Six.Rows.Weak.reg	theorem Weak.reg (d : r.Weak x) : r.Reg x :=
+Quartic.SixBare	26	Quartic.Six.Rows.Weak.free	theorem Weak.free (d : r.Weak x) : ¬r.Center x := r.emptyEnd (r.v.s.2 _ _ d.1) d.blank
+Quartic.SixBare	28	Quartic.Six.Rows.Weak.col	theorem Weak.col (d : r.Weak x) (e : g x a) (n : a ≠ p) : a ∈ r.C x :=
+Quartic.SixBare	31	Quartic.Six.Rows.Weak.apart	theorem Weak.apart (d : r.Weak x) (e : r.Weak y) (m : r.C x = r.C y) : x = y := by
+Quartic.SixBare	35	Quartic.Six.Rows.fullAt	theorem fullAt (i : p ∈ r.C x) (j : p ∈ r.C y) (n : r.C x ≠ r.C y) (h : g p z) :
+Quartic.SixBare	55	Quartic.Six.Rows.noMix	theorem noMix [Fintype V] (t : r.End x) (f : r.Fork y) : False := by
+Quartic.SixBare	61	Quartic.Six.Rows.noThird	theorem noThird (i : p ∈ r.C x) (j : p ∈ r.C y) (n : r.C x ≠ r.C y)
+Quartic.SixBare	72	Quartic.Six.Rows.Bare.rot	theorem rot (l : r.Bare x a b y) : r.Bare a b y x :=
+Quartic.SixBare	75	Quartic.Six.Rows.Bare.rev	theorem rev (l : r.Bare x a b y) : r.Bare y b a x :=
+Quartic.SixBare	78	Quartic.Six.Rows.Bare.lone	theorem lone (l : r.Bare x a b y) (i : a ∈ r.C x) (j : y ∈ r.C x) : False := by
+Quartic.SixBare	85	Quartic.Six.Rows.Bare.one	theorem one (l : r.Bare x a b y) (n : x ≠ p) (j : y ∉ r.C x) : a ∈ r.C x :=
+Quartic.SixBare	88	Quartic.Six.Rows.Bare.headed	theorem headed [Fintype V] (l : r.Bare p x z y) (i : z ∈ r.C x) : r.Weak x ∧ r.Weak y := by
+Quartic.SixBare	104	Quartic.Six.Rows.Bare.bothWeak	theorem bothWeak [Fintype V] (l : r.Bare p x z y) : r.Weak x ∧ r.Weak y := by
+Quartic.SixBare	123	Quartic.Six.Rows.Bare.someBlank	theorem someBlank (l : r.Bare x a b y) (nx : x ≠ p) (na : a ≠ p) (nb : b ≠ p) (ny : y ≠ p) :
+Quartic.SixRules	10	Quartic.Six.Rows.Inside.rev	theorem Inside.rev (i : r.Inside x y) : r.Inside y x :=
+Quartic.SixRules	13	Quartic.Six.Rows.Inside.mem	theorem Inside.mem (i : r.Inside x y) : y ∈ r.C x := (r.opp i.1 i.2).2.1
+Quartic.SixRules	15	Quartic.Six.Rows.Inside.eq	theorem Inside.eq [DecidableEq V] (i : r.Inside x y) : r.U x = r.U y := r.oppU i.1 i.2
+Quartic.SixRules	17	Quartic.Six.Rows.Gap.rev	theorem Gap.rev (i : r.Gap x y) : r.Gap y x :=
+Quartic.SixRules	20	Quartic.Six.Rows.Gap.reg	theorem Gap.reg (i : r.Gap x y) : r.Reg x := r.emptyReg i.2.2.1 i.1 i.2.2.2
+Quartic.SixRules	22	Quartic.Six.Rows.Gap.free	theorem Gap.free (i : r.Gap x y) : ¬r.Center x := r.emptyEnd i.2.2.1 i.2.2.2
+Quartic.SixRules	24	Quartic.Six.Rows.Gap.inn	theorem Gap.inn (i : r.Gap x y) (t : x ∈ r.C a) : r.Inside x a := by
+Quartic.SixRules	29	Quartic.Six.Rows.weakOrder	theorem weakOrder (wx : r.Weak x) (wy : r.Weak y) (d : x ≠ y)
+Quartic.SixRules	76	Quartic.Six.Rows.Rules.px	theorem px (r : Six.Rows g p) (c e : Tint V) (f : V → Fin 6) (x : V) :
+Quartic.SixRules	78	Quartic.Six.Rows.Rules.xp	theorem xp (r : Six.Rows g p) (c e : Tint V) (f : V → Fin 6) (x : V) :
+Quartic.SixRules	80	Quartic.Six.Rows.Rules.gap	theorem gap (c e f) (n : r.Gap x y) : ink r c e f x y = e x y := by
+Quartic.SixRules	84	Quartic.Six.Rows.Rules.col	theorem col (i : y ∈ r.C x) : ink r c e f x y = c x y := by
+Quartic.SixRules	89	Quartic.Six.Rows.Rules.sym	theorem sym (i : g x y) : ink r c e f x y = ink r c e f y x := by
+Quartic.SixRules	103	Quartic.Six.Rows.Rules.proper	theorem proper : Proper g (ink r c e f) := by
+Quartic.SixRules	125	Quartic.Six.Rows.Rules.diagonal	theorem diagonal (l : Quad g x a b y) (d : r.C x = r.C b) :
+Quartic.SixRules	133	Quartic.Six.Rows.Rules.through	theorem through [Fintype V] (l : r.Bare p x z y) :
+Quartic.SixRules	141	Quartic.Six.Rows.Rules.bendCase	theorem bendCase (l : r.Bare x a b y) (u : r.Gap x y) (na : a ≠ p) (nb : b ≠ p)
+Quartic.SixRules	149	Quartic.Six.Rows.Rules.gaps	theorem gaps (l : r.Bare x a b y) (u : r.Gap x y) (na : a ≠ p) (nb : b ≠ p) :
+Quartic.SixRules	176	Quartic.Six.Rows.Rules.safe	theorem safe [Fintype V] : Safe g (ink r c e f) := by
+Quartic.SixRules	198	Quartic.Six.Rows.Rules.finish	theorem finish [Fintype V] : Free g 6 := ⟨_,s.proper,s.safe⟩
+Quartic.SixEnds	7	Quartic.Six.Rows.transport	theorem transport (s : Simple g) (h : Proper g c) (t : Safe g c)
+Quartic.SixEnds	25	Quartic.Six.Rows.carried	theorem carried (h : Proper g c) (t : Safe g c) (ex : r.End x)
+Quartic.SixEnds	51	Quartic.Six.Rows.Ends.all	theorem all {y} (l : g p y) : r.C y = r.C x ∨ r.C y = r.C z :=
+Quartic.SixEnds	54	Quartic.Six.Rows.Ends.reg	theorem reg {y} (n : y ≠ p) : r.Reg y := by
+Quartic.SixEnds	60	Quartic.Six.Rows.Ends.noWeak	theorem noWeak {y} (n : r.Weak y) : False :=
+Quartic.SixEnds	64	Quartic.Six.Rows.Ends.apart	theorem apart (av : Avoidable g) : r.U x ≠ r.U z := by
+Quartic.SixEnds	72	Quartic.Six.Rows.Ends.separate	theorem separate (av : Avoidable g) : ¬r.Adj (r.U x) (r.U z) := by
+Quartic.SixEnds	91	Quartic.Six.Rows.endSide	theorem endSide (i : r.End x) (o : r.Outer a b) (n : b ≠ p) (j : r.U a = r.U x) :
+Quartic.SixEnds	97	Quartic.Six.Rows.endNbr	theorem endNbr (i : r.End x) {X Y} (l : r.Adj (r.U x) X) (m : r.Adj (r.U x) Y) :
+Quartic.SixEnds	104	Quartic.Six.Rows.endSwatch	theorem endSwatch [Fintype V] (i : r.End x) (d : r.U x ≠ r.U z) :
+Quartic.SixLatin	12	Quartic.Six.Rows.triInj	theorem triInj {a b c} (i : a ≠ b) (j : a ≠ c) (k : b ≠ c) :
+Quartic.SixLatin	17	Quartic.Six.Rows.triMiss	theorem triMiss {a b c d} (i : a ≠ d) (j : b ≠ d) (k : c ≠ d) (z : Fin 3) :
+Quartic.SixLatin	20	Quartic.Six.Rows.twInj	theorem twInj (i : Prop) : Function.Injective (twist i) := by
+Quartic.SixLatin	25	Quartic.Six.Rows.tw2	theorem tw2 (i : Prop) : twist i 2 = 2 := by simp [twist]
+Quartic.SixLatin	26	Quartic.Six.Rows.tw0	theorem tw0 (i : Prop) (d : ¬i) (x : Fin 3) : twist i x = x := by simp [twist,d]
+Quartic.SixLatin	27	Quartic.Six.Rows.tw1	theorem tw1 (i : Prop) (d : i) : twist i 1 = 0 := by simp [twist,d]
+Quartic.SixLatin	28	Quartic.Six.Rows.twflip	theorem twflip (i : Prop) (d : i) : twist i 0 = 1 := by simp [twist,d]
+Quartic.SixLatin	44	Quartic.Six.Rows.Latin.inside	theorem inside (i : r.Inside x y) : s.dye x y = s.rgb (r.U x) (mix (s.row x) (s.row y)) := by
+Quartic.SixLatin	48	Quartic.Six.Rows.Latin.outer	theorem outer (n : r.Reg x) (i : r.Outer x y) : s.dye x y = s.rgb (r.U x) (mix (s.row x) 2) := by
+Quartic.SixLatin	51	Quartic.Six.Rows.Latin.center	theorem center (n : r.Reg x) (c : r.Center x) : s.row x = twist (s.flip (r.C x)) 1 := by
+Quartic.SixLatin	54	Quartic.Six.Rows.Latin.point	theorem point (n : r.Reg x) (i : r.Dart x y) : s.row x = twist (s.flip (r.C x)) 0 := by
+Quartic.SixLatin	57	Quartic.Six.Rows.Latin.sym	theorem sym (i : r.Inside x y) : s.dye x y = s.dye y x := by
+Quartic.SixLatin	61	Quartic.Six.Rows.Latin.inj	theorem inj (n : r.Reg x) (a : y ∈ r.C x) (b : z ∈ r.C x) (e : s.dye x y = s.dye x z) : y = z := by
+Quartic.SixLatin	65	Quartic.Six.Rows.Latin.diag	theorem diag (n : r.Reg x) (d : x ≠ y) (e : r.C x = r.C y) (i : a ∈ r.C x) (j : b ∈ r.C x)
+Quartic.SixLatin	79	Quartic.Six.Rows.endPlan	theorem endPlan (i : r.End x) (l : ¬ r.U x = r.U z) (j : r.End z) (no : ¬ r.Adj (r.U x) (r.U z)) :
+Quartic.SixPath	14	Quartic.Six.Rows.hn0	theorem hn0 : ∀ x, H x ≠ 0 := by decide
+Quartic.SixPath	15	Quartic.Six.Rows.hn1	theorem hn1 : ∀ x, H x ≠ 1 := by decide
+Quartic.SixPath	16	Quartic.Six.Rows.hn5	theorem hn5 : ∀ x, H x ≠ 5 := by decide
+Quartic.SixPath	17	Quartic.Six.Rows.hinj	theorem hinj : Function.Injective H := by unfold Function.Injective; decide
+Quartic.SixPath	19	Quartic.Six.Rows.hueInj	theorem hueInj (X Y : UnitId V) (h : UnitId V → Fin 3) (U) : Function.Injective (hues X Y h U) := by
+Quartic.SixPath	27	Quartic.Six.Rows.hueMiss	theorem hueMiss (X Y : UnitId V) (h : UnitId V → Fin 3) (U)
+Quartic.SixPath	54	Quartic.Six.Rows.Path.xy	theorem xy : r.U x ≠ r.U b := s.start.eq.trans_ne (r.different s.pin.1)
+Quartic.SixPath	56	Quartic.Six.Rows.Path.next	theorem next (o : r.Outer i j) (n : j ≠ p) (e : r.U i = r.U x) : r.C j = r.C b := by
+Quartic.SixPath	61	Quartic.Six.Rows.Path.toward	theorem toward (o : r.Outer i j) (n : j ≠ p) : r.C i = r.C b ↔ r.U j = r.U x := by
+Quartic.SixPath	70	Quartic.Six.Rows.Path.shared	theorem shared (o : r.Pin i j) :
+Quartic.SixPath	86	Quartic.Six.Rows.Path.outside	theorem outside (o : r.Dart i j) (_w : k ∈ r.C j) : s.board.dye j k ≠ s.board.dye i j := by
+Quartic.SixPath	110	Quartic.Six.Rows.Path.centers	theorem centers (d : r.Inside i j) (l : r.Center i) (m : r.Center j) :
+Quartic.SixPath	132	Quartic.Six.Rows.Path.exit	theorem exit (l : g p i) : s.board.dye i p =
+Quartic.SixPath	146	Quartic.Six.Rows.Path.atVertex	theorem atVertex (d : g p i) (l : g p j) (e : s.board.dye i p = s.board.dye j p) : i = j := by
+Quartic.SixPathEnd	8	Quartic.Six.Rows.endsFar	theorem endsFar (e : r.Gap i j) (d : r.Dart i k) (f : r.Dart j l) (o : r.Inside k l) :
+Quartic.SixPathEnd	16	Quartic.Six.Rows.Path.result	theorem Path.result [Fintype V] (s : r.Path x z a b h q u t) : Free g 6 := by
+Quartic.SixPathEnd	45	Quartic.Six.Rows.endpointLocal	theorem endpointLocal [Fintype V] (e : r.Ends x z) (d : r.U x ≠ r.U z)
+Quartic.SixPathEnd	53	Quartic.Six.Rows.endpoint	theorem endpoint [Fintype V] (av : Avoidable g) (i : r.End x) : Free g 6 := by
+Quartic.SixAsk	6	Quartic.Six.Rows.Dart.pin	theorem Dart.pin (o : r.Dart x a) : ∃ y, r.Pin y a ∧ x ≠ y ∧ r.C x = r.C y := by
+Quartic.SixAsk	10	Quartic.Six.Rows.Dart.uniq	theorem Dart.uniq (o : r.Dart x a) (v : r.Dart x b) : a = b := by
+Quartic.SixAsk	15	Quartic.Six.Rows.Dart.other	theorem Dart.other (o : r.Dart x a) (v : r.Dart y a) : x = y :=
+Quartic.SixAsk	18	Quartic.Six.Rows.Dart.near	theorem Dart.near (o : r.Dart x a) (m : r.Pin a b) : r.C x = r.C b := by
+Quartic.SixAsk	22	Quartic.Six.Rows.Dart.next	theorem Dart.next (o : r.Dart x a) (h : r.Gap x y) (v : r.Dart a b)
+Quartic.SixAsk	45	Quartic.Six.Rows.ViaO.rev	theorem ViaO.rev (o : r.ViaO x a b y) : r.ViaO y b a x := ⟨o.j,o.i,o.t.rev⟩
+Quartic.SixAsk	46	Quartic.Six.Rows.ViaF.fork	theorem ViaF.fork (o : r.ViaF x a b y) : r.Fork a := o.j.fork o.i.center
+Quartic.SixAsk	66	Quartic.Six.Rows.Want.agree	theorem Want.agree {u v} (a : r.Want c x y u) (b : r.Want c x y v) : u = v := by
+Quartic.SixAsk	80	Quartic.Six.Rows.Requests.agree	theorem agree (e : r.Gap x y) (l : r.Want c x y u) (m : r.Want c y x v) : u = v := by
+Quartic.SixAsk	90	Quartic.Six.Rows.Requests.unique	theorem unique (e : r.Gap x y) (a : r.Ask c x y u) (b : r.Ask c x y v) : u = v := by
+Quartic.SixAsk	97	Quartic.Six.Rows.Requests.away	theorem away (e : r.Gap x y) (d : r.Ask c x y u) (m : z ∈ r.C x) : c x z ≠ u := by
+Quartic.SixAsk	106	Quartic.Six.Rows.Requests.twice	theorem twice (e : r.Gap x y) (d : r.Gap a b) (t : r.Inside x a) (w : r.Inside y b)
+Quartic.SixGaps	7	Quartic.Six.Rows.missing	theorem missing {I : Type} (s : I → Fin 3 → Fin 6) (zero : ∀ X, ∃ i, s X i = 0) :
+Quartic.SixGaps	43	Quartic.Six.Rows.Draft.free	theorem Draft.free [Fintype V] (s : r.Draft c f) (L : r.Latin)
+Quartic.SixFork	11	Quartic.Six.Rows.Fork.mate	theorem Fork.mate (n : r.Fork x) : x ≠ r.mateOf x ∧ r.C x = r.C (r.mateOf x) := by
+Quartic.SixFork	16	Quartic.Six.Rows.Fork.other	theorem Fork.other (n : r.Fork x) : r.Fork (r.mateOf x) := r.forkSame n n.mate.2
+Quartic.SixFork	18	Quartic.Six.Rows.Fork.eq	theorem Fork.eq (n : r.Fork x) (d : x ≠ y) (e : r.C x = r.C y) : r.mateOf x = y :=
+Quartic.SixFork	21	Quartic.Six.Rows.Fork.back	theorem Fork.back (n : r.Fork x) : r.mateOf (r.mateOf x) = x :=
+Quartic.SixFork	24	Quartic.Six.Rows.Fork.adj	theorem Fork.adj (n : r.Fork x) : g p x := r.v.s.2 _ _ (r.edge (r.forkDrop n))
+Quartic.SixFork	26	Quartic.Six.Rows.Fork.dart	theorem Fork.dart (n : r.Fork x) (i : r.Dart x a) : r.Pin (r.mateOf x) a := by
+Quartic.SixFork	30	Quartic.Six.Rows.Fork.off	theorem Fork.off (n : r.Fork x) (i : r.Pin x a) : r.Dart (r.mateOf x) a := by
+Quartic.SixFork	50	Quartic.Six.Rows.forkP	theorem forkP (J f) : r.forkInk J f x p = f x := by simp [forkInk]
+Quartic.SixFork	51	Quartic.Six.Rows.Pin.ink	theorem Pin.ink (o : r.Pin x a) (J f) : r.forkInk J f x a = r.gate J f x := by
+Quartic.SixFork	53	Quartic.Six.Rows.Dart.ink	theorem Dart.ink (o : r.Dart x a) (J f) : r.forkInk J f x a = r.sent J f x := by
+Quartic.SixFork	60	Quartic.Six.Rows.Spine.distinct	theorem distinct (n : r.Fork x) : f x ≠ f (r.mateOf x) :=
+Quartic.SixFork	63	Quartic.Six.Rows.Spine.actual	theorem actual (n : r.Fork x) :
+Quartic.SixFork	72	Quartic.Six.Rows.Spine.proper	theorem proper (n : r.Fork x) (i : y ∈ r.C x) (j : z ∈ r.C x)
+Quartic.SixFork	84	Quartic.Six.Rows.Spine.cross	theorem cross (n : r.Fork x) (i : r.Pin x a) (j : r.Pin (r.mateOf x) b) :
+Quartic.SixFork	94	Quartic.Six.Rows.Spine.diag	theorem diag (n : r.Fork x) (d : x ≠ y) (m : r.C x = r.C y) (i : a ∈ r.C x) (j : b ∈ r.C x)
+Quartic.SixFork	113	Quartic.Six.Rows.Spine.across	theorem across (n : r.Fork x) (m : r.Fork y) (d : r.Dart x y) (_i : z ∈ r.C y) :
+Quartic.SixFaces	13	Quartic.Six.Rows.Faces.pin	theorem Faces.pin (i : r.Faces X a) : ∃ x, r.Reg x ∧ r.Pin x a ∧ r.U x = X := by
+Quartic.SixFaces	18	Quartic.Six.Rows.Faces.uniq	theorem Faces.uniq (i : r.Faces X a) (j : r.Faces Y a) : X = Y := by
+Quartic.SixFaces	23	Quartic.Six.Rows.Faces.back	theorem Faces.back (i : r.Faces X a) (e : r.Pin a b) :
+Quartic.SixFaces	29	Quartic.Six.Rows.Faces.into	theorem Faces.into (m : r.Fork a) (i : r.Reg b) (o : r.Dart a b) :
+Quartic.SixFaces	32	Quartic.Six.Rows.ViaF.faces	theorem ViaF.faces (l : r.Gap x y) (o : r.ViaF x a b y) :
+Quartic.SixFaces	36	Quartic.Six.Rows.ViaF.far	theorem ViaF.far (l : r.Gap x y) (o : r.ViaF x a b y) : r.U x ≠ r.U y := by
+Quartic.SixFaces	46	Quartic.Six.Rows.ViaF.reverseMixed	theorem ViaF.reverseMixed (l : r.Gap x y) (o : r.ViaF x a b y) (d : r.ViaF y i j x) :
+Quartic.SixFaces	51	Quartic.Six.Rows.between	theorem between (u : r.Reg x) (o : r.Outer x a) (v : r.Outer y b)
+Quartic.SixFaces	55	Quartic.Six.Rows.twoSides	theorem twoSides (u : r.Reg x) (o : r.Outer x a) (v : r.Outer y b) (w : r.Outer z i)
+Quartic.SixFaces	62	Quartic.Six.Rows.Mixed.two	theorem Mixed.two (m : r.Mixed X) :
+Quartic.SixFaces	72	Quartic.Six.Rows.Mixed.closed	theorem Mixed.closed (m : r.Mixed X) (n : r.Adj X Y) : False := by
+Quartic.SixFaces	81	Quartic.Six.Rows.Faces.degree	theorem Faces.degree (l : r.Faces X a) (e : r.Adj X Y) (f : r.Adj X Z) : Y = Z := by
+Quartic.SixFaces	90	Quartic.Six.Rows.Faces.away	theorem Faces.away (l : r.Faces (r.U x) a) (d : r.Weak x) :
+Quartic.SixFaces	100	Quartic.Six.Rows.Faces.sameWeak	theorem Faces.sameWeak (l : r.Faces (r.U x) a) (d : r.Weak x) (e : r.Weak y)
+Quartic.SixFaces	108	Quartic.Six.Rows.Faces.notSource	theorem Faces.notSource (l : r.Faces (r.U x) a) (d : r.Weak x) (o : r.Dart x y)
+Quartic.SixBridge	9	Quartic.Six.Rows.Latin.Excludes.val	theorem Latin.Excludes.val {t} (d : L.Excludes x t) (y : V) : L.dye x y ≠ t := d _
+Quartic.SixBridge	32	Quartic.Six.Rows.rawR	theorem rawR (J f) (L : r.Latin) (n : r.Reg x) (y : V) : r.raw J f L x y = L.dye x y := by
+Quartic.SixBridge	34	Quartic.Six.Rows.rawF	theorem rawF (J f) (L : r.Latin) (n : r.Fork x) (y : V) : r.raw J f L x y = r.forkInk J f x y := by
+Quartic.SixBridge	41	Quartic.Six.Rows.Bridge.pin	theorem pin (o : r.Pin x y) : r.raw J f L x y = r.raw J f L y x := by
+Quartic.SixBridge	56	Quartic.Six.Rows.Bridge.away	theorem away (k : z ∈ r.C y) (o : r.Dart x y) : r.raw J f L y z ≠ r.raw J f L x y := by
+Quartic.SixBridge	70	Quartic.Six.Rows.Bridge.requests	theorem requests : r.Requests (r.raw J f L) := by
+Quartic.SixBridge	98	Quartic.Six.Rows.Bridge.free	theorem free [Fintype V] : Free g 6 := by
+Quartic.SixPlain	27	Quartic.Six.Rows.Plain.pin	theorem pin (n : r.Reg x) (i : r.Pin x y) : (s.L u).dye x y = 0 := by
+Quartic.SixPlain	30	Quartic.Six.Rows.Plain.dart	theorem dart (n : r.Reg x) (i : r.Dart x y) : (s.L u).dye x y = h (r.U x) := by
+Quartic.SixPlain	33	Quartic.Six.Rows.Plain.centers	theorem centers (d : r.Inside a b) (i : r.Center a) (j : r.Center b) :
+Quartic.SixPlain	37	Quartic.Six.Rows.Plain.tipZero	theorem tipZero (d : r.Inside x a) (o : ¬r.Center x) (i : r.Outer x z) : (s.L u).row x = 0 := by
+Quartic.SixPlain	42	Quartic.Six.Rows.Plain.regular	theorem regular {x y : V} (m : r.Adj (r.U x) (r.U y)) : (s.L u).Excludes x (h (r.U y)) := by
+Quartic.SixPlain	47	Quartic.Six.Rows.Plain.free	theorem free [Fintype V] : Free g 6 := by
+Quartic.SixLists	5	Quartic.Six.extendLists	theorem extendLists [Fintype I] (s : Simple R) 
+Quartic.SixLists	60	Quartic.Six.Rows.marks	theorem marks [Fintype V] (r : Six.Rows g p) :
+Quartic.SixLists	74	Quartic.Six.Rows.Weak.notFork	theorem Weak.notFork (i : r.Weak x) (n : r.Fork y) : x ≠ y :=
+Quartic.SixLists	77	Quartic.Six.Rows.twoWeak	theorem twoWeak (f : r.Fork a) (i : r.Weak x) (j : r.Weak y) (k : r.Weak z)
+Quartic.SixLists	96	Quartic.Six.Rows.Weak.noMix	theorem Weak.noMix (i : r.Weak x) (w : r.Mixed X) : False := by
+Quartic.SixLists	103	Quartic.Six.Rows.facesTwo	theorem facesTwo (u : r.Faces X a) (v : r.Faces X b) (m : ¬r.Mixed X) :
+Quartic.SixLists	109	Quartic.Six.Rows.banPair	theorem banPair (f : V → Fin 4) (u : r.Faces X a) {v} (e : r.Ban f X v) :
+Quartic.SixLists	117	Quartic.Six.Rows.slot	theorem slot [Fintype V] (r : Six.Rows g p) (f : V → Fin 4)
+Quartic.SixSingle	7	Quartic.Six.Rows.hiLow	theorem hiLow (d : Fin 4) : hi d ≠ 0 ∧ hi d ≠ 1 := (by decide : ∀ t, hi t ≠ 0 ∧ hi t ≠ 1) d
+Quartic.SixSingle	11	Quartic.Six.Rows.plainFree	theorem plainFree [Fintype V] (no : ∀ ⦃x⦄, p ∈ r.C x → r.Fork x)
+Quartic.SixDiamond	7	Quartic.Six.Rows.Mixed.cover	theorem Mixed.cover (m : r.Mixed X) (n : r.Fork a) : r.Faces X a ∨ r.Faces X (r.mateOf a) := by
+Quartic.SixDiamond	18	Quartic.Six.Rows.usedBoth	theorem usedBoth (d : ¬r.Single) (n : r.Fork a) : ∃ X, r.Mixed X ∧ r.Faces X a := by
+Quartic.SixDiamond	25	Quartic.Six.Rows.Faces.mixed	theorem Faces.mixed (o : r.Faces X a) (d : ¬r.Single) : r.Mixed X := by
+Quartic.SixDiamond	29	Quartic.Six.Rows.Mixed.incident	theorem Mixed.incident (m : r.Mixed (r.U x)) (_n : r.Reg x) :
+Quartic.SixDiamond	63	Quartic.Six.Rows.Diamond.diff	theorem diff (m : r.Fork i) (n : r.Fork j) (e : r.C i ≠ r.C j) :
+Quartic.SixDiamond	69	Quartic.Six.Rows.Diamond.inject	theorem inject (U : UnitId V) : Function.Injective (rgb r f h A B U) := by
+Quartic.SixDiamond	80	Quartic.Six.Rows.Diamond.mixed	theorem mixed (n : r.Reg x) (d : r.Fork y) (o : r.Outer x y) :
+Quartic.SixDiamond	86	Quartic.Six.Rows.Diamond.turn	theorem turn (n : r.Reg x) (d : r.Fork y) (o : r.Outer x y) :
+Quartic.SixDiamond	95	Quartic.Six.Rows.Diamond.arm	theorem arm (n : r.Reg x) (d : r.Fork y) (o : r.Outer x y) :
+Quartic.SixDiamond	113	Quartic.Six.Rows.Diamond.idle	theorem idle (n : ¬r.Mixed (r.U x)) : s.L.row x = k x := by
+Quartic.SixDiamond	119	Quartic.Six.Rows.Diamond.regular	theorem regular (n : r.Reg x) (d : r.Reg y) (o : r.Outer x y) :
+Quartic.SixDiamond	128	Quartic.Six.Rows.Diamond.tips	theorem tips (d : r.Inside x a) (nx : ¬r.Center x) (na : ¬r.Center a) (o : r.Outer x z) :
+Quartic.SixBoth	11	Quartic.Six.Rows.Diamond.noWeak	theorem noWeak (d : r.Weak x) : False :=
+Quartic.SixBoth	14	Quartic.Six.Rows.Diamond.absent	theorem absent (m : r.Mixed (r.U x)) : s.L.Excludes x 1 := by
+Quartic.SixBoth	22	Quartic.Six.Rows.Diamond.neighboring	theorem neighboring (e : r.Adj (r.U x) (r.U y)) : s.L.Excludes x (H (h (r.U y))) := by
+Quartic.SixBoth	29	Quartic.Six.Rows.Diamond.foreign	theorem foreign (n : r.Reg x) (m : r.Fork y) (o : r.Dart x y) (_w : z ∈ r.C y) :
+Quartic.SixBoth	47	Quartic.Six.Rows.Diamond.free	theorem free [Fintype V] : Free g 6 := by
+Quartic.SixBoth	84	Quartic.Six.Rows.diamondFree	theorem diamondFree [Fintype V] (no : ∀ ⦃x⦄, p ∈ r.C x → r.Fork x)
+Quartic.SixResult	18	Quartic.Six.separated	theorem separated [DecidableEq V] (av : Avoidable g) : Separated g p :=
+Quartic.SixResult	21	Quartic.Six.Rows.canonical	theorem Rows.canonical {r u : Rows g p} (x : V) : r.C x = u.C x := by
+Quartic.SixResult	29	Quartic.Six.forks	theorem forks [Fintype V] {r : Rows g p} (ex : r.Fork x) : Free g 6 := by
+Quartic.SixResult	36	Quartic.Six.sufficient	theorem sufficient [Fintype V] [DecidableEq V] (s : Simple g) (d : AtMost g 4)
+Quartic.SixResult	52	Quartic.Six.classify	theorem classify [Fintype V] [DecidableEq V] (s : Simple g) (d : AtMost g 4)
+Quartic.SixResult	60	Quartic.Six.six	theorem six [Fintype V] (s : Simple g) (d : AtMost g 4) (av : Avoidable g)
+Quartic.SixResult	65	Quartic.Six.through	theorem through [Fintype V] (h : Bend.Host g) (av : Avoidable g) (one : ∀ x, Poor g x ↔ x = p)
+Quartic.SixResult	69	Quartic.Six.optimum	theorem optimum (q : ℕ) :
+Quartic.SixLocal	11	Quartic.Six.shrink	theorem shrink {q : ℕ} {u : V → V → Prop} (inc : ∀ ⦃x y⦄, g x y → u x y)
+Quartic.SixLocal	17	Quartic.Six.restrict	theorem restrict (av : Avoidable g) (k : ℕ) : Local g k := by
+Quartic.SixLocal	22	Quartic.Six.scopeSimple	theorem scopeSimple (s : Simple g) (S : Finset V) : Simple (scope g S) :=
+Quartic.SixLocal	25	Quartic.Six.localAligned	theorem localAligned [Fintype V] (s : Simple g) (d : AtMost g 4) (l : Local g 9) :
+Quartic.SixLocal	61	Quartic.Six.Rows.localCarry	theorem localCarry (i : r.End x) (j : r.Inside x a) (o : r.Outer a b) :
+Quartic.SixLocal	86	Quartic.Six.Rows.localEnds	theorem localEnds (l : Local g 9) (e : r.Ends x z) :
+Quartic.SixLocal	125	Quartic.Six.nine	theorem nine [Fintype V] (s : Simple g) (d : AtMost g 4) (one : ∀ x, Poor g x ↔ x = p) :
+Quartic.SixPinNine	37	Quartic.Six.PinNine.edges	theorem edges : ∀ x y, G x y ↔ listed x y ∨ listed y x := by unfold listed; decide +kernel
+Quartic.SixPinNine	39	Quartic.Six.PinNine.simple	theorem simple : Simple G := by unfold Simple; decide +kernel
+Quartic.SixPinNine	41	Quartic.Six.PinNine.degree	theorem degree : Degree G 4 := by
+Quartic.SixPinNine	48	Quartic.Six.PinNine.poor	theorem poor : ∀ x, Poor G x ↔ x = 8 := by
+Quartic.SixPinNine	52	Quartic.Six.PinNine.through	theorem through : ∃ x y z, Quad G 8 x y z :=
+Quartic.SixPinNine	55	Quartic.Six.PinNine.impossible	theorem impossible : ¬Avoidable G := by
+Quartic.SixDelete	22	Quartic.Six.PinNine.deletePoint	theorem deletePoint : ∀ k : V, Free (cut G k) 4 := by
+Quartic.SixDelete	31	Quartic.Six.PinNine.eight	theorem eight : Local G 8 := by
+Quartic.SixDelete	42	Quartic.Six.PinNine.result	theorem result : Fintype.card V = 9 ∧ Simple G ∧ Degree G 4 ∧
+Quartic.SixMinimal	45	Quartic.Six.PinNine.deleteEdge	theorem deleteEdge : ∀ k : K, Free (remove k) 5 := by
+Quartic.SixMinimal	54	Quartic.Six.PinNine.minimal	theorem minimal (u : V → V → Prop) (s : Simple u) (sub : ∀ ⦃x y⦄, u x y → G x y)
+Quartic.SixOnRing	51	Quartic.Six.OnRing.edges	theorem edges : ∀ x y, G x y ↔ listed x y ∨ listed y x := by unfold listed; decide +kernel
+Quartic.SixOnRing	53	Quartic.Six.OnRing.simple	theorem simple : Simple G := by unfold Simple; decide +kernel
+Quartic.SixOnRing	55	Quartic.Six.OnRing.degree	theorem degree : Degree G 4 := by
+Quartic.SixOnRing	62	Quartic.Six.OnRing.poor	theorem poor : ∀ x, Poor G x ↔ x = 12 := by
+Quartic.SixOnRing	66	Quartic.Six.OnRing.through	theorem through : ∃ x y z, Quad G 12 x y z :=
+Quartic.SixOnRing	71	Quartic.Six.OnRing.six	theorem six : Free G 6 := by
+Quartic.SixOnRing	80	Quartic.Six.OnRing.divide	theorem divide (h : Proper G c) (t : Safe G c)
+Quartic.SixOnRing	93	Quartic.Six.OnRing.far	theorem far (h : Proper G c) (t : Safe G c) {i j : V} (u : i = 2 ∨ i = 3) (v : j = 10 ∨ j = 11) :
+Quartic.SixOnRing	121	Quartic.Six.OnRing.bridge	theorem bridge (h : Proper G c) (t : Safe G c) : c 4 6 = c 3 11 ∧ c 6 10 = c 2 5 := by
+Quartic.SixOnRing	133	Quartic.Six.OnRing.row	theorem row (h : Proper G c) (t : Safe G c) (i : V) (e : G 0 i) (d : i ≠ 5) :
+Quartic.SixOnRing	146	Quartic.Six.OnRing.excludes	theorem excludes (h : Proper G c) (t : Safe G c) (i : V) (e : G 0 i) :
+Quartic.SixOnRing	201	Quartic.Six.OnRing.noFive	theorem noFive : ¬Free G 5 := by
+Quartic.SixOnRing	220	Quartic.Six.OnRing.result	theorem result : Fintype.card V = 13 ∧ Simple G ∧ Degree G 4 ∧
+Quartic.SixSharp	7	Quartic.Six.optimumThrough	theorem optimumThrough (q : ℕ) :
+Quartic.SixSharp	16	Quartic.Six.optimumLocal	theorem optimumLocal (k : ℕ) :

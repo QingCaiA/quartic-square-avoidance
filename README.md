@@ -1,3 +1,15 @@
+## [Avoiding rainbow four-cycles in graphs of maximum degree at most four with one exceptional vertex](SixColours/README.md)
+
+最大度至多四且恰有一个例外顶点时的六色界与九点判据
+
+Consider a finite simple graph of maximum degree at most four in which exactly one vertex has no other vertex sharing at least three neighbours with it. We seek a proper edge colouring with no rainbow four-cycle, including cycles with chords. Such a colouring exists if and only if one exists with at most six colours, and equivalently if and only if every induced subgraph on at most nine vertices separately admits such a colouring with unrestricted palette size. A 13-vertex graph in this class needs exactly six colours. A nine-vertex graph in the class admits no such colouring, although each of its proper induced subgraphs does. The two bounds are therefore sharp. We leave the general palette bound without the exceptional-vertex hypothesis open.
+
+This software supplement contains Lean 4.19.0 sources, Chinese mathematical notes and verification records. Formal checks cover the stated Lean declarations and use precompiled dependencies. QingCaiA directed the research. OpenAI Codex contributed proofs, software and documentation. Gemini Helium reviewed the draft release wording. This release makes no claim of priority or of independent human peer review.
+
+[数学报告](SixColours/研究结论.md) · [Verification](SixColours/复现说明.md) · [Previous snapshot](https://github.com/QingCaiA/quartic-square-avoidance/tree/3fc8c16a45a90d5f384d84790efe12fc446f4e24)
+
+---
+
 # Avoiding rainbow squares at maximum degree four
 
 [中文成果说明](README.zh-CN.md) · [Paper and proofs](PAPER.md) · [Lean index](CLAIMS.md) · [Literature review](PRIORITY.md) · [Verification](verification/check.txt)

@@ -1,0 +1,23 @@
+PASS Latin tables {'N-1': 120, 'N-2': 120, 'D-1': 120, 'D-2': 120, 'I': 120, 'J': 120, 'K33': 120}
+vertices 9 edges 15 squares 10 through 4 chorded 0 poor [8]
+vertices 13 edges 24 squares 16 through 4 chorded 0 poor [12]
+n=9 orientations {'total': 1024, 'consistent': 0} 9 vertex deletions q=4, 15 edge deletions q=5
+n=13 q=5 UNSAT nodes 114 q=6 SAT nodes 205
+PASS finite certificates
+PASS directed E+F test 64 113
+seed 761209 random graphs 2880 fixed from finite.json 2
+totals [('accepted', 1404), ('outside_distance', 306), ('reject four common neighbours', 542), ('reject incompatible triples', 582), ('reject short terminal path', 48)]
+events by (E,F,mixed) [((0, 0, 0), 175), ((0, 1, 0), 159), ((0, 2, 0), 127), ((0, 2, 1), 69), ((0, 2, 2), 369), ((1, 0, 0), 589), ((1, 1, 0), 215), ((2, 0, 0), 103)]
+PASS independent incidence, poor set and all common-neighbour rectangles
+PASS all rejections checked by opposite-pair closures on at most nine vertices
+Boundary-parent checked 13 vertices 23 edges 5 labels 
+E1-complete checked 40 vertices 71 edges 6 labels distance 17
+E1-with-chord checked 34 vertices 60 edges 6 labels distance 14
+E1-with-fork checked 64 vertices 113 edges 5 labels distance 26
+Four-parent checked 13 vertices 23 edges 6 labels 
+G13-parent checked 13 vertices 23 edges 6 labels 
+G13 checked 13 vertices 24 edges 6 labels 
+G9 obstruction 9
+two-mixed checked 13 vertices 26 edges 6 labels 
+two-outgoing checked 13 vertices 25 edges 6 labels 
+Two-parent checked 7 vertices 12 edges 5 labels 

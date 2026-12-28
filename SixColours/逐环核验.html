@@ -1,0 +1,1186 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>两张锐例 · 四环逐项核验</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f5,#171b21);--panel:light-dark(#fff,#202731);--fg:light-dark(#172e30,#e4eded);--dim:light-dark(#526468,#b1c3c9);--line:light-dark(#d6deda,#394857);--ink:light-dark(#08695b,#6cdec4);--c1:light-dark(#155eab,#6ab6ff);--c2:light-dark(#bd4e1d,#ff975f);--c3:light-dark(#7349b2,#c595ff);--c4:light-dark(#007c66,#46e8b8);--c5:light-dark(#b12c66,#fe83bc);--c6:light-dark(#887100,#edd34a)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}main{width:min(960px,100%);margin:0 auto;padding:28px 20px}h1,h2,p{margin:0}h1{font-size:clamp(22px,4vw,32px);letter-spacing:-.6px}h2{font-size:19px}small,.dim{color:var(--dim)}small{letter-spacing:1.5px;font-weight:600}header,nav,.bar,.record,.key{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.bar{justify-content:space-between}button,select{border:1px solid var(--line);border-radius:8px;padding:9px 14px;background:var(--panel);color:var(--fg);font:inherit;max-width:100%}button[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}button:hover,select:hover{border-color:var(--ink)}section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:18px}#full{width:100%;display:block}#status{margin-top:12px;color:var(--dim)}.row{display:grid;grid-template-columns:minmax(180px,290px) 1fr;align-items:center;gap:22px}#quad{display:block;width:100%;max-width:290px;margin:auto}.key{gap:9px}.key span{font:600 14px system-ui}.key b{display:inline-block;width:18px;height:4px;vertical-align:middle;margin-right:4px;border-radius:4px}svg text{text-anchor:middle;fill:var(--fg);font:600 17px system-ui}svg circle{fill:var(--panel);stroke:var(--line);stroke-width:1.8}#steps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.record{background:var(--bg);padding:10px 14px;border-radius:8px;justify-content:space-between;font-variant-numeric:tabular-nums}.record b{font-size:16px}#detail{color:var(--ink);font-weight:600}#why{margin-top:10px}#snapshot{width:100%;overflow-wrap:anywhere}
+@media(max-width:640px){main{padding:16px 10px}section{padding:15px}.row{grid-template-columns:1fr;gap:12px}.record{padding:8px}button,select{font-size:15px;padding:8px 10px}#full text{font-size:23px}.bar{gap:8px}#full{margin:12px 0}}
+</style>
+<main id="pair-check">
+<header><div><small>R76 · 可规避与色数</small><h1>两张锐例，逐环检查</h1></div>
+<nav aria-label="选择例图"><button id="r" aria-pressed="true">13 点 · 恰需六色</button><button id="m" aria-pressed="false">9 点 · 局部界</button></nav></header>
+<section>
+<div class="bar"><h2 id="title"></h2><select id="variant" aria-label="选择原图、删点或删边证书"></select></div>
+<p id="status" aria-live="polite"></p>
+<svg id="full" role="img" aria-label="原图，当前四环用较粗线条标出"></svg>
+<div class="bar"><div class="key" id="key"></div><button id="all" aria-pressed="false">显示全部边</button></div>
+</section>
+<section>
+<div class="bar"><h2>四环与对边</h2><nav><button id="prev" aria-label="上一个四环">上一个</button><select id="cycle" aria-label="指定四环"></select><button id="next" aria-label="下一个四环">下一个</button></nav></div>
+<div class="row"><svg id="quad" viewBox="0 0 270 228" role="img" aria-label="四环按循环次序排列"></svg><div aria-live="polite"><div id="steps"></div><p id="detail"></p><p id="why" class="dim"></p></div></div>
+</section>
+<p class="dim" id="snapshot"></p>
+</main>
+<script type="application/json" id="data">{
+  "9": {
+    "n": 9,
+    "edges": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        5,
+        8
+      ]
+    ],
+    "degrees": [
+      3,
+      3,
+      4,
+      3,
+      3,
+      3,
+      4,
+      3,
+      4
+    ],
+    "poor": [
+      8
+    ],
+    "partners": [
+      [
+        1
+      ],
+      [
+        0
+      ],
+      [
+        3
+      ],
+      [
+        2
+      ],
+      [
+        5
+      ],
+      [
+        4
+      ],
+      [
+        7
+      ],
+      [
+        6
+      ],
+      []
+    ],
+    "squares": [
+      [
+        0,
+        2,
+        1,
+        3
+      ],
+      [
+        0,
+        2,
+        1,
+        8
+      ],
+      [
+        0,
+        2,
+        6,
+        3
+      ],
+      [
+        0,
+        3,
+        1,
+        8
+      ],
+      [
+        1,
+        2,
+        6,
+        3
+      ],
+      [
+        2,
+        6,
+        4,
+        7
+      ],
+      [
+        2,
+        6,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        5,
+        8
+      ],
+      [
+        4,
+        7,
+        5,
+        8
+      ]
+    ],
+    "through": [
+      [
+        0,
+        2,
+        1,
+        8
+      ],
+      [
+        0,
+        3,
+        1,
+        8
+      ],
+      [
+        4,
+        6,
+        5,
+        8
+      ],
+      [
+        4,
+        7,
+        5,
+        8
+      ]
+    ],
+    "chorded": [],
+    "orientations": {
+      "total": 1024,
+      "consistent": 0
+    },
+    "vertex": [
+      {
+        "remove": 0,
+        "q": 4,
+        "colors": [
+          0,
+          0,
+          0,
+          2,
+          1,
+          4,
+          1,
+          3,
+          2,
+          3,
+          4,
+          1,
+          4,
+          1,
+          3
+        ],
+        "nodes": 9
+      },
+      {
+        "remove": 1,
+        "q": 4,
+        "colors": [
+          2,
+          1,
+          4,
+          0,
+          0,
+          0,
+          1,
+          3,
+          2,
+          3,
+          4,
+          1,
+          4,
+          1,
+          3
+        ],
+        "nodes": 9
+      },
+      {
+        "remove": 2,
+        "q": 4,
+        "colors": [
+          0,
+          2,
+          1,
+          0,
+          1,
+          2,
+          0,
+          0,
+          3,
+          4,
+          1,
+          3,
+          1,
+          3,
+          4
+        ],
+        "nodes": 8
+      },
+      {
+        "remove": 3,
+        "q": 4,
+        "colors": [
+          1,
+          0,
+          2,
+          2,
+          0,
+          1,
+          3,
+          4,
+          0,
+          4,
+          1,
+          3,
+          1,
+          3,
+          4
+        ],
+        "nodes": 9
+      },
+      {
+        "remove": 4,
+        "q": 4,
+        "colors": [
+          1,
+          2,
+          3,
+          2,
+          3,
+          1,
+          3,
+          4,
+          1,
+          0,
+          0,
+          0,
+          2,
+          3,
+          4
+        ],
+        "nodes": 9
+      },
+      {
+        "remove": 5,
+        "q": 4,
+        "colors": [
+          1,
+          2,
+          3,
+          2,
+          3,
+          1,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4,
+          0,
+          0,
+          0
+        ],
+        "nodes": 9
+      },
+      {
+        "remove": 6,
+        "q": 4,
+        "colors": [
+          2,
+          3,
+          1,
+          3,
+          1,
+          2,
+          0,
+          1,
+          0,
+          0,
+          2,
+          3,
+          0,
+          3,
+          4
+        ],
+        "nodes": 8
+      },
+      {
+        "remove": 7,
+        "q": 4,
+        "colors": [
+          2,
+          3,
+          1,
+          3,
+          1,
+          2,
+          1,
+          0,
+          2,
+          3,
+          0,
+          4,
+          4,
+          0,
+          3
+        ],
+        "nodes": 9
+      },
+      {
+        "remove": 8,
+        "q": 4,
+        "colors": [
+          1,
+          2,
+          0,
+          2,
+          3,
+          0,
+          3,
+          4,
+          1,
+          2,
+          3,
+          0,
+          4,
+          2,
+          0
+        ],
+        "nodes": 8
+      }
+    ],
+    "edge": [
+      {
+        "remove": [
+          0,
+          2
+        ],
+        "q": 5,
+        "colors": [
+          0,
+          1,
+          3,
+          2,
+          3,
+          5,
+          1,
+          4,
+          2,
+          3,
+          1,
+          4,
+          4,
+          3,
+          1
+        ],
+        "nodes": 17
+      },
+      {
+        "remove": [
+          0,
+          3
+        ],
+        "q": 5,
+        "colors": [
+          1,
+          0,
+          2,
+          2,
+          1,
+          5,
+          3,
+          4,
+          2,
+          1,
+          3,
+          4,
+          4,
+          1,
+          3
+        ],
+        "nodes": 27
+      },
+      {
+        "remove": [
+          0,
+          8
+        ],
+        "q": 5,
+        "colors": [
+          1,
+          2,
+          0,
+          2,
+          3,
+          1,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4,
+          4,
+          2,
+          3
+        ],
+        "nodes": 11
+      },
+      {
+        "remove": [
+          1,
+          2
+        ],
+        "q": 5,
+        "colors": [
+          2,
+          1,
+          4,
+          0,
+          4,
+          2,
+          1,
+          3,
+          2,
+          3,
+          4,
+          1,
+          4,
+          1,
+          3
+        ],
+        "nodes": 11
+      },
+      {
+        "remove": [
+          1,
+          3
+        ],
+        "q": 5,
+        "colors": [
+          1,
+          2,
+          5,
+          2,
+          0,
+          1,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4,
+          4,
+          2,
+          3
+        ],
+        "nodes": 27
+      },
+      {
+        "remove": [
+          1,
+          8
+        ],
+        "q": 5,
+        "colors": [
+          1,
+          2,
+          5,
+          2,
+          3,
+          0,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4,
+          4,
+          2,
+          3
+        ],
+        "nodes": 27
+      },
+      {
+        "remove": [
+          2,
+          6
+        ],
+        "q": 5,
+        "colors": [
+          2,
+          3,
+          1,
+          3,
+          1,
+          2,
+          0,
+          1,
+          2,
+          4,
+          5,
+          3,
+          5,
+          3,
+          4
+        ],
+        "nodes": 12
+      },
+      {
+        "remove": [
+          2,
+          7
+        ],
+        "q": 5,
+        "colors": [
+          2,
+          3,
+          1,
+          3,
+          1,
+          2,
+          1,
+          0,
+          2,
+          3,
+          5,
+          4,
+          4,
+          3,
+          5
+        ],
+        "nodes": 11
+      },
+      {
+        "remove": [
+          3,
+          6
+        ],
+        "q": 5,
+        "colors": [
+          1,
+          2,
+          5,
+          2,
+          5,
+          1,
+          3,
+          4,
+          0,
+          4,
+          1,
+          3,
+          1,
+          3,
+          4
+        ],
+        "nodes": 44
+      },
+      {
+        "remove": [
+          4,
+          6
+        ],
+        "q": 5,
+        "colors": [
+          1,
+          2,
+          3,
+          2,
+          3,
+          1,
+          3,
+          4,
+          1,
+          0,
+          5,
+          2,
+          2,
+          3,
+          5
+        ],
+        "nodes": 12
+      },
+      {
+        "remove": [
+          4,
+          7
+        ],
+        "q": 5,
+        "colors": [
+          1,
+          2,
+          3,
+          2,
+          3,
+          1,
+          3,
+          4,
+          1,
+          2,
+          0,
+          4,
+          4,
+          1,
+          2
+        ],
+        "nodes": 11
+      },
+      {
+        "remove": [
+          4,
+          8
+        ],
+        "q": 5,
+        "colors": [
+          1,
+          2,
+          3,
+          2,
+          3,
+          1,
+          3,
+          4,
+          1,
+          2,
+          3,
+          0,
+          4,
+          2,
+          5
+        ],
+        "nodes": 11
+      },
+      {
+        "remove": [
+          5,
+          6
+        ],
+        "q": 5,
+        "colors": [
+          1,
+          2,
+          3,
+          2,
+          3,
+          1,
+          3,
+          4,
+          1,
+          2,
+          3,
+          5,
+          0,
+          5,
+          2
+        ],
+        "nodes": 11
+      },
+      {
+        "remove": [
+          5,
+          7
+        ],
+        "q": 5,
+        "colors": [
+          1,
+          2,
+          3,
+          2,
+          3,
+          1,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4,
+          4,
+          0,
+          2
+        ],
+        "nodes": 11
+      },
+      {
+        "remove": [
+          5,
+          8
+        ],
+        "q": 5,
+        "colors": [
+          1,
+          2,
+          3,
+          2,
+          3,
+          1,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4,
+          4,
+          2,
+          0
+        ],
+        "nodes": 11
+      }
+    ]
+  },
+  "13": {
+    "n": 13,
+    "edges": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        12
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        11
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        6,
+        10
+      ],
+      [
+        6,
+        11
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        8,
+        10
+      ],
+      [
+        8,
+        11
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        9,
+        11
+      ],
+      [
+        9,
+        12
+      ]
+    ],
+    "degrees": [
+      4,
+      3,
+      4,
+      4,
+      4,
+      4,
+      4,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4
+    ],
+    "poor": [
+      12
+    ],
+    "partners": [
+      [
+        1
+      ],
+      [
+        0
+      ],
+      [
+        3
+      ],
+      [
+        2
+      ],
+      [
+        5
+      ],
+      [
+        4
+      ],
+      [
+        7
+      ],
+      [
+        6
+      ],
+      [
+        9
+      ],
+      [
+        8
+      ],
+      [
+        11
+      ],
+      [
+        10
+      ],
+      []
+    ],
+    "squares": [
+      [
+        0,
+        2,
+        1,
+        3
+      ],
+      [
+        0,
+        2,
+        1,
+        12
+      ],
+      [
+        0,
+        2,
+        4,
+        3
+      ],
+      [
+        0,
+        3,
+        1,
+        12
+      ],
+      [
+        1,
+        2,
+        4,
+        3
+      ],
+      [
+        2,
+        4,
+        6,
+        5
+      ],
+      [
+        2,
+        4,
+        7,
+        5
+      ],
+      [
+        3,
+        4,
+        6,
+        11
+      ],
+      [
+        4,
+        6,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        10,
+        7
+      ],
+      [
+        5,
+        6,
+        10,
+        7
+      ],
+      [
+        6,
+        10,
+        8,
+        11
+      ],
+      [
+        6,
+        10,
+        9,
+        11
+      ],
+      [
+        8,
+        10,
+        9,
+        11
+      ],
+      [
+        8,
+        10,
+        9,
+        12
+      ],
+      [
+        8,
+        11,
+        9,
+        12
+      ]
+    ],
+    "through": [
+      [
+        0,
+        2,
+        1,
+        12
+      ],
+      [
+        0,
+        3,
+        1,
+        12
+      ],
+      [
+        8,
+        10,
+        9,
+        12
+      ],
+      [
+        8,
+        11,
+        9,
+        12
+      ]
+    ],
+    "chorded": [],
+    "colors": [
+      1,
+      2,
+      3,
+      4,
+      2,
+      4,
+      1,
+      4,
+      5,
+      1,
+      6,
+      6,
+      5,
+      4,
+      6,
+      5,
+      2,
+      4,
+      1,
+      5,
+      2,
+      2,
+      1,
+      5
+    ],
+    "q5_nodes": 114,
+    "q6_nodes": 205
+  }
+}
+</script>
+<script>
+const $=id=>document.getElementById(id),DB=JSON.parse($("data").textContent)
+let mode=13,cycles=[],colors=[],focus=0,show=false,coordinates=[],edges=[]
+const edge=(x,y)=>x<y?x+"-"+y:y+"-"+x
+const hue=i=>i?"var(--c"+i+")":"var(--dim)"
+const sw=(x,y)=>colors[edges.indexOf(edge(x,y))]
+const around=q=>q.map((v,i)=>[v,q[(i+1)%4]])
+function node(i,x,y,r,p){
+  return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" '+(p?'style="stroke:var(--ink);stroke-width:3"':'')+'/><text x="'+x+'" y="'+(y+6)+'">'+i+'</text>'
+}
+function line(x,y,a,b,k,w,path=""){
+  return '<path d="M '+x+' '+y+' '+(path||'L ')+a+' '+b+'" stroke="'+hue(k)+'" stroke-linecap="round" stroke-width="'+w+'" fill="none"/>'
+}
+function choose(n){
+  mode=n;show=false
+  $("r").setAttribute("aria-pressed",n===13);$("m").setAttribute("aria-pressed",n===9)
+  $("variant").hidden=n===13
+  let options=['<option value="full">原图 · 无解</option>']
+  for(const [i,q] of DB[9].vertex.entries())options.push('<option value="v'+i+'">删点 '+q.remove+' · 四色</option>')
+  for(const [i,q] of DB[9].edge.entries())options.push('<option value="e'+i+'">删边 '+q.remove.join("–")+' · 五色</option>')
+  $("variant").innerHTML=options.join("")
+  $("variant").value="full";setup()
+}
+function setup(){
+  const D=DB[mode],v=$("variant").value
+  let C=mode===13?D.colors:v==="full"?D.edges.map(()=>-1):D[v[0]==="e"?"edge":"vertex"][Number(v.slice(1))].colors
+  colors=C.map(k=>k<0?null:k);edges=D.edges.map(t=>edge(...t))
+  let coords=mode===13?[[0,1],[2,3],[4,5],[6,7],[10,11],[8,9]]:[[0,1],[2,3],[6,7],[4,5]]
+  coordinates=[];coordinates[mode-1]=[390,39]
+  coords.forEach(([a,b],i)=>{let x=70+640*i/(coords.length-1);coordinates[a]=[x,185];coordinates[b]=[x,328]})
+  cycles=D.squares.filter(q=>around(q).every(([a,b])=>sw(a,b)!==0))
+  focus=mode===13?cycles.findIndex(q=>q.includes(3)&&q.includes(11)):0
+  $("cycle").innerHTML=cycles.map((q,i)=>'<option value="'+i+'">'+(i+1)+' / '+cycles.length+'　'+q.join("–")+'</option>').join("")
+  $("title").textContent=mode===13?"R · 过点四环的六色锐例":"M · 九点局部判据的锐例"
+  const labels=Array.from(new Set(colors.filter(Boolean))).sort()
+  $("key").innerHTML=labels.length?labels.map(k=>'<span><b style="background:'+hue(k)+'"></b>色 '+k+'</span>').join(""):'<span>灰线表示未染色</span>'
+  let counts=coordinates.map((_,i)=>D.edges.filter((t,j)=>t.includes(i)&&C[j]).map(t=>sw(...t)))
+  let normal=counts.every(t=>new Set(t).size===t.length)
+  let valid=cycles.every(q=>{let c=around(q).map(t=>sw(...t));return c[0]===c[2]||c[1]===c[3]})
+  $("status").textContent=(mode===9&&v[0]==="v"?8:mode)+" 个点　"+C.filter(k=>k!==0).length+" 条边　"+cycles.length+" 个四环　"+(labels.length?(valid&&normal?"正常且所有四环合格":"证书异常"):"任意色数均不可规避")
+  $("why").textContent=mode===13?"点 0 的三条块内边已用三色。边 2–5 和 3–11 的两色不在其中，又都出现在点 5，因此 0–5 只能另用第六色。":labels.length?"删除项对应一份完整证书。删去任一点都能四色规避，所以只检查至多八点的诱导子图会漏掉这张图。":"三列轮换迫使 2–6 的颜色同时出现在 8–0、8–1 这对边中和 8–4、8–5 那对边中。点 8 的四条边必须互异，矛盾。"
+  $("snapshot").textContent="原图中的非富点为 "+(mode-1)+"。图中线条相交处不增加顶点。"
+  draw()
+}
+function draw(){
+  const D=DB[mode],q=cycles[focus],pairs=around(q),idx=pairs.map(t=>edge(...t)),ink=pairs.map(t=>sw(...t))
+  $("cycle").value=String(focus)
+  $("all").setAttribute("aria-pressed",show);$("all").textContent=show?"突出当前四环":"显示全部边"
+  let layer=["",""], full="", quad="",curves=mode===13?{"0-5":"Q 240 91 ","3-11":"Q 390 466 ","1-12":"Q -98 28 ","9-12":"Q 880 28 "}:{"1-8":"Q -98 28 ","5-8":"Q 880 28 "}
+  D.edges.forEach(([i,j],k)=>{
+    if(colors[k]===0)return
+    const e=edge(i,j),mark=idx.includes(e)
+    layer[mark?1:0]+=line(...coordinates[i],...coordinates[j],colors[k],mark&&!show?6:3.5,curves[e])
+  })
+  full='<g opacity="'+(show?1:.22)+'">'+layer[0]+'</g>'+layer[1]
+  coordinates.forEach(([x,y],i)=>{if(D.edges.some((e,j)=>e.includes(i)&&colors[j]!==0))full+=node(i,x,y,18,i===mode-1)})
+  $("full").setAttribute("viewBox","0 0 780 "+(mode===13?426:370));$("full").innerHTML=full
+  const pt=[[51,39],[219,39],[219,189],[51,189]]
+  for(let i=0;i<4;i++)quad+=line(...pt[i],...pt[(i+1)%4],ink[i],5)
+  q.forEach((v,i)=>{quad+=node(v,...pt[i],18,v===mode-1)})
+  $("quad").innerHTML=quad
+  $("steps").innerHTML=[0,2,1,3].map(i=>'<span class="record">'+pairs[i].join("–")+'<b style="color:'+hue(ink[i])+'">'+(ink[i]?"色 "+ink[i]:"未染")+'</b></span>').join("")
+  let matches=[0,1].filter(i=>ink[i]&&ink[i]===ink[i+2]).map(i=>pairs[i].join("–")+" 与 "+pairs[i+2].join("–")+" 同为色 "+ink[i])
+  $("detail").textContent=matches.join("，")||"原图只展示四环结构"
+}
+$("r").onclick=()=>choose(13);$("m").onclick=()=>choose(9);$("variant").onchange=setup
+$("cycle").onchange=()=>{focus=Number($("cycle").value);draw()}
+$("prev").onclick=()=>{focus=(focus+cycles.length-1)%cycles.length;draw()}
+$("next").onclick=()=>{focus=(focus+1)%cycles.length;draw()}
+$("all").onclick=()=>{show=!show;draw()}
+choose(13)
+</script></html>
