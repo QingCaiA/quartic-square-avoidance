@@ -1,0 +1,34 @@
+Modules 145 new 12 physical 3527 new 186 new theorem decls 115 named 1047 new 52
+audit e7031d071bed68e2ae514c08e84039a5c4d25bd75a10cd9f67d907ddd1d62922
+PASS fresh compilation 145
+PASS transitive safety check of 9261 kernel constants
+PASS transitive axiom audit for 3527 declarations, union [propext, Quot.sound, Classical.choice]
+PASS kernel replay, 145 modules, 3527 declarations, 2654 theorem declarations
+PASS 145
+Package checks at handoff
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+plausible 77e08eddc486491d7b9e470926b3dbe50319451a
+LeanSearchClient 25078369972d295301f5a1e53c3e5850cf6d9d4c
+importGraph e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b
+proofwidgets c4919189477c3221e6a204008998b0d724f49904
+aesop 5d50b08dedd7d69b3d9b3176e0d58a23af228884
+Qq fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02
+batteries f5d04a9c4973d401c8c92500711518f7c656f034
+Cli 02dbd02bc00ec4916e99b04b2245b30200e200d0
+prior examples [['Boundary-parent', 13, 23, True, None], ['E1-complete', 40, 71, True, 17], ['E1-with-chord', 34, 60, True, 14], ['E1-with-fork', 64, 113, True, 26], ['Four-parent', 13, 23, True, None], ['G13-parent', 13, 23, True, None], ['G13', 13, 24, True, None], ['G9', 9, 15, False, None], ['two-mixed', 13, 26, True, None], ['two-outgoing', 13, 25, True, None], ['Two-parent', 7, 12, True, None]]
+bridge 60 112 22 30 {'runs': [5, 5], 'cycles': [], 'full': 1} 5
+seed 761229, random 50000 targeted 100
+outcomes [('accept', 13073), ('four common neighbours', 12893), ('incompatible triples', 23885), ('short terminal path', 249)]
+features [('E+F-tie', 358), ('E0F0', 6896), ('E0F1', 7182), ('E0F2', 7703), ('E1F0', 5567), ('E1F1', 10291), ('E2F0', 6165), ('O-switch', 160), ('diamond', 2246), ('double', 113), ('inside-arrow', 410), ('mixed', 2028), ('self3', 427), ('shared', 9939), ('switch-E', 631), ('switch-F', 975), ('switch-F-tie', 22), ('switch-O', 4559)]
+positive minimum distance [('5', 12276), ('6', 283), ('7', 19), ('8', 3), ('None', 492)]
+positive exactly two [('5', 3687), ('6', 230), ('7', 19), ('8', 3), ('None', 391)]
+PASS recomputed properness, all rectangles, poor set, distances; all negative witnesses checked by exhaustive opposite-edge mergers
+
+seed 761230, trials 5000 budget 650 nodes per core, q=7
+[('alignment-reject', 2590), ('capped', 42), ('closed', 214), ('full', 587), ('lifted', 1894), ('unchanged', 474)]
+lifted run lengths [(3, 559), (4, 450), (5, 364), (6, 268), (7, 220), (8, 92), (9, 28), (10, 29)]
+PASS independent core search and lifts; capped/unchanged cases not counted as lifts
+
+PASS 48 connected examples at distances 5..12, counts 2, 3, 5; all poor vertices on squares
+PASS all nine vertex deletions of PinNine and 28 two-vertex deletions of Eight
+Lower bound for G13 uses the upstream Lean proof OnRing.noFive; numerical tests here check the upper bound

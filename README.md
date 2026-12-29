@@ -1,3 +1,15 @@
+## [Avoiding rainbow four-cycles with separated exceptional vertices](SeparatedExceptions/README.md)
+
+最大度至多四且例外点两两相距至少五时，能规避彩虹四环的图可用六色
+
+Call a finite simple graph feasible if it has a proper edge-colouring avoiding every rainbow four-cycle, including cycles with chords. A vertex is exceptional if it shares at most two neighbours with every other vertex. Assume maximum degree at most four and pairwise distance at least five between exceptional vertices. A paper proof shows that every feasible graph admits such a colouring with at most six colours, and feasibility is equivalent to feasibility of every induced subgraph on at most nine vertices. If deleting all exceptional vertices leaves no exceptional vertices in the remaining graph, Lean verifies the six-colour bound and a seven-vertex test.
+
+OpenAI Codex generated mathematical arguments, Lean code and documentation. Gemini Helium assisted with literature searches and static review of drafts. This software release includes a technical report. It has not undergone human peer review and makes no claim of priority.
+
+[Report and source](SeparatedExceptions/README.md) · [Previous snapshot](https://github.com/QingCaiA/quartic-square-avoidance/tree/d5cef5c0a7755ab8bc246d327d46bcff9aae7e7e)
+
+---
+
 ## [Avoiding rainbow four-cycles in graphs of maximum degree at most four with one exceptional vertex](SixColours/README.md)
 
 最大度至多四且恰有一个例外顶点时的六色界与九点判据
