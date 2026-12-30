@@ -1,3 +1,15 @@
+## [Nine colours suffice for feasible proper edge colourings avoiding rainbow four-cycles in K₂,₃-free graphs of maximum degree at most four](NineColours/README.md)
+
+无 K₂,₃ 子图且最大度至多四的图若存在无彩虹四环的正常边染色，则九色足够
+
+Suppose a finite simple graph has maximum degree at most four, has no K₂,₃ subgraph and admits a proper edge colouring without a rainbow four-cycle. We show that such a colouring exists with at most nine colours. Given a feasible colouring, the construction produces a feasible colouring using at most nine colours in polynomial time. Four-cycles may have chords. The computer-assisted proof uses finite certificates and Lean-checked reductions. We do not claim optimality, a recognition algorithm without a witness or a result allowing arbitrary K₂,₃ subgraphs.
+
+Research software and technical report. The verification notes specify the scope of formal proofs, finite checks and written arguments. AI systems assisted with research, drafting and review. This record makes no claim of priority or human peer review.
+
+[Report and source](NineColours/README.md) · [Previous snapshot](https://github.com/QingCaiA/quartic-square-avoidance/tree/df07cb67bc5947b057147cfc1d0f497d60fcff39)
+
+---
+
 ## [Avoiding rainbow four-cycles with separated exceptional vertices](SeparatedExceptions/README.md)
 
 最大度至多四且例外点两两相距至少五时，能规避彩虹四环的图可用六色
