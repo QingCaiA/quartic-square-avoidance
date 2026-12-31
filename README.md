@@ -1,3 +1,19 @@
+# Avoiding rainbow four-cycles at maximum degree four
+
+[中文](README.zh-CN.md)
+
+A finite simple graph is feasible if it has a proper edge colouring avoiding rainbow four-cycles, including those with chords. A vertex is exceptional if it shares at most two neighbours with each other vertex. The main results concern maximum degree at most four. A uniform bound on the finite palette minima in this class remains open.
+
+| Study | Result and scope |
+| --- | --- |
+| [Structural criteria](#base-results) | The original paper gives palette bounds and forbidden subgraph tests under specified structural assumptions. |
+| [No K₂,₃ subgraph](NineColours/README.md) | Nine colours suffice for every feasible graph in this class. The proof uses finite certificates and Lean-checked reductions. |
+| [Separated exceptions](SeparatedExceptions/README.md) | For exceptional vertices at pairwise distance at least five, a written proof gives six colours when feasible and a nine-vertex feasibility test. If deleting all exceptional vertices leaves no exceptional vertices in the remaining graph, Lean verifies the six-colour bound and a seven-vertex test. |
+| [One exceptional vertex](SixColours/README.md) | With exactly one exceptional vertex, feasibility is equivalent to colourability under the same restrictions with at most six colours and to feasibility of each induced subgraph on at most nine vertices, tested separately. |
+
+<details>
+<summary>Study notes, verification scope and version history</summary>
+
 ## [Nine colours suffice for feasible proper edge colourings avoiding rainbow four-cycles in K₂,₃-free graphs of maximum degree at most four](NineColours/README.md)
 
 无 K₂,₃ 子图且最大度至多四的图若存在无彩虹四环的正常边染色，则九色足够
@@ -32,9 +48,11 @@ This software supplement contains Lean 4.19.0 sources, Chinese mathematical note
 
 [数学报告](SixColours/研究结论.md) · [Verification](SixColours/复现说明.md) · [Previous snapshot](https://github.com/QingCaiA/quartic-square-avoidance/tree/3fc8c16a45a90d5f384d84790efe12fc446f4e24)
 
----
+</details>
 
-# Avoiding rainbow squares at maximum degree four
+## Base results
+
+**Avoiding rainbow squares at maximum degree four**
 
 [中文成果说明](README.zh-CN.md) · [Paper and proofs](PAPER.md) · [Lean index](CLAIMS.md) · [Literature review](PRIORITY.md) · [Verification](verification/check.txt)
 
